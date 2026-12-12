@@ -1,9 +1,12 @@
-img.emoji {
-    height: 20px;
-    width: 20px;
-}
+// Module « emoji » : désactivable dans les réglages du composant (module_emoji)
+@if $module_emoji == "true" {
+  img.emoji {
+      height: 20px;
+      width: 20px;
+  }
 
-//img.emoji.emoji-custom {
-  //  width: auto !important;
-    //height: auto !important;
-//}
+  //img.emoji.emoji-custom {
+    //  width: auto !important;
+      //height: auto !important;
+  //}
+}

@@ -1,0 +1,110 @@
+// Module « custom_grid_thumbnails » : désactivable dans les réglages du composant (module_custom_grid_thumbnails)
+@if $module_custom_grid_thumbnails == "true" {
+  #list-area.tiles-style .tiles-grid .topic-header-grid {
+      margin-top: 1em;
+      position: absolute;
+      z-index: 6;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-header-grid .topic-title .link-top-line .topic-post-badges a.badge.badge-notification.new-posts {
+      margin-left: 23em;
+      position: absolute;
+      z-index: 20;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-header-grid .topic-title .link-top-line .topic-post-badges a.badge.badge-notification.unread {
+      margin-left: 25em;
+      position: absolute;
+      z-index: 20;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-header-grid .topic-title .link-top-line  a.title {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-header-grid .topic-users {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-header-grid .topic-statuses {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-meta {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-actions {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-tags {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid .topic-excerpt {
+      display: none;
+  }
+
+  #list-area.tiles-style .tiles-grid-item .topic-thumbnail:hover {
+      -webkit-filter: grayscale(100%); /* Chrome, Safari, Opera */
+      filter: grayscale(100%);
+      -webkit-transition:all 0.3s;
+      transition:all 0.3s;
+  }
+
+  #list-area.tiles-style .topic-category {
+      display: none;
+  }
+
+  /* Topic Thumbnails */
+
+  .topic-thumbnails-grid tbody, .topic-thumbnails-masonry tbody {
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)) !important;
+  }
+
+  .topic-thumbnails-grid .topic-list-thumbnail .background-thumbnail {
+      display: none;
+  }
+
+  .topic-thumbnails-grid .main-link .raw-topic-link {
+      display: none;
+  }
+
+  .topic-thumbnails-grid .main-link .topic-statuses {
+      display: none;
+  }
+
+  .topic-thumbnails-grid .main-link .link-bottom-line {
+      display: none;
+  }
+
+  .topic-thumbnails-grid span.relative-date {
+      display: none;
+  }
+
+  .topic-thumbnails-grid.topic-list .posters, .topic-thumbnails-masonry.topic-list .posters {
+      display: none;
+  }
+
+  .topic-thumbnails-grid.topic-list td {
+      display: none;
+  }
+
+
+  .topic-thumbnails-grid tr {
+      height: 200px;
+  }
+
+  .topic-thumbnails-grid .num.activity, .topic-thumbnails-masonry .num.activity {
+      display: none;
+  }
+
+  /*.topic-thumbnails-grid .topic-list-item, .topic-thumbnails-masonry .topic-list-item {
+      height :200px !important;
+  }*/
+
+  .topic-thumbnails-grid .topic-list-thumbnail .main-thumbnail {
+      object-fit: cover;
+  }
+}

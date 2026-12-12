@@ -1,155 +1,158 @@
-/*Bronze Progress-Bar*/
+// Module « progress_bar » : désactivable dans les réglages du composant (module_progress_bar)
+@if $module_progress_bar == "true" {
+  /*Bronze Progress-Bar*/
 
-.bronze {
-  margin: 10px auto;
-  width: 75px;
-  text-align: center;
-}
+  .bronze {
+    margin: 10px auto;
+    width: 75px;
+    text-align: center;
+  }
 
-.bronze_progress {
-  padding: -4px;
-  background: rgba(0, 0, 0, 0.25);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
-}
+  .bronze_progress {
+    padding: -4px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
+  }
 
-.bronze_bar {	
-  height: 25px;
-	background-color: #f59561;  
-  border-radius: 4px; 
-  transition: 0.4s linear;  
-  transition-property: width, background-color;    
-}
+  .bronze_bar {	
+    height: 25px;
+  	background-color: #f59561;  
+    border-radius: 4px; 
+    transition: 0.4s linear;  
+    transition-property: width, background-color;    
+  }
 
-.bronze .bronze_bar { 	
-  background-color: #f59561; 
-  width: 100%; 
-  background-image: linear-gradient(
-        45deg, rgb(166, 74, 47) 25%, 
-        transparent 25%, transparent 50%, 
-        rgb(158, 66, 31) 50%, rgb(153, 55, 18) 75%,
-        transparent 75%, transparent); 
-  animation: progressAnimationStrike 5s;
-}
+  .bronze .bronze_bar { 	
+    background-color: #f59561; 
+    width: 100%; 
+    background-image: linear-gradient(
+          45deg, rgb(166, 74, 47) 25%, 
+          transparent 25%, transparent 50%, 
+          rgb(158, 66, 31) 50%, rgb(153, 55, 18) 75%,
+          transparent 75%, transparent); 
+    animation: progressAnimationStrike 5s;
+  }
 
-@keyframes progressAnimationStrike {
-     from { width: 0 }
-     to   { width: 100% }
-}
+  @keyframes progressAnimationStrike {
+       from { width: 0 }
+       to   { width: 100% }
+  }
 
-/*Diamond Progress-Bar Diamond*/
+  /*Diamond Progress-Bar Diamond*/
 
-.diamond {
-  margin: 10px auto;
-  width: 75px;
-  text-align: center;
-}
+  .diamond {
+    margin: 10px auto;
+    width: 75px;
+    text-align: center;
+  }
 
-.diamond_progress {
-  padding: -4px;
-  background: rgba(0, 0, 0, 0.25);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
-}
+  .diamond_progress {
+    padding: -4px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
+  }
 
-.diamond_bar {	
-  height: 25px;
-	background-color: #3097ee;  
-  border-radius: 4px; 
-  transition: 0.4s linear;  
-  transition-property: width, background-color;    
-}
+  .diamond_bar {	
+    height: 25px;
+  	background-color: #3097ee;  
+    border-radius: 4px; 
+    transition: 0.4s linear;  
+    transition-property: width, background-color;    
+  }
 
-.diamond_striped .diamond_bar { 	
-  background-color: #55dcf9; 
-  width: 100%; 
-  background-image: linear-gradient(
-        45deg, rgb(0, 172, 252) 25%, 
-        transparent 25%, transparent 50%, 
-        rgb(73, 159, 247) 50%, rgb(16, 169, 252) 75%,
-        transparent 75%, transparent); 
-  animation: progressAnimationStrike 5s;
-}
+  .diamond_striped .diamond_bar { 	
+    background-color: #55dcf9; 
+    width: 100%; 
+    background-image: linear-gradient(
+          45deg, rgb(0, 172, 252) 25%, 
+          transparent 25%, transparent 50%, 
+          rgb(73, 159, 247) 50%, rgb(16, 169, 252) 75%,
+          transparent 75%, transparent); 
+    animation: progressAnimationStrike 5s;
+  }
 
-@keyframes progressAnimationStrike {
-     from { width: 0 }
-     to   { width: 100% }
-}
+  @keyframes progressAnimationStrike {
+       from { width: 0 }
+       to   { width: 100% }
+  }
 
-/*Golden Progress-Bar*/
+  /*Golden Progress-Bar*/
 
-.gold {
-  margin: 10px auto;
-  width: 75px;
-  text-align: center;
-}
+  .gold {
+    margin: 10px auto;
+    width: 75px;
+    text-align: center;
+  }
 
-.gold_progress {
-  padding: -4px;
-  background: rgba(0, 0, 0, 0.25);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
-}
+  .gold_progress {
+    padding: -4px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
+  }
 
-.gold_bar {	
-  height: 25px;
-	background-color: #fae05e;  
-  border-radius: 4px; 
-  transition: 0.4s linear;  
-  transition-property: width, background-color;    
-}
+  .gold_bar {	
+    height: 25px;
+  	background-color: #fae05e;  
+    border-radius: 4px; 
+    transition: 0.4s linear;  
+    transition-property: width, background-color;    
+  }
 
-.gold .gold_bar { 	
-  background-color: #f2aa2c; 
-  width: 100%; 
-  background-image: linear-gradient(
-        45deg, rgb(221, 148, 4) 25%, 
-        transparent 25%, transparent 50%, 
-        rgb(198, 133, 2) 50%, rgb(213, 144, 4) 75%,
-        transparent 75%, transparent); 
-  animation: progressAnimationStrike 5s;
-}
+  .gold .gold_bar { 	
+    background-color: #f2aa2c; 
+    width: 100%; 
+    background-image: linear-gradient(
+          45deg, rgb(221, 148, 4) 25%, 
+          transparent 25%, transparent 50%, 
+          rgb(198, 133, 2) 50%, rgb(213, 144, 4) 75%,
+          transparent 75%, transparent); 
+    animation: progressAnimationStrike 5s;
+  }
 
-@keyframes progressAnimationStrike {
-     from { width: 0 }
-     to   { width: 100% }
-}
+  @keyframes progressAnimationStrike {
+       from { width: 0 }
+       to   { width: 100% }
+  }
 
-/*Silver Progress-Bar*/
+  /*Silver Progress-Bar*/
 
-.silver {
-  margin: 10px auto;
-  width: 75px;
-  text-align: center;
-}
+  .silver {
+    margin: 10px auto;
+    width: 75px;
+    text-align: center;
+  }
 
-.silver_progress {
-  padding: -4px;
-  background: rgba(0, 0, 0, 0.25);
-  border-radius: 6px;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
-}
+  .silver_progress {
+    padding: -4px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px rgba(255, 255, 255, 0.08);
+  }
 
-.silver_bar {	
-  height: 25px;
-	background-color: #abaaa5;  
-  border-radius: 4px; 
-  transition: 0.4s linear;  
-  transition-property: width, background-color;    
-}
+  .silver_bar {	
+    height: 25px;
+  	background-color: #abaaa5;  
+    border-radius: 4px; 
+    transition: 0.4s linear;  
+    transition-property: width, background-color;    
+  }
 
-.silver .silver_bar { 	
-  background-color: #abaaa5; 
-  width: 100%; 
-  background-image: linear-gradient(
-        45deg, rgb(147, 145, 142) 25%, 
-        transparent 25%, transparent 50%, 
-        rgb(133, 131, 127) 50%, rgb(116, 113, 107) 75%,
-        transparent 75%, transparent); 
-  animation: progressAnimationStrike 5s;
-}
+  .silver .silver_bar { 	
+    background-color: #abaaa5; 
+    width: 100%; 
+    background-image: linear-gradient(
+          45deg, rgb(147, 145, 142) 25%, 
+          transparent 25%, transparent 50%, 
+          rgb(133, 131, 127) 50%, rgb(116, 113, 107) 75%,
+          transparent 75%, transparent); 
+    animation: progressAnimationStrike 5s;
+  }
 
-@keyframes progressAnimationStrike {
-     from { width: 0 }
-     to   { width: 100% }
+  @keyframes progressAnimationStrike {
+       from { width: 0 }
+       to   { width: 100% }
+  }
 }

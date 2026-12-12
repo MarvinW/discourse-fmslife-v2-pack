@@ -1,83 +1,86 @@
- table td:nth-child(1) {
+// Module « groot_player_face » : désactivable dans les réglages du composant (module_groot_player_face)
+@if $module_groot_player_face == "true" {
+   table td:nth-child(1) {
 
-  .hover-text:hover span.hover-card {
+    .hover-text:hover span.hover-card {
       
-      img {
-          width: 750px !important;
-          height: 233px !important;
-          z-index: 400;
-      }
+        img {
+            width: 750px !important;
+            height: 233px !important;
+            z-index: 400;
+        }
       
-   display: flex !important;
-   position: absolute;
-   left: 17%;
-   //top: -586%;
-   width: 750px;
-    height: 233px;
-   z-index: 350;
-  }
+     display: flex !important;
+     position: absolute;
+     left: 17%;
+     //top: -586%;
+     width: 750px;
+      height: 233px;
+     z-index: 350;
+    }
   
-  }
+    }
   
-   table td:nth-child(2) {
+     table td:nth-child(2) {
 
-  .hover-text:hover span.hover-card {
+    .hover-text:hover span.hover-card {
       
-      img {
-          width: 750px !important;
-          height: 233px !important;
-          z-index: 400;
-      }
+        img {
+            width: 750px !important;
+            height: 233px !important;
+            z-index: 400;
+        }
       
-   display: flex !important;
-   position: absolute;
-   left: -140%;
-   //top: 333%;
-   width: 750px;
-    height: 233px;
-   z-index: 350;
-  }
+     display: flex !important;
+     position: absolute;
+     left: -140%;
+     //top: 333%;
+     width: 750px;
+      height: 233px;
+     z-index: 350;
+    }
   
-  }
+    }
   
-  table td:nth-child(3) {
+    table td:nth-child(3) {
 
-  .hover-text:hover span.hover-card {
+    .hover-text:hover span.hover-card {
       
-      img {
-          width: 750px !important;
-          height: 233px !important;
-          z-index: 400;
-      }
+        img {
+            width: 750px !important;
+            height: 233px !important;
+            z-index: 400;
+        }
       
-   display: flex !important;
-   position: absolute;
-   left: -270%;
-   //top: 333%;
-   width: 750px;
-    height: 233px;
-   z-index: 350;
-  }
+     display: flex !important;
+     position: absolute;
+     left: -270%;
+     //top: 333%;
+     width: 750px;
+      height: 233px;
+     z-index: 350;
+    }
   
-  }
+    }
   
-  table td:nth-child(4) {
+    table td:nth-child(4) {
 
-  .hover-text:hover span.hover-card {
+    .hover-text:hover span.hover-card {
       
-      img {
-          width: 750px !important;
-          height: 233px !important;
-          z-index: 400;
-      }
+        img {
+            width: 750px !important;
+            height: 233px !important;
+            z-index: 400;
+        }
       
-   display: flex !important;
-   position: absolute;
-   left: -420%;
-   //top: 333%;
-   width: 750px;
-    height: 233px;
-   z-index: 350;
-  }
+     display: flex !important;
+     position: absolute;
+     left: -420%;
+     //top: 333%;
+     width: 750px;
+      height: 233px;
+     z-index: 350;
+    }
   
-  }
+    }
+}

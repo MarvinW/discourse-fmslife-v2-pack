@@ -1,0 +1,33 @@
+// Module « custom_league_table » : désactivable dans les réglages du composant (module_custom_league_table)
+@if $module_custom_league_table == "true" {
+  .tabmetz .classement .saisonb table tbody {
+
+    tr:nth-child(1) {
+        background-color: rgba(214,157,22, 0.8);
+    }
+
+    tr:nth-child(2) {
+        background-color: rgba(71,183,65, 0.8);
+    }
+
+    tr:nth-child(3) {
+        background-color: rgba(71,183,65, 0.6);
+    }
+
+    tr:nth-child(4) {
+        background-color: rgba(71,183,65, 0.4);
+    }
+
+    tr:nth-child(5) {
+        background-color: rgba(71,183,65, 0.4);
+    }
+
+    tr:nth-child(9) {
+        background-color: rgba(214,33,33, 0.6);
+    }
+
+    tr:nth-child(10) {
+        background-color: rgba(214,33,33, 0.8);
+    }
+  }
+}

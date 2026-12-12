@@ -1,0 +1,127 @@
+// Module « download_button » : désactivable dans les réglages du composant (module_download_button)
+@if $module_download_button == "true" {
+  .download_tab{
+      text-align:center;
+    .download_button{
+      text-transform: uppercase;
+      color: #FFB600;
+      border: 2px solid #FFB600;
+      display: inline-block;
+      padding: 15px;
+      padding-right: 50px;
+      padding-left: 50px;
+      border-radius: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-size:14px;
+      transition: all .3s ease;		
+      &:hover{
+        background-color: #ffb600;
+        color: #000;
+        a {
+            color: #000;
+            font-weight: bold;
+        }
+        border: 2px solid #da9c01;
+      }
+    }
+  }
+
+  .tabmarseille {
+  .download_tab{
+      text-align:center;
+    .download_button{
+      text-transform: uppercase;
+      background-color: #008EFF;
+        color: #fff;
+        a {
+            color: #fff;
+        }
+        border: 2px solid #fff;
+      display: inline-block;
+      padding: 15px;
+      padding-right: 50px;
+      padding-left: 50px;
+      border-radius: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-size:14px;
+      transition: all .3s ease;		
+      &:hover{
+        color: #008EFF;
+      a {
+            color: #008EFF;
+        }
+      background-color: rgb(45, 42, 42);
+      border: 2px solid #008EFF;
+      }
+    }
+  }
+  }
+
+  .tabnantes {
+  .download_tab{
+      text-align:center;
+    .download_button{
+      text-transform: uppercase;
+      background-color: rgb(45, 42, 42);
+        a {
+            color: #379739;
+        }
+        border: 2px solid #379739;
+      display: inline-block;
+      padding: 15px;
+      padding-right: 50px;
+      padding-left: 50px;
+      border-radius: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-size:14px;
+      transition: all .3s ease;		
+      &:hover{
+        color: #fff;
+      a {
+            color: #fff;
+        }
+      background-color: #379739;
+      border: 2px solid #fff;
+      }
+    }
+  }
+  }
+
+  .tabsainte {
+  .download_tab{
+      text-align:center;
+    .download_button{
+      text-transform: uppercase;
+      background-color: rgb(45, 42, 42);
+        a {
+            color: #379739;
+        }
+        border: 2px solid #379739;
+      display: inline-block;
+      padding: 15px;
+      padding-right: 50px;
+      padding-left: 50px;
+      border-radius: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      box-sizing: border-box;
+      font-size:14px;
+      transition: all .3s ease;		
+      &:hover{
+        color: #fff;
+      a {
+            color: #fff;
+        }
+      background-color: #379739;
+      border: 2px solid #fff;
+      }
+    }
+  }
+  }
+}

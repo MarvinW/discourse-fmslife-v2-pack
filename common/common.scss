@@ -1,6 +1,19 @@
-// Styles communs (desktop + mobile)
-// Chaque partie est dans scss/. L'ordre des imports = l'ordre de chargement d'origine : ne pas le changer.
+// Polices Google utilisées par le module custom_skin_stories
+// (un @import url() doit rester en tête de feuille de style)
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merienda&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
 
+// Styles communs (desktop + mobile)
+// Un fichier par module dans scss/. Ordre des imports = ordre de chargement d'origine : ne pas le changer.
+
+@import "category-box-title";
+@import "custom-grid-thumbnails";
+@import "custom-league-table";
+@import "custom-skin-stories";
+@import "download-button";
+@import "electric-menu";
 @import "emoji";
 @import "groot-player-face";
 @import "jelly-classement";

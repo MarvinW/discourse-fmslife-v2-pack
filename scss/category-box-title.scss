@@ -1,0 +1,130 @@
+// Module « category_box_title » : désactivable dans les réglages du composant (module_category_box_title)
+@if $module_category_box_title == "true" {
+  //https://fmslife.fr/uploads/short-url/bvSHpbwb6S4WndaPDxLRLWYKGIK.ttf
+
+  body.category-tactiques #header-list-area a.parent-box-link > h3 {
+      color: #279285 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-staff-temporaire #header-list-area a.parent-box-link > h3 {
+      color: #BF1E2E !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-news-FMS #header-list-area a.parent-box-link > h3 {
+      color: #BF1E2E !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-guides-fm #header-list-area a.parent-box-link > h3 {
+      color: #283890 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-articles #header-list-area a.parent-box-link > h3 {
+      color: #283890 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm-20 #header-list-area a.parent-box-link > h3 {
+      color: #FFB600 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm-21 #header-list-area a.parent-box-link > h3 {
+      color: #d2ff00 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm-22 #header-list-area a.parent-box-link > h3 {
+      color: #ff00a5 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm23 #header-list-area a.parent-box-link > h3 {
+      color: #0df9ff !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm19 #header-list-area a.parent-box-link > h3 {
+      color: #283890 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm18 #header-list-area a.parent-box-link > h3 {
+      color: #283890 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-fm17 #header-list-area a.parent-box-link > h3 {
+      color: #283890 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-anciens-fm #header-list-area a.parent-box-link > h3 {
+      color: #283890 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-story #header-list-area a.parent-box-link > h3 {
+      color: #FFB600 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-academie-contest #header-list-area a.parent-box-link > h3 {
+      color: #25AAE2 !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-els #header-list-area a.parent-box-link > h3 {
+      color: #F1592A !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-communaute #header-list-area a.parent-box-link > h3 {
+      color: #F1592A !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+
+  body.category-football #header-list-area a.parent-box-link > h3 {
+      color: #F1592A !important;
+      text-transform: uppercase;
+      font-family: BoldFont;
+      font-style: italic;
+  }
+}

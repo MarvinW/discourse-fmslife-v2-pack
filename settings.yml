@@ -1,0 +1,60 @@
+module_category_box_title:
+  type: bool
+  default: true
+  description: "Titres des boîtes de catégorie"
+
+module_custom_grid_thumbnails:
+  type: bool
+  default: true
+  description: "Grille de vignettes des sujets"
+
+module_custom_league_table:
+  type: bool
+  default: true
+  description: "Tableaux de championnat personnalisés"
+
+module_custom_skin_stories:
+  type: bool
+  default: true
+  description: "Habillages des stories (couleurs par story et par message)"
+
+module_download_button:
+  type: bool
+  default: true
+  description: "Boutons de téléchargement"
+
+module_electric_menu:
+  type: bool
+  default: true
+  description: "Menus Electric (boutons de navigation colorés)"
+
+module_emoji:
+  type: bool
+  default: true
+  description: "Émojis personnalisés (taille, rendu)"
+
+module_groot_player_face:
+  type: bool
+  default: true
+  description: "Visages de joueurs (stories Groot)"
+
+module_jelly_classement:
+  type: bool
+  default: true
+  description: "Tableaux de classement Jelly"
+
+module_jelly_table:
+  type: bool
+  default: true
+  description: "Tableaux Jelly par club"
+
+module_jelly_wt_table:
+  type: bool
+  default: true
+  description: "Tableaux World Tour"
+
+module_progress_bar:
+  type: bool
+  default: true
+  description: "Barres de progression"
+
