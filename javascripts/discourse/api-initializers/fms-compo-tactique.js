@@ -160,8 +160,25 @@ export function rendreCompo(bloc) {
   const nbLignes = lignes.length;
   const yDef = 77;
   const yAtt = 15;
+  // positions en longueur pour le terrain horizontal (en % de la largeur) :
+  // gardien assez loin du bord pour que son nom tienne, attaque avant la surface
+  const hDef = 22;
+  const hAtt = 78;
+  const longueur = (r) => {
+    if (r === 0) {
+      return 10;
+    }
+    if (nbLignes === 1) {
+      return 50;
+    }
+    const h = hDef + ((r - 1) * (hAtt - hDef)) / (nbLignes - 1);
+    // une ligne qui tomberait sur la ligne médiane recule dans son camp
+    // (seulement s'il y a assez de place entre les lignes)
+    return nbLignes <= 3 && Math.abs(h - 50) < 6 ? 43 : h;
+  };
   let index = 0;
   rangs.forEach((nb, r) => {
+    const h = longueur(r);
     const y =
       r === 0
         ? 93
@@ -177,6 +194,7 @@ export function rendreCompo(bloc) {
       el.className = "fms-compo__joueur" + (r === 0 ? " --gardien" : "");
       el.style.setProperty("--x", `${x}%`);
       el.style.setProperty("--y", `${y}%`);
+      el.style.setProperty("--h", `${h}%`);
       el.style.setProperty("--place", `${Math.min(largeur, 30)}%`);
       const nom = document.createElement("span");
       nom.className = "fms-compo__nom";

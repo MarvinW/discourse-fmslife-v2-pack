@@ -44,9 +44,16 @@
     flex-shrink: 0;
   }
 
+  // titre encadré comme le schéma, calé à l'extrémité droite
   .fms-compo__titre {
-    font-weight: 700;
+    margin-left: auto;
+    min-width: 0;
+    padding: 0.1em 0.6em;
+    border: 0.1rem solid var(--header_primary);
+    border-radius: 0.7em;
     color: var(--primary);
+    font-weight: 700;
+    font-size: 0.85em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -167,14 +174,10 @@
       display: block;
     }
     .fms-compo__joueur {
-      left: calc(100% - var(--y));
+      left: var(--h);
       top: var(--x);
       --pion: clamp(18px, 4.6cqw, 34px);
       width: 15%;
-    }
-    // le gardien est décalé vers l'intérieur pour que son nom ne sorte pas du terrain
-    .fms-compo__joueur.--gardien {
-      left: 10%;
     }
     .fms-compo__nom {
       font-size: clamp(9px, 1.7cqw, 12px);

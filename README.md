@@ -47,7 +47,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 ```
 
 - `schema` : n'importe quelle suite de chiffres dont le total fait 10 (4-4-2, 4-2-3-1, 3-5-2, 5-3-2, 3-4-2-1…). Par défaut : 4-4-2.
-- `titre` : facultatif, s'affiche à côté du schéma.
+- `titre` : facultatif, s'affiche encadré en haut à droite (coupé par « … » s'il est trop long).
 - Joueurs : le gardien d'abord, puis de la défense à l'attaque, de gauche à droite. Séparés par des retours à la ligne, des virgules ou des points-virgules (la disposition en lignes ne compte pas, seul l'ordre compte).
 - Un numéro devant le nom (`10 Dembélé`) s'affiche dans le pion.
 - Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
