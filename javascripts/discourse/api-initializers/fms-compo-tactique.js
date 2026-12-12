@@ -18,34 +18,70 @@ import { apiInitializer } from "discourse/lib/api";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-// Terrain en mètres (68 x 105), attaque en haut
-function dessinerLignes() {
+// Terrain en mètres : 68 x 105 en vertical (attaque en haut).
+// La version horizontale (105 x 68, attaque à droite) est la même figure
+// tournée d'un quart de tour : (x, y) devient (105 - y, x).
+const FORMES = [
+  ["rect", 1, 1, 66, 103],
+  ["line", 1, 52.5, 67, 52.5],
+  ["circle", 34, 52.5, 9.15],
+  ["point", 34, 52.5],
+  // surface et petit rectangle du haut
+  ["rect", 13.84, 1, 40.32, 16.5],
+  ["rect", 24.84, 1, 18.32, 5.5],
+  ["point", 34, 12],
+  ["arc", 26.7, 17.5, 41.3, 17.5, 0],
+  // surface et petit rectangle du bas
+  ["rect", 13.84, 87.5, 40.32, 16.5],
+  ["rect", 24.84, 98.5, 18.32, 5.5],
+  ["point", 34, 93],
+  ["arc", 26.7, 87.5, 41.3, 87.5, 1],
+];
+
+function dessinerLignes(horizontal) {
   const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", "0 0 68 105");
-  svg.setAttribute("class", "fms-compo__lignes");
+  svg.setAttribute("viewBox", horizontal ? "0 0 105 68" : "0 0 68 105");
+  svg.setAttribute(
+    "class",
+    `fms-compo__lignes ${horizontal ? "--horizontal" : "--vertical"}`
+  );
   svg.setAttribute("aria-hidden", "true");
-  const formes = [
-    ["rect", { x: 1, y: 1, width: 66, height: 103 }],
-    ["line", { x1: 1, y1: 52.5, x2: 67, y2: 52.5 }],
-    ["circle", { cx: 34, cy: 52.5, r: 9.15 }],
-    ["circle", { cx: 34, cy: 52.5, r: 0.5, class: "point" }],
-    // surface et petit rectangle du haut
-    ["rect", { x: 13.84, y: 1, width: 40.32, height: 16.5 }],
-    ["rect", { x: 24.84, y: 1, width: 18.32, height: 5.5 }],
-    ["circle", { cx: 34, cy: 12, r: 0.5, class: "point" }],
-    ["path", { d: "M 26.7 17.5 A 9.15 9.15 0 0 0 41.3 17.5" }],
-    // surface et petit rectangle du bas
-    ["rect", { x: 13.84, y: 87.5, width: 40.32, height: 16.5 }],
-    ["rect", { x: 24.84, y: 98.5, width: 18.32, height: 5.5 }],
-    ["circle", { cx: 34, cy: 93, r: 0.5, class: "point" }],
-    ["path", { d: "M 26.7 87.5 A 9.15 9.15 0 0 1 41.3 87.5" }],
-  ];
-  for (const [tag, attrs] of formes) {
+  const pt = (x, y) => (horizontal ? [105 - y, x] : [x, y]);
+  const ajouter = (tag, attrs) => {
     const el = document.createElementNS(SVG_NS, tag);
     for (const [k, v] of Object.entries(attrs)) {
       el.setAttribute(k, v);
     }
     svg.appendChild(el);
+  };
+  for (const [type, ...v] of FORMES) {
+    if (type === "rect") {
+      const [x, y, w, h] = v;
+      const [x1, y1] = pt(x, y);
+      const [x2, y2] = pt(x + w, y + h);
+      ajouter("rect", {
+        x: Math.min(x1, x2),
+        y: Math.min(y1, y2),
+        width: Math.abs(x2 - x1),
+        height: Math.abs(y2 - y1),
+      });
+    } else if (type === "line") {
+      const [a, b] = [pt(v[0], v[1]), pt(v[2], v[3])];
+      ajouter("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1] });
+    } else if (type === "circle" || type === "point") {
+      const [cx, cy] = pt(v[0], v[1]);
+      ajouter(
+        "circle",
+        type === "point"
+          ? { cx, cy, r: 0.5, class: "point" }
+          : { cx, cy, r: v[2] }
+      );
+    } else if (type === "arc") {
+      const [a, b] = [pt(v[0], v[1]), pt(v[2], v[3])];
+      ajouter("path", {
+        d: `M ${a[0]} ${a[1]} A 9.15 9.15 0 0 ${v[4]} ${b[0]} ${b[1]}`,
+      });
+    }
   }
   return svg;
 }
@@ -118,7 +154,7 @@ export function rendreCompo(bloc) {
 
   const terrain = document.createElement("div");
   terrain.className = "fms-compo__terrain";
-  terrain.appendChild(dessinerLignes());
+  terrain.append(dessinerLignes(false), dessinerLignes(true));
 
   // hauteurs (en % du terrain) : gardien en bas, attaque en haut
   const nbLignes = lignes.length;

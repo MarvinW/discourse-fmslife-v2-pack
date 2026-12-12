@@ -51,5 +51,6 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Joueurs : le gardien d'abord, puis de la défense à l'attaque, de gauche à droite. Séparés par des retours à la ligne, des virgules ou des points-virgules (la disposition en lignes ne compte pas, seul l'ordre compte).
 - Un numéro devant le nom (`10 Dembélé`) s'affiche dans le pion.
 - Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
-- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`). Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
+- Terrain horizontal (attaque à droite) dès que le message fait au moins 560 px de large (ordinateur), vertical en dessous (mobile, fenêtre étroite).
+- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
 - Le réglage `svg_icons` doit garder `futbol` (icône du bouton de l'éditeur).
