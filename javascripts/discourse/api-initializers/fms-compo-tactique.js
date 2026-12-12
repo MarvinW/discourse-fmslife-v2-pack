@@ -16,7 +16,8 @@
 // Flèches devant un nom pour décaler le joueur dans sa ligne (un tiers de l'écart
 // entre deux lignes par flèche) : ↑ ou ^ pour monter, ↓ ou v pour descendre
 // (« ^^Hakimi », « v Vitinha »). Un « v » minuscule ne compte comme flèche que
-// s'il est suivi d'une majuscule, d'un espace ou d'une autre flèche (« van Dijk » reste intact).
+// s'il est suivi d'une majuscule, d'un chiffre, d'un espace ou d'une autre flèche
+// (« v9 Núñez » descend, « van Dijk » reste intact).
 // Paramètre libelle="4-3-3 pointe basse" : texte de la pastille à la place du schéma.
 
 import { apiInitializer } from "discourse/lib/api";
@@ -92,7 +93,7 @@ function dessinerLignes(horizontal) {
 }
 
 // flèches en tête : ↑ ^ montent, ↓ v descendent
-const FLECHES = /^(?:[↑↓^]|v(?=[\s↑↓^vA-ZÀ-ÖØ-Þ]))+\s*/u;
+const FLECHES = /^(?:[↑↓^]|v(?=[\s↑↓^vA-ZÀ-ÖØ-Þ0-9]))+\s*/u;
 
 // distance (en % de la largeur) entre la touche et le joueur le plus excentré,
 // selon le nombre de joueurs dans la ligne
