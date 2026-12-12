@@ -8,3 +8,6 @@ fr:
   classement:
     bouton: "Insérer un classement"
     exemple: "*Mon équipe | 34 25 7 2 76 19\nÉquipe 2 | 34 23 8 3 85 33\nÉquipe 3 | 34 24 4 6 85 36"
+  calendrier:
+    bouton: "Insérer un calendrier"
+    exemple: "12/08 | Championnat | Adversaire | 2-0 | Buteur x2\n19/08 | Coupe | @ Adversaire | 1-1 tab 4-3\n26/08 | Championnat | Adversaire | 21h00"

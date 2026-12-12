@@ -8,3 +8,6 @@ en:
   classement:
     bouton: "Insert a league table"
     exemple: "*My team | 34 25 7 2 76 19\nTeam 2 | 34 23 8 3 85 33\nTeam 3 | 34 24 4 6 85 36"
+  calendrier:
+    bouton: "Insert fixtures"
+    exemple: "12/08 | League | Opponent | 2-0 | Scorer x2\n19/08 | Cup | @ Opponent | 1-1 tab 4-3\n26/08 | League | Opponent | 9pm"

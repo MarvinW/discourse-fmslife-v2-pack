@@ -1,4 +1,4 @@
-// Couleurs communes aux visuels du pack (compo tactique, score, classement…) : élément racine
+// Couleurs communes aux visuels du pack (compo tactique, score, classement, calendrier) : élément racine
 // de classe .fms-visuel. Trois variables :
 //  --fv-accent : pastilles, contours vifs, numéros (2e couleur du thème)
 //  --fv-fond   : remplissages (couleur principale du thème)
@@ -10,7 +10,7 @@
   --fv-bord: color-mix(in srgb, #{$c} 60%, transparent);
 }
 
-@if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" {
+@if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" {
   // couleurs par défaut : celles du thème
   .fms-visuel {
     --fv-accent: var(--header_primary);

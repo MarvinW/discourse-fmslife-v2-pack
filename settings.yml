@@ -74,8 +74,13 @@ module_classement:
   default: true
   description: "Classement : balise [wrap=classement championnat=…] (zones européennes, montée, relégation automatiques), et bouton dans l'éditeur"
 
+module_calendrier:
+  type: bool
+  default: true
+  description: "Calendrier : balise [wrap=calendrier] (victoire, nul, défaite colorés seuls, bilan), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy » ni « list-ol » : boutons Compo tactique, Score et Classement de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol » ni « calendar-days » : boutons Compo tactique, Score, Classement et Calendrier de l'éditeur)"

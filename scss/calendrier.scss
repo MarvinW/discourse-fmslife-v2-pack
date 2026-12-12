@@ -1,0 +1,243 @@
+// Module « calendrier » : liste de matchs dessinée par
+// javascripts/discourse/api-initializers/fms-calendrier.js
+// Une ligne par match ; liseré gauche et pastille du score colorés selon le
+// résultat (victoire, nul, défaite, à venir). Sur mobile, chaque match devient
+// une petite carte. Couleurs du bloc : scss/fms-visuels.scss (--fv-*).
+@if $module_calendrier == "true" {
+
+  .d-wrap.fms-calendrier-source > p {
+    display: none;
+  }
+
+  .d-wrap.fms-calendrier-source {
+    container: fmscalendrier / inline-size;
+  }
+
+  // couleur de chaque résultat
+  .fms-calendrier__match,
+  .fms-calendrier__pastille {
+    &.--v { --res: #22c55e; }
+    &.--n { --res: #9ca3af; }
+    &.--d { --res: var(--grootRed2, #ea1818); }
+    &.--avenir { --res: var(--fv-bord); }
+  }
+
+  .fms-calendrier {
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.5em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-calendrier__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 0.8em;
+    margin-bottom: 0.5em;
+  }
+
+  .fms-calendrier__titre {
+    padding: 0.1em 0.7em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.7em;
+    color: var(--fv-accent);
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  .fms-calendrier__equipe {
+    font-weight: 700;
+    color: var(--primary-high);
+  }
+
+  .fms-calendrier__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fms-calendrier__match {
+    display: grid;
+    grid-template-columns: 4.2em minmax(0, 9em) 3.2em minmax(0, 1fr) 5.4em;
+    grid-template-areas:
+      "date comp lieu adv score"
+      ". . . note note";
+    align-items: center;
+    column-gap: 0.5em;
+    min-height: 2.2em;
+    padding: 0.25em 0.5em 0.25em 0.5em;
+    border: 0.1rem solid var(--fv-bord);
+    border-left: 0.35em solid var(--res);
+    border-radius: 0.6em;
+    box-sizing: border-box;
+
+    &.--avenir {
+      border-style: dashed;
+      border-left-style: solid;
+    }
+  }
+
+  .fms-calendrier__date {
+    grid-area: date;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary-high);
+  }
+
+  .fms-calendrier__competition,
+  .fms-calendrier__adversaire,
+  .fms-calendrier__note {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+
+    > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    img,
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.5em !important;
+      height: 1.5em !important;
+      max-width: none;
+      object-fit: contain;
+    }
+  }
+
+  .fms-calendrier__competition {
+    grid-area: comp;
+    font-size: 0.85em;
+    color: var(--primary-medium);
+  }
+
+  .fms-calendrier__lieu {
+    grid-area: lieu;
+    justify-self: center;
+    padding: 0 0.4em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.5em;
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--primary-medium);
+
+    &.--dom {
+      border-color: var(--fv-accent);
+      color: var(--fv-accent);
+    }
+  }
+
+  .fms-calendrier__adversaire {
+    grid-area: adv;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .fms-calendrier__score {
+    grid-area: score;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+
+    small {
+      margin-top: 0.15em;
+      font-size: 0.7em;
+      color: var(--primary-medium);
+    }
+  }
+
+  .fms-calendrier__chiffres {
+    min-width: 3.6em;
+    padding: 0.1em 0.5em;
+    border: 0.1rem solid var(--res);
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--res) 25%, transparent);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--primary);
+    box-sizing: border-box;
+
+    .--avenir & {
+      background: none;
+      border-style: dashed;
+      font-weight: 600;
+      font-size: 0.85em;
+      color: var(--primary-medium);
+    }
+  }
+
+  .fms-calendrier__note {
+    grid-area: note;
+    font-size: 0.8em;
+    color: var(--primary-medium);
+
+    > span {
+      white-space: normal;
+    }
+
+    img,
+    img.emoji {
+      width: 1.2em !important;
+      height: 1.2em !important;
+    }
+  }
+
+  .fms-calendrier__bilan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 0.6em;
+    margin-top: 0.6em;
+    font-size: 0.85em;
+  }
+
+  .fms-calendrier__pastille {
+    padding: 0 0.5em;
+    border: 0.1rem solid var(--res);
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--res) 25%, transparent);
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .fms-calendrier__buts {
+    color: var(--primary-high);
+  }
+
+  // mobile / colonne étroite : un match = une petite carte
+  @container fmscalendrier (max-width: 520px) {
+    .fms-calendrier__match {
+      grid-template-columns: 3.2em minmax(0, 1fr) auto;
+      grid-template-areas:
+        "lieu comp score"
+        "date adv score"
+        "note note note";
+      row-gap: 0.15em;
+      padding: 0.35em 0.5em;
+    }
+
+    .fms-calendrier__lieu {
+      justify-self: start;
+    }
+
+    .fms-calendrier__date {
+      font-size: 0.85em;
+    }
+
+    .fms-calendrier__note {
+      margin-top: 0.15em;
+    }
+  }
+}
