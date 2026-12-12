@@ -5,3 +5,6 @@ fr:
   score:
     bouton: "Insérer un score de match"
     exemple: "Équipe à domicile | 2 | Buteur 12, Buteur 78 pen\nÉquipe à l'extérieur | 1 | Buteur 45+2"
+  classement:
+    bouton: "Insérer un classement"
+    exemple: "*Mon équipe | 34 25 7 2 76 19\nÉquipe 2 | 34 23 8 3 85 33\nÉquipe 3 | 34 24 4 6 85 36"

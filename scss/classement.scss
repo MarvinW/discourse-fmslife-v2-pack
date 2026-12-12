@@ -1,0 +1,182 @@
+// Module « classement » : tableau de classement dessiné par
+// javascripts/discourse/api-initializers/fms-classement.js
+// Style FMSLife : chaque équipe est un bloc arrondi ; un liseré à gauche indique
+// sa zone (titre, Europe, montée, barrages, relégation). Couleurs du bloc :
+// scss/fms-visuels.scss (--fv-*) ; couleurs des zones : fixes, ci-dessous.
+@if $module_classement == "true" {
+
+  .d-wrap.fms-classement-source > p {
+    display: none;
+  }
+
+  .d-wrap.fms-classement-source {
+    container: fmsclassement / inline-size;
+  }
+
+  // couleur de chaque zone (liseré + légende)
+  .--zone-champion { --zone: var(--grootOr, #e5ba41); }
+  .--zone-ldc { --zone: var(--grootChampions, #2652f3); }
+  .--zone-le { --zone: var(--primaryUEL, #e85c24); }
+  .--zone-lec { --zone: var(--primaryUEFACL, #02bf13); }
+  .--zone-montee { --zone: #22c55e; }
+  .--zone-barrage-montee { --zone: #8fe3ad; }
+  .--zone-barrage { --zone: #f5a524; }
+  .--zone-relegation { --zone: var(--grootRed2, #ea1818); }
+
+  .fms-classement {
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.5em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-classement__tete {
+    display: flex;
+    margin-bottom: 0.5em;
+  }
+
+  .fms-classement__titre {
+    padding: 0.1em 0.7em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.7em;
+    color: var(--fv-accent);
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  .fms-classement__tableau {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  // une ligne = un bloc ; colonnes de largeur fixe pour que tout s'aligne
+  .fms-classement__ligne {
+    display: grid;
+    grid-template-columns:
+      2.6em 1.7em minmax(0, 1fr)
+      repeat(6, 2.3em) 2.8em 2.8em;
+    align-items: center;
+    column-gap: 0.3em;
+    min-height: 2.1em;
+    padding: 0.2em 0.5em 0.2em 0.4em;
+    border: 0.1rem solid var(--fv-bord);
+    border-left: 0.35em solid var(--zone, var(--fv-bord));
+    border-radius: 0.6em;
+    font-variant-numeric: tabular-nums;
+    box-sizing: border-box;
+
+    &.--entete {
+      min-height: 0;
+      padding-top: 0;
+      padding-bottom: 0.1em;
+      border-color: transparent;
+      color: var(--primary-medium);
+      font-size: 0.8em;
+      font-weight: 700;
+    }
+
+    // équipe mise en avant avec « * »
+    &.--moi {
+      background: var(--fv-fond);
+
+      .fms-classement__equipe,
+      .fms-classement__stat.--pts {
+        color: var(--fv-accent);
+      }
+    }
+  }
+
+  .fms-classement__rang {
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-high);
+  }
+
+  .fms-classement__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img,
+    img.emoji {
+      width: 1.5em !important;
+      height: 1.5em !important;
+      max-width: none;
+      object-fit: contain;
+    }
+  }
+
+  .fms-classement__equipe {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .fms-classement__stat {
+    text-align: center;
+    color: var(--primary-high);
+
+    &.--pts {
+      font-weight: 800;
+      color: var(--primary);
+    }
+  }
+
+  .fms-classement__ligne.--entete .fms-classement__stat,
+  .fms-classement__ligne.--entete .fms-classement__equipe {
+    color: var(--primary-medium);
+    font-weight: 700;
+  }
+
+  .fms-classement__legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1em;
+    margin: 0.6em 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8em;
+    color: var(--primary-high);
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+  }
+
+  .fms-classement__puce {
+    width: 0.9em;
+    height: 0.9em;
+    border-radius: 0.25em;
+    background: var(--zone);
+  }
+
+  .fms-classement__erreur {
+    margin: 0 0 0.4em 0;
+    padding: 0.3em 0.6em;
+    border: 0.1rem solid var(--danger);
+    border-radius: 0.7em;
+    color: var(--danger);
+    font-size: 0.8em;
+  }
+
+  // mobile / colonne étroite : on garde rang, logo, équipe, J, Diff, Pts
+  @container fmsclassement (max-width: 520px) {
+    .fms-classement__ligne {
+      grid-template-columns: 2.4em 1.6em minmax(0, 1fr) 2.1em 2.6em 2.6em;
+      font-size: 0.92em;
+    }
+
+    .fms-classement__stat.--detail {
+      display: none;
+    }
+  }
+}

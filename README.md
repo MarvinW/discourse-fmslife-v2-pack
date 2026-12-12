@@ -1,10 +1,10 @@
 # V2 FMSLife_Pack
 
-C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens composants maison, plus les modules « compo tactique » et « score ». Chaque partie est un **module** qu'on peut activer ou désactiver.
+C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens composants maison, plus les modules « compo tactique », « score » et « classement ». Chaque partie est un **module** qu'on peut activer ou désactiver.
 
 ## Activer ou désactiver un module
 Dans Discourse : Admin → Personnaliser → Composants → **V2 FMSLife_Pack** → **Réglages**, puis cocher ou décocher `module_…`.
-Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique et le score).
+Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique, le score et le classement).
 
 | Réglage | Fichier(s) | Rôle | Ancien composant |
 |---|---|---|---|
@@ -22,6 +22,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_progress_bar` | `scss/progress-bar.scss` | barres de progression | FMSLife_Progress_bar |
 | `module_compo_tactique` | `scss/compo-tactique.scss`, `javascripts/discourse/api-initializers/fms-compo-tactique.js`, `locales/` | terrain avec 11 pions à partir de la balise `[wrap=compo]`, et bouton ⚽ dans l'éditeur | nouveau (V2) |
 | `module_score` | `scss/score.scss`, `javascripts/discourse/api-initializers/fms-score.js`, `locales/` | score de match à partir de la balise `[wrap=score]`, et bouton 🏆 dans l'éditeur | nouveau (V2) |
+| `module_classement` | `scss/classement.scss`, `javascripts/discourse/api-initializers/fms-classement.js`, `locales/` | classement à partir de la balise `[wrap=classement]`, zones colorées selon le championnat, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -57,7 +58,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
 - Terrain horizontal (attaque à droite) dès que le message fait au moins 560 px de large (ordinateur), vertical en dessous (mobile, fenêtre étroite).
 - Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Couleurs jelly (uniquement pour la compo) : une compo placée dans un bloc `[jelly_rouge]…[/jelly_rouge]` (ou toute autre couleur jelly du module electric_menu) prend la couleur du bloc ; à défaut, dans un sujet étiqueté `jelly_…`, elle prend la couleur de l'étiquette. La couleur du jelly remplace la 2e couleur du thème (pastilles, contour et numéro des pions), une teinte foncée du même jelly remplace la couleur principale (intérieur des pions). Voir « Couleurs communes des visuels » plus bas. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
-- Le réglage `svg_icons` doit garder `futbol` et `trophy` (icônes des boutons de l'éditeur).
+- Le réglage `svg_icons` doit garder `futbol`, `trophy` et `list-ol` (icônes des boutons de l'éditeur).
 
 ## Score de match (`module_score`)
 ```text
@@ -74,5 +75,20 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Paramètres facultatifs : `competition` (émojis acceptés), `lieu`, `tab="4-3"` (tirs au but).
 - Le score du perdant est atténué. Couleurs : celles du thème, ou du jelly (bloc `[jelly_…]` ou étiquette du sujet), comme la compo tactique.
 
+## Classement (`module_classement`)
+```text
+[wrap=classement championnat=ligaportugal titre="Liga Portugal 2044/45"]
+:vianense: *Vianense | 34 25 7 2 76 19
+:sl_benfica: Benfica | 34 23 8 3 85 33
+[/wrap]
+```
+
+- Une ligne par équipe, dans l'ordre : `logo nom | J G N P Bm Be`. Différence de buts et points (3/1/0) calculés ; un 7e nombre remplace les points (pénalité…).
+- `*` devant le nom : équipe mise en avant (couleurs du thème ou du jelly).
+- `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. Championnats connus (formats 2025-2026) : ligue1, ligue2, premierleague, championship, leagueone, leaguetwo, liga, liga2, seriea, serieb, bundesliga, bundesliga2, ligaportugal, ligaportugal2, eredivisie, superlig, jupilerproleague, premiership (Écosse). Majuscules, accents et espaces ignorés ; quelques alias (l1, pl, primeira liga…). Liste `CHAMPIONNATS` dans `fms-classement.js`.
+- `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
+- `debut=15` : rang de la première ligne, pour un extrait (bas de tableau).
+- Sur mobile, seules les colonnes J, Diff et Pts restent.
+
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
-Compo tactique et score partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
+Compo tactique, score et classement partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.

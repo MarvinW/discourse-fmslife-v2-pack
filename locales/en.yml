@@ -5,3 +5,6 @@ en:
   score:
     bouton: "Insert a match score"
     exemple: "Home team | 2 | Scorer 12, Scorer 78 pen\nAway team | 1 | Scorer 45+2"
+  classement:
+    bouton: "Insert a league table"
+    exemple: "*My team | 34 25 7 2 76 19\nTeam 2 | 34 23 8 3 85 33\nTeam 3 | 34 24 4 6 85 36"
