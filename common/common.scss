@@ -1,0 +1,9 @@
+// Styles communs (desktop + mobile)
+// Chaque partie est dans scss/. L'ordre des imports = l'ordre de chargement d'origine : ne pas le changer.
+
+@import "emoji";
+@import "groot-player-face";
+@import "jelly-classement";
+@import "jelly-table";
+@import "jelly-wt-table";
+@import "progress-bar";

@@ -1,0 +1,315 @@
+.tableauac .tableauae table tbody  {
+    tr:nth-child(1) {
+	background-color: rgba(13, 160, 251, 0.9);
+}
+
+tr:nth-child(2) {
+	background-color: rgba(13, 160, 251, 0.7);
+}
+
+tr:nth-child(3) {
+	background-color: rgba(13, 160, 251, 0.7);
+}
+
+tr:nth-child(4) {
+	background-color: rgba(13, 160, 251, 0.7);
+}
+
+tr:nth-child(16) {
+	background-color: rgba(219, 10, 10, 0.6);
+}
+
+tr:nth-child(17) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+
+tr:nth-child(18) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+
+tr:nth-child(19) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+
+tr:nth-child(20) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+    
+}
+
+/* Tableau Classement Ligue 1 */
+
+.tabligue table tbody {
+    tr:nth-child(1) {
+	background-color: rgba(23, 123, 46, 0.8);
+}
+
+tr:nth-child(2) {
+	background-color: rgba(23, 123, 46, 0.6);
+}
+
+tr:nth-child(3) {
+	background-color: rgba(23, 123, 46, 0.6);
+}
+
+tr:nth-child(4) {
+	background-color: rgba(23, 123, 46, 0.4);
+}
+
+tr:nth-child(5) {
+	background-color: rgba(23, 123, 46, 0.4);
+}
+
+tr:nth-child(6) {
+	background-color: rgba(23, 123, 46, 0.2);
+}
+tr:nth-child(18) {
+	background-color: rgba(219, 10, 10, 0.5);
+}
+
+tr:nth-child(19) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+
+tr:nth-child(20) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+}
+
+/*Tableau Classement REGIONAL 1--- GROOT  */
+
+.coltabd .tableauae {
+     table tbody tr:nth-child(1) {
+	background-color: rgba(23, 123, 46, 0.6);
+}
+
+ table tbody tr:nth-child(13) {
+	background-color: rgba(219, 10, 10, 0.6);
+}
+
+ table tbody tr:nth-child(14) {
+	background-color: rgba(219, 10, 10, 0.6);
+}
+}
+
+/*Tableau National2 --- GROOT  */   
+
+.coltabd {
+    .tableauad table {
+         tbody tr:nth-child(1) {
+    	background-color: rgba(23, 123, 46, 0.6);
+        }
+
+         tbody tr:nth-child(3) {
+        	background-color: rgba(23, 123, 46, 0.6);
+        }
+
+         tbody tr:nth-child(14) {
+        	background-color: rgba(219, 10, 10, 0.6);
+        }
+
+         tbody tr:nth-child(15) {
+        	background-color: rgba(219, 10, 10, 0.6);
+        }
+
+         tbody tr:nth-child(16) {
+        	background-color: rgba(219, 10, 10, 0.6);
+        }
+    }
+    
+    .tablosc {
+         table {
+            font-family: 'Montserrat', sans-serif !important;
+            text-transform: uppercase;
+        }   
+
+         table thead th {
+          border-bottom: 5px solid #FFB600 !important;
+        	background-color: #191919;
+        	color: #FFB600;
+        }
+
+         table tbody tr:nth-child(1) {
+        	background-color: rgba(23, 123, 46, 0.6);
+        }
+
+         table tbody tr:nth-child(2) {
+        	background-color: rgba(23, 123, 46, 0.6);
+        }
+
+    }
+}
+
+/*Tableau Gestion Classement Chili */
+.coltabz table tbody {
+    tr:nth-child(1) {
+	background-color: rgba(255, 178, 0, 1);
+}
+
+ tr:nth-child(2) {
+	background-color: rgba(23, 123, 46, 0.9);
+}
+
+ tr:nth-child(3) {
+	background-color: rgba(23, 123, 46, 0.9);
+}
+
+ tr:nth-child(4) {
+	background-color: rgba(23, 123, 46, 0.9);
+}
+
+ tr:nth-child(5) {
+	background-color: rgba(23, 123, 46, 0.5);
+}
+
+ tr:nth-child(6) {
+	background-color: rgba(23, 123, 46, 0.5);
+}
+
+ tr:nth-child(7) {
+	background-color: rgba(23, 123, 46, 0.5);
+}
+
+ tr:nth-child(8) {
+	background-color: rgba(23, 123, 46, 0.5);
+}
+
+ tr:nth-child(15) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+
+ tr:nth-child(16) {
+	background-color: rgba(219, 10, 10, 0.8);
+}
+}
+
+/* Badge notification */
+
+.tableauac .badge-notification.clicks {
+    display: none;
+}
+
+.tableauac .span.badge.badge-notification.clicks {
+    display: none;
+}
+
+.coltabo .badge-notification.clicks {
+    display: none;
+}
+
+.coltabo .span.badge.badge-notification.clicks {
+    display: none;
+}
+
+.coltabn .badge-notification.clicks {
+    display: none;
+}
+
+.coltabn .span.badge.badge-notification.clicks {
+    display: none;
+}
+
+/*Tableau Scoreboard W-L-D Cobresal */
+
+.coltabv table {
+    width:100% !important;
+}
+
+.coltabv table tbody tr:nth-child(2) {
+    background-color : rgba(91, 196, 105,0.4);
+}
+
+.coltabw table {
+    float:left;
+    width:200px !important;
+}
+
+.coltabw table tbody tr:nth-child(4) {
+    background-color : rgba(91, 196, 105,0.6);
+}
+
+.coltabx table {
+    float:left;
+    width:200px !important;
+}
+
+.coltabx table tbody tr:nth-child(4) {
+    background-color : rgba(245, 227, 135,0.6);
+}
+
+.coltaby table {
+    float:left;
+    width:200px !important;
+}
+
+.coltaby table tbody tr:nth-child(4) {
+    background-color : rgba(245, 135, 135,0.6);
+}
+
+.coltabb .tableauag table th {
+    border-bottom: 5px solid #222222 !important;
+    background-color: #222222;
+    color: #fff;
+}
+
+.coltabb blockquote .tableauag  table th {
+    border-bottom: 5px solid #2d2a2a !important;
+    background-color: #2d2a2a;
+    color: #fff;
+}
+
+.coltaba .coltabd table tbody td:nth-child(5) {
+    font-size: 12px;
+}
+
+.coltaba .coltabd table tbody td:nth-child(1) {
+    font-size: 12px;
+}
+
+.tableauag table {
+    width : 100% !important;
+}
+
+.tableauag table tbody tr:nth-child(1) td:nth-child(1) {
+	background-color: rgba(219, 10, 10, 0.6);
+	text-transform: uppercase;
+}
+
+.tableauag table tbody tr:nth-child(2) td:nth-child(1) {
+	background-color: rgba(255, 215, 0, 0.6);
+	text-transform: uppercase;
+}
+
+.tableauag table tbody tr:nth-child(3) td:nth-child(1) {
+	background-color: rgba(124,252,0, 0.6);
+	text-transform: uppercase;
+}
+
+
+.tableauad .tableauae table tbody tr:nth-child(1) {
+    background-color: rgba(212, 195, 55, 0.5);
+    }
+
+.tableauad .tableauae table tbody tr:nth-child(2) {
+    background-color: rgba(190, 189, 182, 0.7);
+    }
+
+.tableauad .tableauae table tbody tr:nth-child(3) {
+    background-color: rgba(190, 189, 182, 0.5);
+    }
+.tableauad .tableauae table tbody tr:nth-child(4) {
+    background-color: rgba(190, 189, 182, 0.5);
+    }
+
+.tableauad .tableauae table tbody tr:nth-child(5) {
+    background-color: rgba(190, 189, 182, 0.5);
+    }
+    
+.tableauad .tableauae table tbody tr:nth-child(6) {
+    background-color: rgba(190, 189, 182, 0.5);
+    }
+    
+    
+.topic-list .link-bottom-line .topic-creator {
+    display: none;
+}

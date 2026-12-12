@@ -1,0 +1,40 @@
+.infox table tbody {
+        
+        tr:nth-child(1), tr:nth-child(2), tr:nth-child(3), tr:nth-child(4) {
+            td:nth-child(1), td:nth-child(2) {
+                --header_background: #3747ba;
+                border: 0.1rem solid var(--header_background);
+            }
+        }
+        
+        tr:nth-child(5) {
+            td:nth-child(1), td:nth-child(2){
+                --header_background: #e85c24;
+                border: 0.1rem solid var(--header_background);
+            }
+        }
+        
+        tr:nth-child(6) {
+            td:nth-child(1), td:nth-child(2) {
+                --header_background: #02BF13;
+                border: 0.1rem solid var(--header_background);
+            }
+        }
+    }
+    
+.infoy table tbody {
+        
+        tr:nth-child(1) {
+            td:nth-child(1), td:nth-child(2) {
+                --header_background: #780d0d;
+                border: 0.1rem solid var(--header_background);
+            }
+        }
+        
+        tr:nth-child(2), tr:nth-child(3) {
+            td:nth-child(1), td:nth-child(2) {
+                --header_background: #ff0000;
+                border: 0.1rem solid var(--header_background);
+            }
+        }
+    }
