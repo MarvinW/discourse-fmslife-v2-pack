@@ -94,6 +94,10 @@ function dessinerLignes(horizontal) {
 // flèches en tête : ↑ ^ montent, ↓ v descendent
 const FLECHES = /^(?:[↑↓^]|v(?=[\s↑↓^vA-ZÀ-ÖØ-Þ]))+\s*/u;
 
+// distance (en % de la largeur) entre la touche et le joueur le plus excentré,
+// selon le nombre de joueurs dans la ligne
+const MARGES = { 2: 30, 3: 14, 4: 12, 5: 10 };
+
 function lireDecalage(texte) {
   const m = texte.match(FLECHES);
   if (!m) {
@@ -220,9 +224,12 @@ export function rendreCompo(bloc) {
         : nbLignes === 1
           ? 50
           : yDef - ((r - 1) * (yDef - yAtt)) / (nbLignes - 1);
-    const largeur = 76 / nb; // place disponible par joueur, en %
+    const largeur = 76 / nb; // place pour le nom de chaque joueur, en %
+    // les joueurs des côtés vont jusqu'aux couloirs : plus la ligne compte
+    // de joueurs, plus les extérieurs sont proches de la touche
+    const marge = MARGES[nb] ?? 10;
     for (let i = 0; i < nb; i++) {
-      const x = 12 + largeur * (i + 0.5);
+      const x = nb === 1 ? 50 : marge + (i * (100 - 2 * marge)) / (nb - 1);
       const j = joueurs[index] || { numero: "", nom: "?", decalage: 0 };
       index++;
       const el = document.createElement("div");
