@@ -55,5 +55,5 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Milieu en triangle : pointe basse `schema=4-1-2-3`, pointe haute `schema=4-2-1-3`, avec `libelle="4-3-3"` si on veut garder l'appellation.
 - Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
 - Terrain horizontal (attaque à droite) dès que le message fait au moins 560 px de large (ordinateur), vertical en dessous (mobile, fenêtre étroite).
-- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
+- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Dans un sujet qui porte une balise `jelly_…` (jelly_rouge, jelly_bleu…), seule la compo change de couleurs : la couleur du jelly remplace la 2e couleur du thème (pastilles, contour et numéro des pions) et une teinte foncée du même jelly remplace la couleur principale (intérieur des pions). Variables : `--compo-accent` et `--compo-fond`. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
 - Le réglage `svg_icons` doit garder `futbol` (icône du bouton de l'éditeur).

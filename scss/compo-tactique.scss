@@ -14,6 +14,22 @@
     container: fmscompo / inline-size;
   }
 
+  // Deux couleurs propres à la compo :
+  //  --compo-accent : pastilles, contour et numéro des pions (2e couleur du thème)
+  //  --compo-fond   : intérieur des pions (couleur principale du thème)
+  .fms-compo {
+    --compo-accent: var(--header_primary);
+    --compo-fond: var(--tertiary);
+  }
+
+  // Sujet avec une balise jelly_… : le thème remplace sa couleur principale par
+  // celle du jelly (--tertiary) mais met du blanc en 2e couleur. La compo prend
+  // le jelly comme accent et une teinte foncée du même jelly pour le fond des pions.
+  body[class*="tag-jelly_"] .fms-compo {
+    --compo-accent: var(--tertiary);
+    --compo-fond: color-mix(in srgb, var(--tertiary) 38%, #000);
+  }
+
   .fms-compo {
     max-width: 400px;
     margin: 0.8em auto;
@@ -34,9 +50,9 @@
 
   .fms-compo__schema {
     padding: 0.1em 0.6em;
-    border: 0.1rem solid var(--header_primary);
+    border: 0.1rem solid var(--compo-accent);
     border-radius: 0.7em;
-    color: var(--header_primary);
+    color: var(--compo-accent);
     font-weight: 700;
     font-size: 0.85em;
     letter-spacing: 0.04em;
@@ -49,7 +65,7 @@
     margin-left: auto;
     min-width: 0;
     padding: 0.1em 0.6em;
-    border: 0.1rem solid var(--header_primary);
+    border: 0.1rem solid var(--compo-accent);
     border-radius: 0.7em;
     color: var(--primary);
     font-weight: 700;
@@ -137,9 +153,9 @@
     width: var(--pion);
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 0.15rem solid var(--header_primary);
-    background: var(--tertiary);
-    color: var(--header_primary);
+    border: 0.15rem solid var(--compo-accent);
+    background: var(--compo-fond);
+    color: var(--compo-accent);
     font-size: clamp(8px, 3cqw, 13px);
     font-weight: 700;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
@@ -147,9 +163,9 @@
   }
 
   .fms-compo__joueur.--gardien .fms-compo__pion {
-    background: var(--header_primary);
-    border-color: var(--tertiary);
-    color: var(--tertiary);
+    background: var(--compo-accent);
+    border-color: var(--compo-fond);
+    color: var(--compo-fond);
   }
 
   // ── Terrain horizontal (attaque à droite) quand il y a la place ──
