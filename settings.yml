@@ -58,3 +58,14 @@ module_progress_bar:
   default: true
   description: "Barres de progression"
 
+
+module_compo_tactique:
+  type: bool
+  default: true
+  description: "Compo tactique : balise [wrap=compo schema=4-3-3] dessinant un terrain avec 11 pions, et bouton dans l'éditeur"
+
+svg_icons:
+  type: list
+  list_type: icon
+  default: "futbol"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol » : bouton Compo tactique de l'éditeur)"

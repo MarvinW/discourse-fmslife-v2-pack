@@ -1,10 +1,10 @@
 # V2 FMSLife_Pack
 
-C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens composants maison, et chacun devient un **module** qu'on peut activer ou désactiver.
+C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens composants maison, plus le module « compo tactique ». Chaque partie est un **module** qu'on peut activer ou désactiver.
 
 ## Activer ou désactiver un module
 Dans Discourse : Admin → Personnaliser → Composants → **V2 FMSLife_Pack** → **Réglages**, puis cocher ou décocher `module_…`.
-Un module désactivé n'envoie plus aucun CSS aux visiteurs.
+Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique).
 
 | Réglage | Fichier(s) | Rôle | Ancien composant |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs.
 | `module_jelly_table` | `scss/jelly-table.scss` | tableaux Jelly par club | FMSLife_Jelly_Table |
 | `module_jelly_wt_table` | `scss/jelly-wt-table.scss` | tableaux World Tour | FMSLife_Jelly_WT_Table |
 | `module_progress_bar` | `scss/progress-bar.scss` | barres de progression | FMSLife_Progress_bar |
+| `module_compo_tactique` | `scss/compo-tactique.scss`, `javascripts/discourse/api-initializers/fms-compo-tactique.js`, `locales/` | terrain avec 11 pions à partir de la balise `[wrap=compo]`, et bouton ⚽ dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -32,3 +33,23 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs.
 - Les `@import url(...)` de polices Google doivent rester **en tête** de `common/common.scss`. Sass n'autorise pas à les rendre conditionnels : ils restent donc chargés même si le module qui s'en sert est désactivé.
 - **Ajouter une image** : la placer dans `assets/`, la déclarer dans `about.json` (`"nom": "assets/fichier.png"`), puis l'utiliser en SCSS avec `url($nom)`.
 - **Ajouter un module** : créer `scss/mon-module.scss` avec son bloc `@if $module_mon_module == "true" { … }`, ajouter le réglage dans `settings.yml` et l'`@import` dans `common/common.scss`.
+
+## Compo tactique (`module_compo_tactique`)
+À écrire dans un message (ou insérer avec le bouton ⚽ de l'éditeur) :
+
+```text
+[wrap=compo schema=4-3-3 titre="Mon XI"]
+1 Donnarumma
+2 Hakimi, 5 Marquinhos, Pacho, 25 Mendes
+17 Vitinha, 87 Neves, 33 Zaïre-Emery
+14 Doué, 10 Dembélé, 7 Kvaratskhelia
+[/wrap]
+```
+
+- `schema` : n'importe quelle suite de chiffres dont le total fait 10 (4-4-2, 4-2-3-1, 3-5-2, 5-3-2, 3-4-2-1…). Par défaut : 4-4-2.
+- `titre` : facultatif, s'affiche à côté du schéma.
+- Joueurs : le gardien d'abord, puis de la défense à l'attaque, de gauche à droite. Séparés par des retours à la ligne, des virgules ou des points-virgules (la disposition en lignes ne compte pas, seul l'ordre compte).
+- Un numéro devant le nom (`10 Dembélé`) s'affiche dans le pion.
+- Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
+- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`). Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
+- Le réglage `svg_icons` doit garder `futbol` (icône du bouton de l'éditeur).
