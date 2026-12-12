@@ -63,6 +63,9 @@
   @each $nom, $couleur in $fv-jelly {
     .jelly_#{$nom} .fms-visuel {
       @include fv-couleurs-jelly($couleur);
+      // le bloc jelly a déjà son cadre : pas de second cadre autour du visuel
+      border-color: transparent;
+      margin-block: 0.3em;
     }
   }
 
@@ -70,5 +73,6 @@
   .jelly_noir .fms-visuel {
     --fv-accent: #d0d0d0;
     --fv-bord: #d0d0d0;
+    border-color: transparent;
   }
 }

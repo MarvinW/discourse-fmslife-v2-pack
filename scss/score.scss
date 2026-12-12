@@ -197,4 +197,42 @@
     font-size: 0.8em;
     text-align: center;
   }
+
+  // couleurs des clubs (code #… dans le nom) : côté teinté, moitié du score,
+  // trait sous le nom, petite ligne du nom
+  .fms-score.--club-dom,
+  .fms-score.--club-ext {
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--club-dom, transparent) 16%, transparent),
+        transparent 38%,
+        transparent 62%,
+        color-mix(in srgb, var(--club-ext, transparent) 16%, transparent)
+      ),
+      var(--secondary);
+
+    .fms-score__chiffres {
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--club-dom, var(--fv-fond)) 55%, #000) 50%,
+        color-mix(in srgb, var(--club-ext, var(--fv-fond)) 55%, #000) 50%
+      );
+      color: #fff;
+    }
+  }
+
+  .fms-score__equipe.--couleur.--dom { --club: var(--club-dom); }
+  .fms-score__equipe.--couleur.--ext { --club: var(--club-ext); }
+
+  .fms-score__equipe.--couleur .fms-score__nom {
+    small {
+      color: color-mix(in srgb, var(--club) 75%, #fff);
+    }
+
+    span {
+      padding-bottom: 0.08em;
+      border-bottom: 0.12em solid var(--club);
+    }
+  }
 }

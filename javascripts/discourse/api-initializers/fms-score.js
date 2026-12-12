@@ -12,6 +12,8 @@
 //  - logo : un émoji (:vianense:) ou une image envoyée (affichée en grand)
 //  - nom : « // » coupe le nom en deux lignes, la partie la plus longue en petit
 //    (Sport Lisboa de // Benfica, Vianense // Sporting Club)
+//  - couleur du club : un code #rrggbb (ou #rgb) dans le nom (Benfica #e30613) ;
+//    elle teinte le côté du club, sa moitié du score et le trait sous son nom
 //  - buteurs : « Nom minute », séparés par des virgules ; « pen » ou « csc » après
 //    la minute (S.Mata 67 pen). Les buts d'un même joueur sont regroupés.
 // Paramètres facultatifs : competition (émojis acceptés), lieu, tab="4-3" (tirs au but).
@@ -116,9 +118,18 @@ function lireButeurs(texte) {
 }
 
 function lireEquipe(ligne) {
-  const [nom = "", score = "", buteurs = ""] = ligne.texte
+  const [brut = "", score = "", buteurs = ""] = ligne.texte
     .split("|")
     .map((s) => s.trim());
+  // couleur du club : #rrggbb ou #rgb n'importe où dans le nom
+  let couleur = "";
+  const nom = brut
+    .replace(/(^|\s)(#(?:[0-9a-f]{6}|[0-9a-f]{3}))(?=\s|$)/i, (_, avant, c) => {
+      couleur = c;
+      return avant;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
   // « // » : deux lignes ; la partie la plus longue s'affiche en petit, à sa place
   // (« Sport Lisboa de // Benfica » : petit au-dessus ; « Vianense // Sporting Club » :
   // petit en dessous)
@@ -138,6 +149,7 @@ function lireEquipe(ligne) {
   }
   return {
     logo: ligne.logo,
+    couleur,
     petit,
     petitDessous,
     nom: nomPrincipal || "?",
@@ -147,7 +159,10 @@ function lireEquipe(ligne) {
 }
 
 function blocEquipe(eq, cote) {
-  const div = creer("div", `fms-score__equipe --${cote}`);
+  const div = creer(
+    "div",
+    `fms-score__equipe --${cote}${eq.couleur ? " --couleur" : ""}`
+  );
   if (eq.logo) {
     const grand = !eq.logo.classList.contains("emoji");
     const logo = creer("div", `fms-score__logo${grand ? " --grand" : ""}`);
@@ -206,6 +221,16 @@ export function rendreScore(bloc) {
   const [dom, ext] = lignes.map(lireEquipe);
 
   const score = creer("div", "fms-score fms-visuel");
+  // couleurs des clubs : chaque côté prend la sienne (sinon celle du thème)
+  [
+    ["dom", dom],
+    ["ext", ext],
+  ].forEach(([cote, eq]) => {
+    if (eq.couleur) {
+      score.style.setProperty(`--club-${cote}`, eq.couleur);
+      score.classList.add(`--club-${cote}`);
+    }
+  });
   const vDom = parseInt(dom.score, 10);
   const vExt = parseInt(ext.score, 10);
   score.setAttribute(
