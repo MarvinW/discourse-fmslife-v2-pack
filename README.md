@@ -50,6 +50,9 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - `titre` : facultatif, s'affiche encadré en haut à droite (coupé par « … » s'il est trop long).
 - Joueurs : le gardien d'abord, puis de la défense à l'attaque, de gauche à droite. Séparés par des retours à la ligne, des virgules ou des points-virgules (la disposition en lignes ne compte pas, seul l'ordre compte).
 - Un numéro devant le nom (`10 Dembélé`) s'affiche dans le pion.
+- `libelle` : facultatif, texte de la pastille à la place du schéma. Exemple : `schema=4-1-2-3 libelle="4-3-3 pointe basse"` (le placement suit `schema`, la pastille affiche le libellé).
+- Flèches devant un nom pour décaler un joueur dans sa ligne, d'un tiers de l'écart entre deux lignes par flèche (3 au maximum) : `↑` ou `^` pour monter, `↓` ou `v` pour descendre. Exemple : `^^Hakimi` (latéral offensif), `v Vitinha`. Avec un numéro, les flèches vont avant ou après : `^^2 Hakimi`, `2 ^^Hakimi` ou `2^^Hakimi`. Un `v` minuscule ne compte comme flèche que s'il est suivi d'une majuscule, d'un espace ou d'une autre flèche : `van Dijk` reste un nom.
+- Milieu en triangle : pointe basse `schema=4-1-2-3`, pointe haute `schema=4-2-1-3`, avec `libelle="4-3-3"` si on veut garder l'appellation.
 - Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
 - Terrain horizontal (attaque à droite) dès que le message fait au moins 560 px de large (ordinateur), vertical en dessous (mobile, fenêtre étroite).
 - Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.

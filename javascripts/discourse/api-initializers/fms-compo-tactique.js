@@ -13,6 +13,11 @@
 // Ordre des joueurs : le gardien, puis de la défense à l'attaque, de gauche à droite.
 // Séparateurs acceptés : retour à la ligne, virgule ou point-virgule.
 // Un numéro devant le nom (« 10 Dembélé ») s'affiche dans le pion.
+// Flèches devant un nom pour décaler le joueur dans sa ligne (un tiers de l'écart
+// entre deux lignes par flèche) : ↑ ou ^ pour monter, ↓ ou v pour descendre
+// (« ^^Hakimi », « v Vitinha »). Un « v » minuscule ne compte comme flèche que
+// s'il est suivi d'une majuscule, d'un espace ou d'une autre flèche (« van Dijk » reste intact).
+// Paramètre libelle="4-3-3 pointe basse" : texte de la pastille à la place du schéma.
 
 import { apiInitializer } from "discourse/lib/api";
 
@@ -86,6 +91,25 @@ function dessinerLignes(horizontal) {
   return svg;
 }
 
+// flèches en tête : ↑ ^ montent, ↓ v descendent
+const FLECHES = /^(?:[↑↓^]|v(?=[\s↑↓^vA-ZÀ-ÖØ-Þ]))+\s*/u;
+
+function lireDecalage(texte) {
+  const m = texte.match(FLECHES);
+  if (!m) {
+    return [0, texte];
+  }
+  let d = 0;
+  for (const c of m[0]) {
+    if (c === "↑" || c === "^") {
+      d++;
+    } else if (c === "↓" || c === "v") {
+      d--;
+    }
+  }
+  return [Math.max(-3, Math.min(3, d)), texte.slice(m[0].length)];
+}
+
 function lireJoueurs(bloc) {
   const texte = [...bloc.querySelectorAll("p")]
     .map((p) => p.innerText)
@@ -95,8 +119,17 @@ function lireJoueurs(bloc) {
     .map((s) => s.trim())
     .filter(Boolean)
     .map((s) => {
-      const m = s.match(/^(\d{1,2})[\s.\-:]+(.+)$/);
-      return m ? { numero: m[1], nom: m[2].trim() } : { numero: "", nom: s };
+      // flèches avant ou après le numéro : « ^^2 Hakimi », « 2 ^^Hakimi » ou « 2^^Hakimi »
+      let [decalage, reste] = lireDecalage(s);
+      let numero = "";
+      const m = reste.match(/^(\d{1,2})(?:[\s.\-:]+|(?=[↑↓^]))(.+)$/u);
+      if (m) {
+        numero = m[1];
+        const [d2, r2] = lireDecalage(m[2]);
+        decalage += d2;
+        reste = r2;
+      }
+      return { numero, nom: reste.trim() || "?", decalage };
     });
 }
 
@@ -142,7 +175,7 @@ export function rendreCompo(bloc) {
   tete.className = "fms-compo__tete";
   const pastille = document.createElement("span");
   pastille.className = "fms-compo__schema";
-  pastille.textContent = schema;
+  pastille.textContent = bloc.dataset.libelle || schema;
   tete.appendChild(pastille);
   if (bloc.dataset.titre) {
     const titre = document.createElement("span");
@@ -164,6 +197,8 @@ export function rendreCompo(bloc) {
   // gardien assez loin du bord pour que son nom tienne, attaque avant la surface
   const hDef = 22;
   const hAtt = 78;
+  const ecartY = (yDef - yAtt) / Math.max(1, nbLignes - 1);
+  const ecartH = (hAtt - hDef) / Math.max(1, nbLignes - 1);
   const longueur = (r) => {
     if (r === 0) {
       return 10;
@@ -188,13 +223,16 @@ export function rendreCompo(bloc) {
     const largeur = 76 / nb; // place disponible par joueur, en %
     for (let i = 0; i < nb; i++) {
       const x = 12 + largeur * (i + 0.5);
-      const j = joueurs[index] || { numero: "", nom: "?" };
+      const j = joueurs[index] || { numero: "", nom: "?", decalage: 0 };
       index++;
       const el = document.createElement("div");
       el.className = "fms-compo__joueur" + (r === 0 ? " --gardien" : "");
       el.style.setProperty("--x", `${x}%`);
-      el.style.setProperty("--y", `${y}%`);
-      el.style.setProperty("--h", `${h}%`);
+      // décalage : un tiers de l'écart entre deux lignes par flèche
+      const yJ = Math.max(6, Math.min(95, y - (j.decalage * ecartY) / 3));
+      const hJ = Math.max(6, Math.min(92, h + (j.decalage * ecartH) / 3));
+      el.style.setProperty("--y", `${yJ}%`);
+      el.style.setProperty("--h", `${hJ}%`);
       el.style.setProperty("--place", `${Math.min(largeur, 30)}%`);
       const nom = document.createElement("span");
       nom.className = "fms-compo__nom";
