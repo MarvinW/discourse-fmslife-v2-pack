@@ -169,7 +169,7 @@ export function rendreCompo(bloc) {
   const joueurs = lireJoueurs(bloc);
   const rangs = [1, ...lignes]; // gardien + lignes
   const compo = document.createElement("div");
-  compo.className = "fms-compo";
+  compo.className = "fms-compo fms-visuel";
   compo.setAttribute("role", "img");
   compo.setAttribute(
     "aria-label",

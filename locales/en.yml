@@ -2,3 +2,6 @@ en:
   compo:
     bouton: "Insert a tactical line-up"
     exemple: "Goalkeeper\nLB, CB, CB, RB\nLM, CM, RM\nLW, ST, RW"
+  score:
+    bouton: "Insert a match score"
+    exemple: "Home team | 2 | Scorer 12, Scorer 78 pen\nAway team | 1 | Scorer 45+2"

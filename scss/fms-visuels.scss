@@ -1,0 +1,74 @@
+// Couleurs communes aux visuels du pack (compo tactique, score…) : élément racine
+// de classe .fms-visuel. Trois variables :
+//  --fv-accent : pastilles, contours vifs, numéros (2e couleur du thème)
+//  --fv-fond   : remplissages (couleur principale du thème)
+//  --fv-bord   : contour du bloc et des étiquettes
+// Dans un bloc [jelly_…] ou un sujet étiqueté jelly_…, elles suivent la couleur du jelly.
+@mixin fv-couleurs-jelly($c) {
+  --fv-accent: #{$c};
+  --fv-fond: color-mix(in srgb, #{$c} 38%, #000);
+  --fv-bord: color-mix(in srgb, #{$c} 60%, transparent);
+}
+
+@if $module_compo_tactique == "true" or $module_score == "true" {
+  // couleurs par défaut : celles du thème
+  .fms-visuel {
+    --fv-accent: var(--header_primary);
+    --fv-fond: var(--tertiary);
+    --fv-bord: var(--tertiary);
+  }
+
+  // 1) Sujet qui porte une étiquette jelly_… : le thème a déjà mis la couleur
+  //    du jelly dans --tertiary (mais du blanc en 2e couleur)
+  body[class*="tag-jelly_"] .fms-visuel {
+    @include fv-couleurs-jelly(var(--tertiary));
+  }
+
+  // 2) Visuel placé dans un bloc [jelly_rouge]…[/jelly_rouge] (BBCode du module
+  //    electric_menu) : couleur du bloc. Prioritaire sur l'étiquette du sujet.
+  //    Liste tirée des bordures des blocs de scss/electric-menu.scss.
+  $fv-jelly: (
+    "orange": var(--primaryUEL),
+    "bleu": var(--grootBlue),
+    "jaune": var(--grootYellow),
+    "violet": var(--grootViolet),
+    "vert": var(--grootSporting),
+    "rouge": var(--grootRed2),
+    "cyan": var(--grootSudamericana),
+    "rose": var(--grootPinkPunk),
+    "gris": var(--grootGrey),
+    "vertfluo": var(--grootFluoG),
+    "sapin": var(--grootConcacaf),
+    "canard": var(--grootCanard),
+    "salmon": var(--grootAFC),
+    "liberta": var(--grootLiberta),
+    "conference": var(--primaryUEFACL),
+    "parme": var(--grootParma),
+    "rosepastel": var(--grootPink),
+    "champions": var(--grootChampions),
+    "orangepastel": var(--grootOrangePastel),
+    "jaunepastel": var(--grootJaunePastel),
+    "jaunefluo": var(--grootJauneFluo),
+    "or": var(--grootOr),
+    "orpastel": var(--grootOrPastel),
+    "bordeaux": var(--grootBordeaux),
+    "burgundy": var(--grootBurgundy),
+    "rosefluo": var(--grootRoseFluo),
+    "marron": var(--grootMarron),
+    "terracotta": var(--grootTerracotta),
+    "noir": var(--grootNoir),
+    "blanc": var(--grootBlanc),
+  );
+
+  @each $nom, $couleur in $fv-jelly {
+    .jelly_#{$nom} .fms-visuel {
+      @include fv-couleurs-jelly($couleur);
+    }
+  }
+
+  // le noir resterait invisible sur fond sombre : accent gris clair
+  .jelly_noir .fms-visuel {
+    --fv-accent: #d0d0d0;
+    --fv-bord: #d0d0d0;
+  }
+}

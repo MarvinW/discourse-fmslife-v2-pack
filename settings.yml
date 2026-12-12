@@ -64,8 +64,13 @@ module_compo_tactique:
   default: true
   description: "Compo tactique : balise [wrap=compo schema=4-3-3] dessinant un terrain avec 11 pions, et bouton dans l'éditeur"
 
+module_score:
+  type: bool
+  default: true
+  description: "Score de match : balise [wrap=score] (équipes, logos, score, buteurs), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol » : bouton Compo tactique de l'éditeur)"
+  default: "futbol|trophy"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol » ni « trophy » : boutons Compo tactique et Score de l'éditeur)"

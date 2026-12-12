@@ -2,3 +2,6 @@ fr:
   compo:
     bouton: "Insérer une compo tactique"
     exemple: "Gardien\nDéf G, Déf C, Déf C, Déf D\nMil G, Mil C, Mil D\nAtt G, Att C, Att D"
+  score:
+    bouton: "Insérer un score de match"
+    exemple: "Équipe à domicile | 2 | Buteur 12, Buteur 78 pen\nÉquipe à l'extérieur | 1 | Buteur 45+2"

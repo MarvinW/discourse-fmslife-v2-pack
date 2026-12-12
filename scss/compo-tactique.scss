@@ -1,13 +1,6 @@
 // Module « compo_tactique » : terrain + pions dessinés par
 // javascripts/discourse/api-initializers/fms-compo-tactique.js
-// Style FMSLife : bloc à contour arrondi, couleurs du thème actif (--tertiary, --header_primary).
-// Couleurs jelly : la compo prend la couleur du jelly comme accent et une teinte
-// foncée du même jelly pour l'intérieur des pions (et un contour atténué).
-@mixin compo-couleurs-jelly($c) {
-  --compo-accent: #{$c};
-  --compo-fond: color-mix(in srgb, #{$c} 38%, #000);
-  --compo-bord: color-mix(in srgb, #{$c} 60%, transparent);
-}
+// Style FMSLife : bloc à contour arrondi. Couleurs : scss/fms-visuels.scss (--fv-*).
 
 @if $module_compo_tactique == "true" {
 
@@ -22,75 +15,12 @@
     container: fmscompo / inline-size;
   }
 
-  // Deux couleurs propres à la compo :
-  //  --compo-accent : pastilles, contour et numéro des pions (2e couleur du thème)
-  //  --compo-fond   : intérieur des pions (couleur principale du thème)
-  //  --compo-bord   : contour du bloc et des étiquettes de noms
-  .fms-compo {
-    --compo-accent: var(--header_primary);
-    --compo-fond: var(--tertiary);
-    --compo-bord: var(--tertiary);
-  }
-
-  // 1) Sujet qui porte une étiquette jelly_… : le thème a déjà mis la couleur
-  //    du jelly dans --tertiary (mais du blanc en 2e couleur)
-  body[class*="tag-jelly_"] .fms-compo {
-    @include compo-couleurs-jelly(var(--tertiary));
-  }
-
-  // 2) Compo placée dans un bloc [jelly_rouge]…[/jelly_rouge] (BBCode du module
-  //    electric_menu) : couleur du bloc. Prioritaire sur l'étiquette du sujet.
-  //    Liste tirée des bordures des blocs de scss/electric-menu.scss.
-  $compo-jelly: (
-    "orange": var(--primaryUEL),
-    "bleu": var(--grootBlue),
-    "jaune": var(--grootYellow),
-    "violet": var(--grootViolet),
-    "vert": var(--grootSporting),
-    "rouge": var(--grootRed2),
-    "cyan": var(--grootSudamericana),
-    "rose": var(--grootPinkPunk),
-    "gris": var(--grootGrey),
-    "vertfluo": var(--grootFluoG),
-    "sapin": var(--grootConcacaf),
-    "canard": var(--grootCanard),
-    "salmon": var(--grootAFC),
-    "liberta": var(--grootLiberta),
-    "conference": var(--primaryUEFACL),
-    "parme": var(--grootParma),
-    "rosepastel": var(--grootPink),
-    "champions": var(--grootChampions),
-    "orangepastel": var(--grootOrangePastel),
-    "jaunepastel": var(--grootJaunePastel),
-    "jaunefluo": var(--grootJauneFluo),
-    "or": var(--grootOr),
-    "orpastel": var(--grootOrPastel),
-    "bordeaux": var(--grootBordeaux),
-    "burgundy": var(--grootBurgundy),
-    "rosefluo": var(--grootRoseFluo),
-    "marron": var(--grootMarron),
-    "terracotta": var(--grootTerracotta),
-    "noir": var(--grootNoir),
-    "blanc": var(--grootBlanc),
-  );
-
-  @each $nom, $couleur in $compo-jelly {
-    .jelly_#{$nom} .fms-compo {
-      @include compo-couleurs-jelly($couleur);
-    }
-  }
-
-  // le noir resterait invisible sur fond sombre : accent gris clair
-  .jelly_noir .fms-compo {
-    --compo-accent: #d0d0d0;
-    --compo-bord: #d0d0d0;
-  }
 
   .fms-compo {
     max-width: 400px;
     margin: 0.8em auto;
     padding: 0.5em;
-    border: 0.1rem solid var(--compo-bord);
+    border: 0.1rem solid var(--fv-bord);
     border-radius: 0.7em;
     background: var(--secondary);
     box-sizing: border-box;
@@ -106,9 +36,9 @@
 
   .fms-compo__schema {
     padding: 0.1em 0.6em;
-    border: 0.1rem solid var(--compo-accent);
+    border: 0.1rem solid var(--fv-accent);
     border-radius: 0.7em;
-    color: var(--compo-accent);
+    color: var(--fv-accent);
     font-weight: 700;
     font-size: 0.85em;
     letter-spacing: 0.04em;
@@ -121,7 +51,7 @@
     margin-left: auto;
     min-width: 0;
     padding: 0.1em 0.6em;
-    border: 0.1rem solid var(--compo-accent);
+    border: 0.1rem solid var(--fv-accent);
     border-radius: 0.7em;
     color: var(--primary);
     font-weight: 700;
@@ -183,7 +113,7 @@
   .fms-compo__nom {
     max-width: 100%;
     padding: 0.3cqw 1.2cqw;
-    border: 0.1rem solid var(--compo-bord);
+    border: 0.1rem solid var(--fv-bord);
     border-radius: 0.6em;
     background: rgba(0, 0, 0, 0.7);
     color: #fff;
@@ -209,9 +139,9 @@
     width: var(--pion);
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 0.15rem solid var(--compo-accent);
-    background: var(--compo-fond);
-    color: var(--compo-accent);
+    border: 0.15rem solid var(--fv-accent);
+    background: var(--fv-fond);
+    color: var(--fv-accent);
     font-size: clamp(8px, 3cqw, 13px);
     font-weight: 700;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
@@ -219,9 +149,9 @@
   }
 
   .fms-compo__joueur.--gardien .fms-compo__pion {
-    background: var(--compo-accent);
-    border-color: var(--compo-fond);
-    color: var(--compo-fond);
+    background: var(--fv-accent);
+    border-color: var(--fv-fond);
+    color: var(--fv-fond);
   }
 
   // ── Terrain horizontal (attaque à droite) quand il y a la place ──

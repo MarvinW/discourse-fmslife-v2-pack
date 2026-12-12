@@ -1,10 +1,10 @@
 # V2 FMSLife_Pack
 
-C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens composants maison, plus le module « compo tactique ». Chaque partie est un **module** qu'on peut activer ou désactiver.
+C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens composants maison, plus les modules « compo tactique » et « score ». Chaque partie est un **module** qu'on peut activer ou désactiver.
 
 ## Activer ou désactiver un module
 Dans Discourse : Admin → Personnaliser → Composants → **V2 FMSLife_Pack** → **Réglages**, puis cocher ou décocher `module_…`.
-Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique).
+Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique et le score).
 
 | Réglage | Fichier(s) | Rôle | Ancien composant |
 |---|---|---|---|
@@ -21,6 +21,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_jelly_wt_table` | `scss/jelly-wt-table.scss` | tableaux World Tour | FMSLife_Jelly_WT_Table |
 | `module_progress_bar` | `scss/progress-bar.scss` | barres de progression | FMSLife_Progress_bar |
 | `module_compo_tactique` | `scss/compo-tactique.scss`, `javascripts/discourse/api-initializers/fms-compo-tactique.js`, `locales/` | terrain avec 11 pions à partir de la balise `[wrap=compo]`, et bouton ⚽ dans l'éditeur | nouveau (V2) |
+| `module_score` | `scss/score.scss`, `javascripts/discourse/api-initializers/fms-score.js`, `locales/` | score de match à partir de la balise `[wrap=score]`, et bouton 🏆 dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -55,5 +56,23 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Milieu en triangle : pointe basse `schema=4-1-2-3`, pointe haute `schema=4-2-1-3`, avec `libelle="4-3-3"` si on veut garder l'appellation.
 - Schéma invalide : un message d'erreur s'affiche à la place du terrain. Moins de 11 joueurs : les places vides montrent « ? ».
 - Terrain horizontal (attaque à droite) dès que le message fait au moins 560 px de large (ordinateur), vertical en dessous (mobile, fenêtre étroite).
-- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Couleurs jelly (uniquement pour la compo) : une compo placée dans un bloc `[jelly_rouge]…[/jelly_rouge]` (ou toute autre couleur jelly du module electric_menu) prend la couleur du bloc ; à défaut, dans un sujet étiqueté `jelly_…`, elle prend la couleur de l'étiquette. La couleur du jelly remplace la 2e couleur du thème (pastilles, contour et numéro des pions), une teinte foncée du même jelly remplace la couleur principale (intérieur des pions). Variables : `--compo-accent`, `--compo-fond`, `--compo-bord`. La liste `$compo-jelly` de `scss/compo-tactique.scss` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
-- Le réglage `svg_icons` doit garder `futbol` (icône du bouton de l'éditeur).
+- Le terrain prend les couleurs du thème actif (`--tertiary`, `--header_primary`), avec une pelouse translucide. Couleurs jelly (uniquement pour la compo) : une compo placée dans un bloc `[jelly_rouge]…[/jelly_rouge]` (ou toute autre couleur jelly du module electric_menu) prend la couleur du bloc ; à défaut, dans un sujet étiqueté `jelly_…`, elle prend la couleur de l'étiquette. La couleur du jelly remplace la 2e couleur du thème (pastilles, contour et numéro des pions), une teinte foncée du même jelly remplace la couleur principale (intérieur des pions). Voir « Couleurs communes des visuels » plus bas. Dans les e-mails et le RSS, on voit la liste des joueurs en texte.
+- Le réglage `svg_icons` doit garder `futbol` et `trophy` (icônes des boutons de l'éditeur).
+
+## Score de match (`module_score`)
+```text
+[wrap=score competition=":supertaca: Finale" lieu="Estádio Municipal de Leiria"]
+:sl_benfica: Sport Lisboa de // Benfica | 0
+![logo|200x200](upload://…) Vianense // Sporting Club | 3 | Mamadú 31, S.Mata 50, S.Mata 67 pen
+[/wrap]
+```
+
+- Deux lignes, domicile puis extérieur : `logo nom | score | buteurs`.
+- Logo : un émoji (taille moyenne) ou une image envoyée (grand logo, 200 px max conseillé).
+- `//` coupe le nom en deux lignes ; la partie la plus longue s'affiche en petit, à sa place (au-dessus ou en dessous).
+- Buteurs : `Nom minute`, séparés par des virgules ; `pen` ou `csc` après la minute ; `45+2` accepté. Les buts d'un même joueur sont regroupés (`S.Mata 50', 67' (pen)`).
+- Paramètres facultatifs : `competition` (émojis acceptés), `lieu`, `tab="4-3"` (tirs au but).
+- Le score du perdant est atténué. Couleurs : celles du thème, ou du jelly (bloc `[jelly_…]` ou étiquette du sujet), comme la compo tactique.
+
+## Couleurs communes des visuels (`scss/fms-visuels.scss`)
+Compo tactique et score partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
