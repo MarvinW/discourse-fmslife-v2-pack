@@ -84,30 +84,36 @@ function lireLignes(bloc) {
 
 // zones du corps, vues de face (le côté droit du joueur est à gauche)
 const ZONES = [
-  [/t[êe]te|commotion|cr[âa]ne|visage|nez|m[âa]choire|pommette|arcade/, 30, 9, true],
-  [/\bcou\b|nuque|cervical/, 30, 18, true],
-  [/[ée]paule|clavicule/, 19, 23],
-  [/coude/, 13, 42],
-  [/poignet|\bmain|doigt|pouce/, 10, 53],
-  [/\bbras|biceps|triceps|hum[ée]rus/, 15, 33],
-  [/c[ôo]te|thorax|pectoral|sternum/, 24, 32],
-  [/\bdos\b|lombaire|vert[èe]bre|dorsal/, 30, 40, true],
-  [/abdo|abdominal/, 30, 47, true],
-  [/hanche|bassin/, 23, 58],
-  [/adducteur|\baine|pubalgie|pubis/, 27, 63],
-  [/ischio|cuisse|quadriceps|f[ée]mur/, 25, 72],
-  [/genou|crois[ée]|m[ée]nisque|rotule|lca\b/, 24, 85],
-  [/mollet|tibia|p[ée]ron[ée]|fibula|jambe/, 24, 96],
-  [/cheville|achille|mall[ée]ole/, 24, 106],
-  [/\bpied|orteil|m[ée]tatarse|talon|plantaire/, 23, 112],
+  [/t[êe]te|commotion|cr[âa]ne|visage|nez|m[âa]choire|pommette|arcade/, 30, 9, true, "Tête"],
+  [/\bcou\b|nuque|cervical/, 30, 18, true, "Cou"],
+  [/[ée]paule|clavicule/, 19, 23, false, "Épaule"],
+  [/coude/, 13, 42, false, "Coude"],
+  [/poignet|\bmain|doigt|pouce/, 10, 53, false, "Main"],
+  [/\bbras|biceps|triceps|hum[ée]rus/, 15, 33, false, "Bras"],
+  [/c[ôo]te|thorax|pectoral|sternum/, 24, 32, false, "Thorax"],
+  [/\bdos\b|lombaire|vert[èe]bre|dorsal/, 30, 40, true, "Dos"],
+  [/abdo|abdominal/, 30, 47, true, "Abdominaux"],
+  [/hanche|bassin/, 23, 58, false, "Hanche"],
+  [/adducteur|\baine|pubalgie|pubis/, 27, 63, false, "Adducteurs"],
+  [/ischio/, 25, 72, false, "Ischio-jambiers"],
+  [/cuisse|quadriceps|f[ée]mur/, 25, 72, false, "Cuisse"],
+  [/genou|crois[ée]|m[ée]nisque|rotule|lca\b/, 24, 85, false, "Genou"],
+  [/mollet|tibia|p[ée]ron[ée]|fibula|jambe/, 24, 96, false, "Jambe"],
+  [/cheville|achille|mall[ée]ole/, 24, 106, false, "Cheville"],
+  [/\bpied|orteil|m[ée]tatarse|talon|plantaire/, 23, 112, false, "Pied"],
 ];
 
 function zone(texte) {
   const t = texte.toLowerCase();
-  for (const [re, x, y, centre] of ZONES) {
+  for (const [re, x, y, centre, nom] of ZONES) {
     if (re.test(t)) {
       const gauche = /gauche/.test(t) && !centre;
-      return { x: gauche ? 60 - x : x, y };
+      const droit = /droit/.test(t) && !centre;
+      return {
+        x: gauche ? 60 - x : x,
+        y,
+        nom: `${nom}${gauche ? " gauche" : droit ? (/e$|^Main$/.test(nom) ? " droite" : " droit") : ""}`,
+      };
     }
   }
   return null;
@@ -380,6 +386,192 @@ export function rendreInfirmerie(bloc) {
   bloc.appendChild(racine);
 }
 
+// --- annonce de blessure d'un joueur
+//
+//   [wrap=blessure joueur="Rui Pereira" poste="BU" club="Vianense"]
+//   ![photo](upload://…)
+//   Rupture des ligaments croisés du genou droit
+//   Durée | 7 mois
+//   Retour prévu | Octobre 2051
+//   Opéré cette semaine à Porto, il manquera le reste de la saison.
+//   [/wrap]
+//
+//  - image seule : photo du joueur ; première ligne de texte : la blessure ;
+//    lignes « libellé | valeur » : faits (« Durée », « Absence »,
+//    « Indisponibilité » donnent la gravité, « 2/3 semaines » la barre de
+//    rétablissement) ; autres lignes : communiqué
+//  - attributs : joueur, poste, club, date, titre (« Blessure »)
+export function rendreBlessure(bloc) {
+  if (bloc.dataset.fmsBlessure === "ok") {
+    return;
+  }
+  const d = bloc.dataset;
+  let photo = null;
+  bloc.querySelectorAll("img:not(.emoji):not(.avatar)").forEach((i) => {
+    photo ||= i;
+  });
+  const lignes = lireLignes(bloc);
+  let blessure = null;
+  const faits = [];
+  const texte = [];
+  lignes.forEach((c) => {
+    if (c.length >= 2) {
+      faits.push(c);
+    } else if (!blessure) {
+      blessure = c[0];
+    } else {
+      texte.push(c[0].noeuds);
+    }
+  });
+  if (!blessure && !d.joueur) {
+    return;
+  }
+  bloc.dataset.fmsBlessure = "ok";
+
+  const tout = [blessure?.texte, ...faits.map((f) => f.map((x) => x.texte).join(" "))].join(" ");
+  let st = statut(tout);
+  if (!st && texte.some((n) => /incertain|doute/i.test(n.map(texteDe).join("")))) {
+    st = "incertain";
+  }
+  const faitDuree = faits.find((f) => /dur[ée]e|absence|indispo|arr[êe]t|suspension|out/i.test(f[0].texte));
+  const du = duree(faitDuree?.[1].texte);
+  let gravite = "";
+  if (st !== "suspendu" && du) {
+    const reste = du.jours - (du.passe || 0);
+    gravite = reste <= 7 ? "legere" : reste <= 28 ? "moyenne" : "longue";
+  }
+  const z = zone(blessure?.texte || "");
+
+  const racine = creer("div", "fms-blessure fms-visuel");
+  if (gravite) {
+    racine.classList.add(`--${gravite}`);
+  }
+  if (st) {
+    racine.classList.add(`--${st}`);
+  }
+
+  // bandeau
+  const bandeau = creer("div", "fms-blessure__bandeau");
+  const croix = creer("span", "fms-blessure__croix");
+  croix.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="currentColor"/></svg>';
+  bandeau.appendChild(croix);
+  bandeau.appendChild(creer("span", "fms-blessure__titre", d.titre || (st === "suspendu" ? "Suspension" : "Blessure")));
+  const sous = [d.club, d.date].filter(Boolean).join(" · ");
+  if (sous) {
+    bandeau.appendChild(creer("span", "fms-blessure__sous", sous));
+  }
+  racine.appendChild(bandeau);
+
+  const corps = creer("div", "fms-blessure__corps");
+
+  // photo (ou initiales)
+  const face = creer("div", "fms-blessure__face");
+  if (photo) {
+    ["width", "height", "style"].forEach((a) => photo.removeAttribute(a));
+    face.appendChild(photo);
+  } else {
+    const init = (d.joueur || "?")
+      .split(/\s+/)
+      .map((m) => m[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    face.appendChild(creer("span", "fms-blessure__initiales", init));
+  }
+  if (d.poste) {
+    face.appendChild(creer("span", "fms-blessure__poste", d.poste));
+  }
+  corps.appendChild(face);
+
+  // informations
+  const info = creer("div", "fms-blessure__info");
+  if (d.joueur) {
+    info.appendChild(creer("div", "fms-blessure__nom", d.joueur));
+  }
+  if (blessure) {
+    const b = creer("div", "fms-blessure__blessure");
+    blessure.noeuds.forEach((n) => b.appendChild(n));
+    info.appendChild(b);
+  }
+  const tags = creer("div", "fms-blessure__tags");
+  if (st === "suspendu") {
+    tags.appendChild(creer("span", "--suspendu", "Suspendu"));
+  } else if (gravite) {
+    tags.appendChild(creer("span", `--${gravite}`, GRAVITES[gravite]));
+  }
+  if (st === "incertain") {
+    tags.appendChild(creer("span", "--incertain", "Incertain"));
+  } else if (st === "reprise") {
+    tags.appendChild(creer("span", "--reprise", "En reprise"));
+  }
+  if (tags.childNodes.length) {
+    info.appendChild(tags);
+  }
+  if (faits.length) {
+    const grille = creer("div", "fms-blessure__faits");
+    faits.forEach((f) => {
+      const c = creer("div", "fms-blessure__fait");
+      const lib = creer("span");
+      f[0].noeuds.forEach((n) => lib.appendChild(n));
+      c.appendChild(lib);
+      const v = creer("b");
+      if (f === faitDuree && du && du.passe !== null) {
+        const reste = Math.max(0, du.jours - du.passe);
+        v.textContent = reste ? `${libelleJours(reste)} restant${reste > 1 ? "s" : ""}` : "Retour imminent";
+        c.appendChild(v);
+        const piste = creer("span", "fms-blessure__progres");
+        const barre = creer("span");
+        barre.style.width = `${Math.min(100, (du.passe / du.jours) * 100)}%`;
+        piste.appendChild(barre);
+        c.appendChild(piste);
+        c.appendChild(creer("small", "", `sur ${libelleJours(du.jours)}`));
+      } else {
+        f.slice(1).forEach((x, i) => {
+          if (i) {
+            v.appendChild(document.createTextNode(" · "));
+          }
+          x.noeuds.forEach((n) => v.appendChild(n));
+        });
+        c.appendChild(v);
+      }
+      if (f === faitDuree) {
+        c.classList.add("--duree");
+      }
+      grille.appendChild(c);
+    });
+    info.appendChild(grille);
+  }
+  corps.appendChild(info);
+
+  // silhouette (ou carton)
+  const fig = creer("div", "fms-blessure__figure");
+  if (st === "suspendu") {
+    fig.appendChild(creer("div", "fms-infirmerie__carton"));
+  } else {
+    fig.appendChild(silhouette(z, gravite ? `--${gravite}` : ""));
+    if (z) {
+      fig.appendChild(creer("span", "fms-blessure__zone", z.nom));
+    }
+  }
+  corps.appendChild(fig);
+  racine.appendChild(corps);
+
+  if (texte.length) {
+    const t = creer("div", "fms-blessure__texte");
+    texte.forEach((noeuds, i) => {
+      if (i) {
+        t.appendChild(document.createElement("br"));
+      }
+      noeuds.forEach((n) => t.appendChild(n));
+    });
+    racine.appendChild(t);
+  }
+
+  bloc.classList.add("fms-blessure-source");
+  bloc.appendChild(racine);
+}
+
 export default apiInitializer((api) => {
   if (!settings.module_infirmerie) {
     return;
@@ -390,6 +582,10 @@ export default apiInitializer((api) => {
       elem.querySelectorAll('div.d-wrap[data-wrap="infirmerie"]').forEach((b) => {
         normaliser(b);
         rendreInfirmerie(b);
+      });
+      elem.querySelectorAll('div.d-wrap[data-wrap="blessure"]').forEach((b) => {
+        normaliser(b);
+        rendreBlessure(b);
       });
     },
     { id: "fms-infirmerie" }
@@ -404,6 +600,19 @@ export default apiInitializer((api) => {
         '[wrap=infirmerie club="" date=""]\n',
         "\n[/wrap]",
         themePrefix("infirmerie.exemple"),
+        { multiline: false }
+      ),
+  });
+
+  boutonModule(api, settings.menu_story, {
+    id: "fms_blessure",
+    icon: "user-injured",
+    title: themePrefix("blessure.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=blessure joueur="" poste="" club=""]\n',
+        "\n[/wrap]",
+        themePrefix("blessure.exemple"),
         { multiline: false }
       ),
   });

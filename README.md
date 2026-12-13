@@ -563,6 +563,23 @@ Tiago Mendes (DC) | Suspension | 2 matchs
 - `Suspension`, `suspendu`, `carton` : carton rouge à la place de la silhouette. `incertain` ou `doute` : incertain (non compté absent). `reprise` : en reprise.
 - Ligne sans `|` : section. Attributs : `club`, `date`, `titre` (« Infirmerie »). L'en-tête compte les absents et la répartition par gravité.
 
+### Annonce de blessure d'un joueur (`[wrap=blessure]`, même réglage)
+```text
+[wrap=blessure joueur="Rui Pereira" poste="BU" club="Vianense" date="12 mars 2051"]
+![photo](upload://…)
+Rupture des ligaments croisés du genou droit
+Durée | 7 mois
+Retour prévu | Octobre 2051
+Opération | Réussie
+Opéré cette semaine à Porto, il manquera le reste de la saison.
+[/wrap]
+```
+
+- Image seule : photo du joueur (sans photo, ses initiales). Première ligne de texte : la blessure ; la zone et le côté s'affichent sur une grande silhouette, avec leur nom.
+- Lignes `libellé | valeur` : faits en tuiles. La ligne `Durée` (ou Absence, Indisponibilité) donne la gravité et la couleur de la carte ; `2/3 semaines` affiche le temps restant et une barre de rétablissement.
+- Autres lignes : communiqué, sous la carte. `Suspension` comme blessure : carton rouge à la place de la silhouette.
+- Attributs : `joueur`, `poste`, `club`, `date`, `titre` (« Blessure »).
+
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
 Les étoiles de niveau et de potentiel (`.fv-etoiles`, `.fv-note`) sont aussi définies ici, partagées par l'effectif et la fiche joueur.

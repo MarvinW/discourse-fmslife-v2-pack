@@ -73,3 +73,6 @@ fr:
   infirmerie:
     bouton: "Insérer un bulletin de l'infirmerie"
     exemple: "Joueur (BU) | Entorse de la cheville gauche | 2/3 semaines\nJoueur (MC) | Élongation à l'ischio | 10 jours | incertain pour samedi\nJoueur (DC) | Suspension | 2 matchs"
+  blessure:
+    bouton: "Insérer une annonce de blessure"
+    exemple: "Rupture des ligaments croisés du genou droit\nDurée | 7 mois\nRetour prévu | Octobre\nCommuniqué du club."
