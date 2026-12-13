@@ -217,6 +217,19 @@ const saisonCourte = (s) => {
   return m ? `${m[1]}/${m[2]}` : s;
 };
 
+// texte du pion : « 7e, qualif Conference » → « 7e » ; titre → ★ ; finale perdue → F
+function pionCourt(ev) {
+  const premier = ev.resultat.split(/[,;(]/)[0].trim();
+  const t = sansAccent(premier);
+  if (ev.type === "titre" && /^(champion|vainqueur|titre|sacre|gagnant)/.test(t)) {
+    return "★";
+  }
+  if (/^(finale|finaliste)$/.test(t)) {
+    return "F";
+  }
+  return premier.length > 7 ? `${premier.slice(0, 6)}…` : premier;
+}
+
 const ICONES = { titre: "★", montee: "▲", descente: "▼", europe: "✦", finale: "◆", fort: "●" };
 
 function rendreFrise(bloc) {
@@ -319,13 +332,28 @@ function rendreFrise(bloc) {
 
   // --- la frise
   const defil = creer("div", "fms-frise__defil");
+  if (ordre.every((k) => comps.get(k).noeuds.some((n) => n.nodeName === "IMG"))) {
+    racine.classList.add("--logos");
+  }
   const grille = creer("div", "fms-frise__grille");
   grille.style.setProperty("--n", saisons.length);
   ordre.forEach((cle, r) => {
     const c = comps.get(cle);
     const lab = creer("div", "fms-frise__comp");
     lab.style.gridRow = r + 1;
-    c.noeuds.forEach((n) => lab.appendChild(n.nodeName === "IMG" ? nettoyer(n) : n));
+    // logo (emoji) puis nom ; sur mobile, le logo seul s'il y en a un
+    const nom = creer("span", "fms-frise__comp-nom");
+    c.noeuds.forEach((n) => {
+      if (n.nodeName === "IMG") {
+        lab.appendChild(nettoyer(n));
+        lab.classList.add("--logo");
+      } else {
+        nom.appendChild(n);
+      }
+    });
+    if (nom.textContent.trim()) {
+      lab.appendChild(nom);
+    }
     lab.title = c.nom;
     grille.appendChild(lab);
     saisons.forEach((s, i) => {
@@ -336,24 +364,10 @@ function rendreFrise(bloc) {
       const ev = s.evenements.get(cle);
       if (ev) {
         cel.classList.add("--present");
-        const m = creer("span", `fms-frise__marq --n${ev.niveau}${ev.type ? ` --${ev.type}` : ""}`);
+        // pion : le résultat en bref, coloré selon l'événement ; le détail au survol
+        const m = creer("span", `fms-frise__pion --n${ev.niveau}${ev.type ? ` --${ev.type}` : ""}`, pionCourt(ev));
         m.title = `${s.nom} · ${c.nom} : ${ev.resultat}`;
-        if (ev.niveau === 3) {
-          const img = imageTrophee(c.nom, settings.theme_uploads);
-          if (img) {
-            const t = document.createElement("img");
-            t.src = img;
-            t.alt = c.nom;
-            t.loading = "lazy";
-            m.appendChild(t);
-          } else {
-            m.appendChild(creer("i", "", ICONES.titre));
-          }
-        } else if (ev.niveau === 2) {
-          m.appendChild(creer("i", "", ICONES[ev.type] || ICONES.fort));
-        }
         cel.appendChild(m);
-        cel.appendChild(creer("small", "fms-frise__res", ev.resultat));
       }
       grille.appendChild(cel);
     });
@@ -373,9 +387,14 @@ function rendreFrise(bloc) {
   racine.appendChild(defil);
 
   const legende = creer("div", "fms-frise__legende");
-  legende.appendChild(creer("span", "--n1", "Résultat"));
-  legende.appendChild(creer("span", "--n2", "Événement marquant"));
-  legende.appendChild(creer("span", "--n3", "Titre"));
+  [
+    ["", "Résultat"],
+    ["--europe", "Qualif. continentale"],
+    ["--montee", "Montée"],
+    ["--descente", "Descente"],
+    ["--finale", "Finale perdue"],
+    ["--titre", "Titre"],
+  ].forEach(([cl, lib]) => legende.appendChild(creer("span", cl, lib)));
   racine.appendChild(legende);
 
   bloc.classList.add("fms-historique-source");

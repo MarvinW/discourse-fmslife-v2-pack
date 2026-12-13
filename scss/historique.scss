@@ -466,7 +466,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.15em;
-    min-height: 2.9em;
+    min-height: 2.5em;
     padding: 0.2em 0.1em;
     // rail de la compétition
     background: linear-gradient(transparent calc(50% - 0.06rem), var(--fv-ligne) calc(50% - 0.06rem), var(--fv-ligne) calc(50% + 0.06rem), transparent calc(50% + 0.06rem));
@@ -476,102 +476,63 @@
     }
   }
 
-  .fms-frise__marq {
+  // pion : résultat en bref, neutre sauf événement marquant
+  .fms-frise__pion {
+    --fr-c: color-mix(in srgb, var(--primary) 22%, var(--secondary));
     position: relative;
-    display: grid;
+    display: inline-grid;
     place-items: center;
-    border-radius: 50%;
+    min-width: 1.9em;
+    height: 1.75em;
+    padding: 0 0.5em;
+    border-radius: 1em;
+    background: var(--fr-c);
+    color: var(--primary);
+    font-size: 0.68em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
+    box-shadow: 0 0 0 0.22em var(--secondary);
+    cursor: default;
+    overflow: hidden;
     opacity: 0;
-    transform: scale(0.2);
+    transform: scale(0.3);
     transition:
       opacity 0.3s ease,
       transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
     transition-delay: calc(var(--i) * 0.07s);
 
-    i {
-      font-style: normal;
-      line-height: 1;
-    }
-
-    // discret : petit point
-    &.--n1 {
-      width: 0.6em;
-      height: 0.6em;
-      background: color-mix(in srgb, var(--primary) 40%, transparent);
-      box-shadow: 0 0 0 0.2em var(--secondary);
-    }
-
-    // voyant : pastille colorée avec icône
-    &.--n2 {
-      --fr-c: var(--fv-accent);
-      width: 1.35em;
-      height: 1.35em;
-      background: var(--fr-c);
+    &.--montee,
+    &.--descente,
+    &.--europe,
+    &.--finale,
+    &.--fort {
       color: #fff;
-      font-size: 0.85em;
-      box-shadow:
-        0 0 0 0.2em var(--secondary),
-        0 0 0.8em color-mix(in srgb, var(--fr-c) 55%, transparent);
-
-      &.--montee { --fr-c: var(--fr-montee); }
-      &.--descente { --fr-c: var(--fr-descente); }
-      &.--europe { --fr-c: var(--fr-europe); }
-      &.--finale { --fr-c: var(--fr-finale); color: #1b2230; }
     }
 
-    // titre : médaillon doré animé
-    &.--n3 {
-      width: 1.8em;
-      height: 1.8em;
-      overflow: hidden;
-      background: radial-gradient(circle at 35% 30%, #fff3c4, var(--fr-or) 45%, #a86f00);
-      color: #5a3b00;
-      font-size: 1em;
+    &.--montee { --fr-c: var(--fr-montee); }
+    &.--descente { --fr-c: var(--fr-descente); }
+    &.--europe { --fr-c: var(--fr-europe); }
+    &.--finale { --fr-c: var(--fr-finale); color: #1b2230; }
+    &.--fort { --fr-c: var(--fv-accent); }
+
+    // titre : doré, avec un éclat qui passe
+    &.--titre {
+      --fr-c: linear-gradient(135deg, #fff1b8, var(--fr-or) 45%, #b47a00);
+      color: #4a3000;
       box-shadow:
-        0 0 0 0.18em var(--secondary),
-        0 0 1.1em color-mix(in srgb, var(--fr-or) 65%, transparent);
-      transition-delay: calc(var(--i) * 0.07s + 0.35s);
+        0 0 0 0.22em var(--secondary),
+        0 0 0.9em color-mix(in srgb, var(--fr-or) 60%, transparent);
 
-      // coupe contenue dans le médaillon, quelle que soit sa forme
-      img {
-        display: block;
-        width: 1.25em !important;
-        height: 1.25em !important;
-        max-width: 1.25em !important;
-        max-height: 1.25em !important;
-        object-fit: contain;
-        filter: drop-shadow(0 0.08em 0.12em rgba(0, 0, 0, 0.45));
-      }
-
-      i {
-        font-size: 1.15em;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%) -200% 0 / 250% 100% no-repeat;
       }
     }
-  }
-
-  .fms-frise__res {
-    // peut déborder un peu sur les voisines : coupe seulement entre les mots
-    width: max-content;
-    max-width: 6em;
-    font-size: 0.58em;
-    line-height: 1.1;
-    text-align: center;
-    color: var(--primary-medium);
-    overflow-wrap: normal;
-    opacity: 0;
-    transition: opacity 0.4s ease calc(var(--i) * 0.07s + 0.15s);
-  }
-
-  .fms-frise__marq.--n2 + .fms-frise__res {
-    font-weight: 700;
-    color: var(--primary-high);
-  }
-
-  .fms-frise__marq.--n3 + .fms-frise__res {
-    font-size: 0.56em;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--fr-or);
   }
 
   .fms-frise__coin {
@@ -603,43 +564,44 @@
     span::before {
       content: "";
       display: inline-block;
-      margin-right: 0.4em;
-      border-radius: 50%;
+      width: 0.85em;
+      height: 0.85em;
+      margin-right: 0.35em;
+      border-radius: 1em;
       vertical-align: -0.1em;
+      background: color-mix(in srgb, var(--primary) 22%, var(--secondary));
     }
 
-    .--n1::before {
-      width: 0.6em;
-      height: 0.6em;
-      background: color-mix(in srgb, var(--primary) 40%, transparent);
-    }
-
-    .--n2::before {
-      width: 0.9em;
-      height: 0.9em;
-      background: var(--fv-accent);
-    }
-
-    .--n3::before {
-      width: 1.1em;
-      height: 1.1em;
-      background: radial-gradient(circle at 35% 30%, #fff3c4, var(--fr-or) 45%, #a86f00);
-    }
+    .--europe::before { background: var(--fr-europe); }
+    .--montee::before { background: var(--fr-montee); }
+    .--descente::before { background: var(--fr-descente); }
+    .--finale::before { background: var(--fr-finale); }
+    .--titre::before { background: linear-gradient(135deg, #fff1b8, var(--fr-or) 45%, #b47a00); }
   }
 
   // --- révélation de gauche à droite, puis les titres brillent
   .fms-frise.--joue {
-    .fms-frise__marq {
+    .fms-frise__pion {
       opacity: 1;
       transform: none;
     }
 
-    .fms-frise__res {
-      opacity: 1;
-    }
+    .fms-frise__pion.--titre {
+      animation: fms-frise-lueur 2.6s ease-in-out calc(var(--i) * 0.07s + 0.6s) infinite;
 
-    .fms-frise__marq.--n3 {
-      animation: fms-frise-lueur 2.6s ease-in-out calc(var(--i) * 0.07s + 0.9s) infinite;
+      &::after {
+        animation: fms-frise-eclat 3.2s ease-in-out calc(var(--i) * 0.07s + 0.5s) infinite;
+      }
+    }
+  }
+
+  @keyframes fms-frise-eclat {
+    0% {
+      background-position: -200% 0;
+    }
+    45%,
+    100% {
+      background-position: 200% 0;
     }
   }
 
@@ -680,8 +642,17 @@
       --fr-col: 42px;
     }
 
+    // logo seul quand la compétition en a un
+    .fms-frise__comp.--logo .fms-frise__comp-nom {
+      display: none;
+    }
+
     .fms-frise__comp {
-      font-size: 0.72em;
+      padding-right: 0.3em;
+    }
+
+    .fms-frise.--logos {
+      --fr-lab: 46px;
     }
   }
 }
