@@ -1,0 +1,331 @@
+// Module « historique des compétitions », construit par
+// javascripts/discourse/api-initializers/fms-historique.js
+@if $module_historique == "true" {
+
+  .d-wrap.fms-historique-source > p,
+  .d-wrap.fms-historique-source > ul,
+  .d-wrap.fms-historique-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-historique-source {
+    container: fmshistorique / inline-size;
+  }
+
+  .fms-historique {
+    --hi-or: #eab308;
+    --hi-argent: #94a3b8;
+    --hi-bronze: #c2703d;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  // --- en-tête
+  .fms-historique__tete {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 3cqw, 18px);
+    padding: clamp(12px, 3.5cqw, 20px) clamp(10px, 3cqw, 16px);
+    background:
+      radial-gradient(circle at 90% 50%, color-mix(in srgb, var(--hi-or) 22%, transparent), transparent 45%),
+      linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-historique__logos {
+    display: flex;
+    flex: none;
+    gap: 0.4em;
+
+    img {
+      width: clamp(38px, 10cqw, 60px) !important;
+      height: clamp(38px, 10cqw, 60px) !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.15em 0.4em rgba(0, 0, 0, 0.5));
+    }
+  }
+
+  .fms-historique__textes {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fms-historique__surtitre {
+    font-size: 0.72em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--fv-accent);
+  }
+
+  .fms-historique__competition {
+    font-size: clamp(19px, 5.2cqw, 30px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .fms-historique__periode {
+    margin-top: 0.15em;
+    font-size: 0.85em;
+    opacity: 0.8;
+  }
+
+  .fms-historique__trophee {
+    flex: none;
+    width: clamp(54px, 13cqw, 84px);
+    height: clamp(64px, 16cqw, 100px);
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      object-position: 50% 100%;
+      filter: drop-shadow(0 0.3em 0.6em rgba(0, 0, 0, 0.55));
+    }
+  }
+
+  // --- tableau d'honneur
+  .fms-historique__honneur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.6em clamp(10px, 3cqw, 16px);
+    border-bottom: 0.1rem solid var(--fv-ligne);
+  }
+
+  .fms-historique__honneur-titre {
+    margin-right: 0.2em;
+    font-size: 0.72em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary-medium);
+  }
+
+  .fms-historique__puce {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.15em 0.55em 0.15em 0.3em;
+    border: 0.08rem solid var(--fv-ligne);
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 5%, var(--secondary));
+    font-size: 0.85em;
+    font-weight: 700;
+
+    img {
+      width: 1.3em !important;
+      height: 1.3em !important;
+      object-fit: contain;
+    }
+
+    b {
+      font-weight: 900;
+      color: color-mix(in srgb, var(--hi-or) 80%, var(--primary));
+    }
+
+    &.--mien {
+      border-color: var(--fv-accent);
+      background: color-mix(in srgb, var(--fv-accent) 14%, var(--secondary));
+    }
+  }
+
+  // --- liste
+  .fms-historique__liste {
+    --hi-n: 3;
+    padding: 0.6em clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 16px);
+  }
+
+  .fms-historique__ligne {
+    display: grid;
+    grid-template-columns: 4.2em minmax(0, 1.25fr) repeat(calc(var(--hi-n) - 1), minmax(0, 1fr));
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.3em 0.35em;
+    border-radius: 0.5em;
+
+    & + .fms-historique__ligne {
+      margin-top: 0.2em;
+    }
+
+    &.--mien {
+      background: color-mix(in srgb, var(--fv-accent) 9%, transparent);
+    }
+  }
+
+  .--coupe .fms-historique__ligne {
+    grid-template-columns: 4.2em minmax(0, 1fr) 5.2em minmax(0, 1fr);
+  }
+
+  .fms-historique__entete {
+    padding-block: 0.1em;
+
+    span {
+      overflow: hidden;
+      color: var(--primary-medium);
+      font-size: 0.7em;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    span:first-child {
+      text-align: center;
+    }
+
+    img.emoji {
+      width: 1.7em !important;
+      height: 1.7em !important;
+    }
+  }
+
+  .--coupe .fms-historique__entete span:nth-child(3) {
+    text-align: center;
+  }
+
+  .fms-historique__section {
+    margin: 0.5em 0 0.2em;
+    padding-bottom: 0.2em;
+    border-bottom: 0.1rem solid var(--fv-ligne);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fv-accent);
+  }
+
+  .fms-historique__saison {
+    padding: 0.35em 0;
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    color: var(--fv-accent);
+    font-weight: 900;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .fms-historique__club {
+    --m: var(--hi-bronze);
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+    padding: 0.3em 0.45em;
+    border: 0.08rem solid var(--fv-ligne);
+    border-radius: 0.45em;
+    background: color-mix(in srgb, var(--primary) 3%, var(--secondary));
+
+    &.--p1 {
+      --m: var(--hi-or);
+      border-color: color-mix(in srgb, var(--hi-or) 45%, transparent);
+      background: linear-gradient(90deg, color-mix(in srgb, var(--hi-or) 14%, var(--secondary)), var(--secondary));
+      font-weight: 800;
+    }
+
+    &.--p2 {
+      --m: var(--hi-argent);
+    }
+
+    &:not(.--p1, .--p2, .--p3) {
+      --m: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+
+    &.--mien {
+      border-color: var(--fv-accent);
+      box-shadow: inset 0 0 0 0.06rem var(--fv-accent);
+    }
+  }
+
+  .fms-historique__medaille {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 50%;
+    background: var(--m);
+    color: #1a1a1a;
+    font-size: 0.72em;
+    font-weight: 900;
+  }
+
+  .fms-historique__logo img {
+    display: block;
+    width: 1.5em !important;
+    height: 1.5em !important;
+    object-fit: contain;
+  }
+
+  .fms-historique__nom {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fms-historique__score {
+    padding: 0.3em 0.2em;
+    border-radius: 0.4em;
+    background: var(--fv-fond);
+    color: #fff;
+    font-size: 0.9em;
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // --- étroit : saison et vainqueur, puis les autres places dessous
+  @container fmshistorique (max-width: 520px) {
+    .fms-historique__ligne,
+    .--coupe .fms-historique__ligne {
+      grid-template-columns: 3.4em repeat(2, minmax(0, 1fr));
+      gap: 0.3em;
+    }
+
+    .fms-historique__entete {
+      display: none;
+    }
+
+    .fms-historique__saison {
+      grid-row: span 2;
+      align-self: stretch;
+      display: grid;
+      place-items: center;
+      font-size: 0.85em;
+    }
+
+    .fms-historique__club.--p1 {
+      grid-column: 2 / -1;
+    }
+
+    .fms-historique__club:not(.--p1) {
+      font-size: 0.85em;
+
+      .fms-historique__nom {
+        white-space: normal;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .--coupe .fms-historique__score {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: stretch;
+      display: grid;
+      place-items: center;
+    }
+  }
+}

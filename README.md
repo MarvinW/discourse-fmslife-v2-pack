@@ -46,6 +46,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_infirmerie` | `scss/infirmerie.scss`, `javascripts/discourse/api-initializers/fms-infirmerie.js`, `locales/` | bulletin de l'infirmerie à partir de la balise `[wrap=infirmerie]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_chapitre` | `scss/chapitre.scss`, `javascripts/discourse/api-initializers/fms-chapitre.js`, `locales/` | en-tête de chapitre à partir de la balise `[wrap=chapitre]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_stats` | `scss/stats.scss`, `javascripts/discourse/api-initializers/fms-stats.js`, `locales/` | statistiques du récit à partir de la balise `[wrap=stats]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_historique` | `scss/historique.scss`, `javascripts/discourse/api-initializers/fms-historique.js`, `lib/fms-trophees.js`, `locales/` | historique d'une compétition à partir de la balise `[wrap=historique]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -619,6 +620,27 @@ Meilleurs buteurs | Buts | Matchs
 - Joueur : `clubs | nationalités | Prénom Nom | nombres…`. Champs d'emojis avant le nom : emojis personnalisés = clubs (plusieurs se chevauchent), drapeaux = nationalités. Le premier mot du nom est le prénom (en italique), le reste le NOM.
 - Tri automatique sur la première colonne, ex aequo au même rang, médailles pour les trois premiers. `tri="non"` garde l'ordre écrit.
 - Attributs : `titre` (« Statistiques du récit »), `club`, `periode`, `colonnes`, `tri`.
+
+## Historique des compétitions (`module_historique`)
+```text
+[wrap=historique competition="Liga Portugal" club="Vianense"]
+23/24 | :benfica: SL Benfica | :porto: FC Porto | :sporting: Sporting CP
+24/25 | :porto: FC Porto | :braga: SC Braga | :benfica: SL Benfica
+25/26 | :vianense: Vianense | :porto: FC Porto | :sporting: Sporting CP
+[/wrap]
+
+[wrap=historique competition="Taça de Portugal"]
+2050 | :vianense: Vianense | 2-1 | :braga: SC Braga
+2051 | :porto: FC Porto | 1-1 (4-3 tab) | :vianense: Vianense
+[/wrap]
+```
+
+- `saison | 1er | 2e | 3e…` : un podium (or, argent, bronze ; autant de places que voulu). `saison | vainqueur | score | finaliste` : une finale. Saison : `23/24`, `2050`, `2050/51`.
+- Une ligne d'emojis seuls avant la première saison : logos de l'en-tête (fédération, ligue).
+- Ligne sans saison : `Année | Champion | Vice…` renomme les colonnes ; un texte seul ouvre une section.
+- La vraie coupe s'affiche dans l'en-tête si la compétition est reconnue (même liste que le palmarès, `lib/fms-trophees.js`).
+- Tableau d'honneur : titres par club, calculés (`honneur="non"` pour le masquer).
+- Attributs : `competition`, `club` (mis en avant ; plusieurs séparés par des virgules), `titre` (« Historique »).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

@@ -82,3 +82,6 @@ en:
   stats:
     bouton: "Insert story statistics"
     exemple: "Joueurs les plus capés | Matchs | Buts | Passes\n:portugal: | Prénom Nom | 446 | 44 | 30\n:portugal: | Prénom Nom | 425 | 134 | 98\nMeilleurs buteurs | Buts | Matchs\n:portugal: | Prénom Nom | 254 | 421"
+  historique:
+    bouton: "Insert a competition history"
+    exemple: "23/24 | Champion | Vice-champion | Troisième\n24/25 | Champion | Vice-champion | Troisième"
