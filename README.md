@@ -361,7 +361,7 @@ Le président salue une saison ambitieuse, mais attend désormais un trophée.
 ## Duel (`module_duel`)
 ```text
 [wrap=duel titre="Le duel de la finale"]
-:vianense: Sérgio Mata #a78bfa | :sporting: Rui Pereira #22c55e
+:vianense: Sérgio Mata #2563eb | :sporting: Rui Pereira #22c55e
 Vianense · BT · 21 ans | Sporting CP · BT · 24 ans
 Matchs | 41 | 38
 Buts | 34 | 28

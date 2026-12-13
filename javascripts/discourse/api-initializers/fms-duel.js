@@ -101,16 +101,30 @@ function nombre(t) {
   return m ? parseFloat(m[0].replace(",", ".")) : null;
 }
 
-// nom : nœuds du champ, sans la couleur « #hex » finale
+// nom : nœuds du champ, sans la couleur « #hex » finale. Le forum transforme
+// « #a78bfa » en hashtag (<span class="hashtag-raw"> ou lien de hashtag) :
+// on retire aussi bien ce nœud que le texte brut.
+const HEX = /\s*#[0-9a-f]{3,8}\s*$/i;
+
 function lireNom(champ) {
   const c = champ.texte.match(/\s*(#[0-9a-f]{3,8})\s*$/i);
+  let noeuds = [...champ.noeuds];
   if (c) {
-    const dernier = [...champ.noeuds].reverse().find((n) => n.nodeType === Node.TEXT_NODE);
-    if (dernier) {
-      dernier.textContent = dernier.textContent.replace(/\s*#[0-9a-f]{3,8}\s*$/i, "");
+    for (let i = noeuds.length - 1; i >= 0; i--) {
+      const n = noeuds[i];
+      const t = n.textContent || "";
+      if (n.nodeType === Node.TEXT_NODE && !t.trim()) {
+        continue;
+      }
+      if (n.nodeType === Node.TEXT_NODE) {
+        n.textContent = t.replace(HEX, "");
+      } else if (/^\s*#[0-9a-f]{3,8}\s*$/i.test(t)) {
+        noeuds.splice(i, 1);
+      }
+      break;
     }
   }
-  return { noeuds: champ.noeuds, couleur: c ? c[1] : "" };
+  return { noeuds, couleur: c ? c[1] : "" };
 }
 
 export function rendreDuel(bloc) {
