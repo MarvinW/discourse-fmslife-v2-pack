@@ -14,7 +14,9 @@
 //   [/wrap]
 //
 //  - première image : photo ; deuxième image : dos de maillot maison (sinon
-//    un dos est dessiné avec le nom, le numéro et la couleur)
+//    un dos façon gabarit de flocage : nom et grand numéro sur la couleur du
+//    maillot, police « La Liga 23 - 24 » si elle est installée ou fournie par
+//    le réglage police_flocage, sinon une police condensée)
 //  - ligne d'emojis seuls : logo du club, dans le bandeau
 //  - lignes « libellé | valeur » : statistiques en tuiles ; une note
 //    (« Note », « Moyenne ») est mise en avant sur la photo
@@ -26,8 +28,6 @@
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
-
-const SVG = "http://www.w3.org/2000/svg";
 
 function creer(tag, classe, texte) {
   const el = document.createElement(tag);
@@ -115,53 +115,23 @@ function contraste(hex) {
   return 0.299 * r + 0.587 * g + 0.114 * b > 160 ? "#111" : "#fff";
 }
 
-// dos de maillot dessiné : nom en arc, grand numéro
-function maillot(nom, numero) {
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("viewBox", "0 0 200 220");
-  svg.setAttribute("class", "fms-js__maillot-svg");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `${nom} ${numero}`.trim());
-  const id = `fmsjs${Math.random().toString(36).slice(2, 8)}`;
-  svg.innerHTML =
-    `<defs><linearGradient id="${id}" x1="0" x2="1">` +
-    '<stop offset="0" stop-color="#000" stop-opacity=".28"/>' +
-    '<stop offset=".22" stop-color="#000" stop-opacity="0"/>' +
-    '<stop offset=".78" stop-color="#000" stop-opacity="0"/>' +
-    '<stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>' +
-    `<path id="${id}a" d="M48 74 Q100 58 152 74"/></defs>` +
-    '<path class="fms-js__tissu" d="M64 10 Q100 24 136 10 L188 38 L174 88 L154 80 L156 210 Q100 218 44 210 L46 80 L26 88 L12 38 Z"/>' +
-    `<path d="M64 10 Q100 24 136 10 L188 38 L174 88 L154 80 L156 210 Q100 218 44 210 L46 80 L26 88 L12 38 Z" fill="url(#${id})"/>` +
-    '<path class="fms-js__col" d="M64 10 Q100 24 136 10" fill="none" stroke-width="5"/>';
+// dos de maillot automatique, dans l'esprit du gabarit de flocage : panneau
+// à la couleur du maillot, nom en haut, grand numéro
+function flocage(nom, numero) {
+  const f = creer("div", "fms-js__flocage");
+  f.setAttribute("role", "img");
+  f.setAttribute("aria-label", `${nom} ${numero}`.trim());
   if (nom) {
-    const t = document.createElementNS(SVG, "text");
-    t.setAttribute("class", "fms-js__dos-nom");
-    t.setAttribute("text-anchor", "middle");
-    const tp = document.createElementNS(SVG, "textPath");
-    tp.setAttribute("href", `#${id}a`);
-    tp.setAttribute("startOffset", "50%");
-    if (nom.length > 8) {
-      tp.setAttribute("textLength", Math.min(100, nom.length * 11));
-      tp.setAttribute("lengthAdjust", "spacingAndGlyphs");
-    }
-    tp.textContent = nom.toUpperCase();
-    t.appendChild(tp);
-    svg.appendChild(t);
+    const n = creer("span", "fms-js__flocage-nom", nom.toUpperCase());
+    n.style.setProperty("--js-l", Math.max(nom.length, 5));
+    f.appendChild(n);
   }
   if (numero) {
-    const n = document.createElementNS(SVG, "text");
-    n.setAttribute("class", "fms-js__dos-numero");
-    n.setAttribute("x", "100");
-    n.setAttribute("y", "178");
-    n.setAttribute("text-anchor", "middle");
-    if (numero.length > 2) {
-      n.setAttribute("textLength", "120");
-      n.setAttribute("lengthAdjust", "spacingAndGlyphs");
-    }
-    n.textContent = numero;
-    svg.appendChild(n);
+    const n = creer("span", "fms-js__flocage-numero", numero);
+    n.style.setProperty("--js-c", Math.max(numero.length, 2));
+    f.appendChild(n);
   }
-  return svg;
+  return f;
 }
 
 const NOTE = /note|moyenne|rating/i;
@@ -268,7 +238,7 @@ export function rendreJoueurSaison(bloc) {
     dos.appendChild(nettoyer(image));
   } else {
     const nomDos = d.nom || (d.joueur || "").trim().split(/\s+/).slice(1).join(" ") || d.joueur || "";
-    dos.appendChild(maillot(nomDos, d.numero || ""));
+    dos.appendChild(flocage(nomDos, d.numero || ""));
   }
   corps.appendChild(dos);
 
@@ -328,6 +298,15 @@ export function rendreJoueurSaison(bloc) {
 export default apiInitializer((api) => {
   if (!settings.module_joueursaison) {
     return;
+  }
+
+  // police de flocage hébergée par le forum (réglage police_flocage)
+  const url = (settings.police_flocage || "").trim();
+  if (url && !document.getElementById("fms-police-flocage")) {
+    const st = document.createElement("style");
+    st.id = "fms-police-flocage";
+    st.textContent = `@font-face{font-family:"FMS Flocage";src:url(${JSON.stringify(url)});font-display:swap}`;
+    document.head.appendChild(st);
   }
 
   api.decorateCookedElement(

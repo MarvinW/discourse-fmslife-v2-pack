@@ -182,39 +182,43 @@
     }
   }
 
-  .fms-js__maillot-svg {
+  // dos automatique façon gabarit de flocage
+  .fms-js__flocage {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqw;
     width: 100%;
-    height: auto;
-    overflow: visible;
-    filter: drop-shadow(0 0.4em 0.7em rgba(0, 0, 0, 0.4));
+    aspect-ratio: 4 / 5;
+    padding: 6% 4%;
+    border: 0.45em solid color-mix(in srgb, var(--primary) 8%, #161616);
+    border-radius: 0.5em;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)),
+      var(--js-maillot);
+    color: var(--js-texte);
+    box-shadow: 0 0.5em 1.2em rgba(0, 0, 0, 0.45);
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "FMS Flocage", "La Liga 23 - 24", "Teko", "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    line-height: 0.9;
+    text-align: center;
+    white-space: nowrap;
   }
 
-  .fms-js__tissu {
-    fill: var(--js-maillot);
+  .fms-js__flocage-nom {
+    --js-l: 6;
+    font-size: min(17cqw, calc(160cqw / var(--js-l)));
+    letter-spacing: 0.04em;
   }
 
-  .fms-js__col {
-    stroke: color-mix(in srgb, var(--js-maillot) 60%, #000);
-  }
-
-  .fms-js__dos-nom,
-  .fms-js__dos-numero {
-    fill: var(--js-texte);
-    font-family: "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  .fms-js__flocage-numero {
+    --js-c: 2;
+    font-size: min(84cqw, calc(165cqw / var(--js-c)));
     font-weight: 700;
-  }
-
-  .fms-js__dos-nom {
-    font-size: 19px;
-    letter-spacing: 1.5px;
-  }
-
-  .fms-js__dos-numero {
-    font-size: 104px;
-    letter-spacing: -3px;
-    paint-order: stroke;
-    stroke: color-mix(in srgb, var(--js-maillot) 55%, #000);
-    stroke-width: 3px;
+    letter-spacing: 0.03em;
   }
 
   // identité et statistiques

@@ -658,7 +658,8 @@ Révélation de la saison, il a gagné sa place chez les pros.
 [/wrap]
 ```
 
-- Première image : photo. Deuxième image (facultative) : ton dos de maillot maison ; sinon un dos est dessiné à la couleur `couleur`, avec le nom de famille (ou `nom`) et le `numero`.
+- Première image : photo. Deuxième image (facultative) : ton dos de maillot maison ; sinon un dos façon gabarit de flocage : panneau à la couleur `couleur`, nom de famille (ou `nom`) en haut, grand `numero`.
+- Police du flocage : réglage `police_flocage` (adresse d'un fichier de police que vous hébergez et avez le droit de diffuser) ; sinon « La Liga 23 - 24 » si elle est installée chez le lecteur, sinon une police condensée. Aucune police n'est fournie avec le thème.
 - Ligne d'emojis seuls : logo du club, dans le bandeau.
 - Lignes `libellé | valeur` : statistiques en tuiles (une valeur emoji, comme un drapeau, s'affiche en grand). Une ligne `Note` ou `Moyenne` devient un badge doré sur la photo.
 - Autres lignes : texte de présentation.

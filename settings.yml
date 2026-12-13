@@ -199,6 +199,11 @@ module_joueursaison:
   default: true
   description: "Joueur de la saison : balise [wrap=joueursaison] (carte d'un joueur : photo, dos de maillot avec nom et numéro, note, statistiques en tuiles, texte), et bouton dans l'éditeur"
 
+police_flocage:
+  type: string
+  default: ""
+  description: "Joueur de la saison : adresse d'un fichier de police (.ttf, .woff2) pour le flocage du dos de maillot, que vous hébergez vous-même et avez le droit de diffuser. Vide : la police « La Liga 23 - 24 » si elle est installée sur l'ordinateur du lecteur, sinon une police condensée."
+
 menu_story:
   type: bool
   default: true
