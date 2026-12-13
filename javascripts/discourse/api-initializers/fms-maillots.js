@@ -16,7 +16,8 @@
 //  - ligne de maillot : « nom | image » (ou une image seule : son texte
 //    alternatif sert de nom), ou « nom | #couleur | [#couleur 2] | [motif]
 //    | [équipementier] | [sponsor] » pour un maillot plat généré.
-//    Motifs : uni, rayures, bandes, moitie, diagonale, manches, cerceau
+//    Motifs : uni, rayures, bandes, moitie, diagonale, manches, cerceau,
+//    centre (bande verticale centrale)
 //  - sponsor sur deux lignes : « Emirates / Fly Better »
 //  - un emoji seul sur une ligne : blason du club (avant la première saison :
 //    pour toutes ; sinon pour cette saison). Sans blason : écusson aux
@@ -121,7 +122,7 @@ const hex = (t) => {
   return `#${h.toLowerCase()}`;
 };
 const SAISON = /^(\d{4}\s*[/-]\s*\d{2,4}|\d{4})$/;
-const MOTIFS = ["uni", "rayures", "bandes", "moitie", "diagonale", "manches", "cerceau"];
+const MOTIFS = ["uni", "rayures", "bandes", "moitie", "diagonale", "manches", "cerceau", "centre"];
 const sansAccent = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const cle = (t) => sansAccent(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -158,6 +159,7 @@ const SPONSORS = {
   "bwin": ["bwin"],
   "tim": ["TIM"],
   "jeep": ["Jeep"],
+  pirelli: ["PIRELLI"],
 };
 
 // logo d'équipementier ou de sponsor : emoji / image fournie, sinon texte
@@ -214,6 +216,9 @@ function maillotPlat({ couleurs: [c1, c2, motif], marque, sponsor }, blason, clu
     ink = min("#ffffff") >= min("#111111") ? "#ffffff" : "#111111";
   }
   m.style.setProperty("--encre", ink);
+  if (lum(ink) < 0.2) {
+    m.classList.add("--encre-sombre");
+  }
   if (lum(c1) > 0.6) {
     m.classList.add("--clair");
   }

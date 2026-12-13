@@ -241,15 +241,26 @@
       background: linear-gradient(90deg, var(--c2) 0 13%, var(--c1) 13% 87%, var(--c2) 87%);
     }
 
+    &.--centre {
+      background: linear-gradient(90deg, var(--c1) 40%, var(--c2) 40% 60%, var(--c1) 60%);
+    }
+
     &.--cerceau {
       background: linear-gradient(180deg, var(--c1) 0 36%, var(--c2) 36% 58%, var(--c1) 58%);
     }
 
     // marquages lisibles sur les motifs à deux couleurs
-    &:is(.--rayures, .--bandes, .--moitie, .--diagonale) {
+    &:is(.--rayures, .--bandes, .--moitie, .--diagonale, .--centre) {
       .fms-ml__sponsor,
       .fms-ml__marque {
         text-shadow: 0 0.06em 0.2em rgba(0, 0, 0, 0.7);
+      }
+    }
+
+    &.--encre-sombre {
+      .fms-ml__sponsor,
+      .fms-ml__marque {
+        text-shadow: 0 0 0.3em rgba(255, 255, 255, 0.55);
       }
     }
   }
@@ -457,6 +468,13 @@
     &.--rakuten b {
       font-weight: 900;
       letter-spacing: -0.02em;
+    }
+
+    &.--pirelli b {
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: 11cqw;
+      font-style: italic;
+      letter-spacing: 0.02em;
     }
 
     &.--tim b,

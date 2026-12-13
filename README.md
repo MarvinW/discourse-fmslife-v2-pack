@@ -720,8 +720,8 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 
 - Ligne de saison : `saison | [équipementier] | [sponsor]`, valables pour tous les maillots de la saison.
 - Maillot en image : `nom | image`, ou plusieurs images sur une ligne (leur texte alternatif sert de nom). Un clic agrandit l'image.
-- Maillot plat généré : `nom | #couleur | [#couleur 2] | [motif] | [équipementier] | [sponsor]` (les deux derniers remplacent ceux de la saison). Motifs : `uni`, `rayures`, `bandes`, `moitie`, `diagonale`, `manches`, `cerceau`. La deuxième couleur fait le col, les liserés et le motif.
-- Équipementier et sponsor : du texte, ou un emoji / une image (ton propre logo). Préréglages typographiques (mots-symboles, pas de logos déposés) : adidas, Nike, Puma, Kappa, Macron, Umbro, Joma, Hummel, New Balance, Castore, Le Coq Sportif, Erreà, Lotto, Mizuno ; Emirates, Fly Emirates, Betano, Etihad, Qatar Airways, Spotify, Visit Rwanda, Rakuten, bwin, TIM, Jeep. Tout autre texte est accepté ; `Texte / Sous-texte` met le sponsor sur deux lignes.
+- Maillot plat généré : `nom | #couleur | [#couleur 2] | [motif] | [équipementier] | [sponsor]` (les deux derniers remplacent ceux de la saison). Motifs : `uni`, `rayures`, `bandes`, `moitie`, `diagonale`, `manches`, `cerceau`, `centre` (bande verticale centrale). La deuxième couleur fait le col et le motif.
+- Équipementier et sponsor : du texte, ou un emoji / une image (ton propre logo). Préréglages typographiques (mots-symboles, pas de logos déposés) : adidas, Nike, Puma, Kappa, Macron, Umbro, Joma, Hummel, New Balance, Castore, Le Coq Sportif, Erreà, Lotto, Mizuno ; Emirates, Fly Emirates, Betano, Etihad, Qatar Airways, Spotify, Visit Rwanda, Rakuten, bwin, TIM, Jeep, Pirelli. Tout autre texte est accepté ; `Texte / Sous-texte` met le sponsor sur deux lignes.
 - Un emoji seul sur une ligne : blason (avant la première saison pour toutes, sinon pour cette saison). Sans blason : écusson aux initiales du club.
 - Une ligne de texte seule après un maillot : note sous ce maillot.
 - Attributs : `club`, `titre` (« Maillots »), `ordre="recent"` (dernière saison en premier).
