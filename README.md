@@ -683,7 +683,7 @@ Compétitions | Liga Portugal | Liga 2 | Taça de Portugal | Ligue Europa
 - Saisons en colonnes (la dernière visible, défilement horizontal au-delà), compétitions en lignes.
 - `saison | compétition : résultat | …` ; la compétition peut aussi être un emoji (`:taca: 1/4`). `Compétitions | A | B…` (facultatif) fixe l'ordre des lignes et leurs logos.
 - Un pion par résultat, avec le résultat en bref (`7e`, `1/4`, `★` pour un titre, `F` pour une finale perdue ; le détail au survol). Couleur devinée d'après le résultat : neutre par défaut, bleu pour une qualification continentale, vert pour une montée, rouge pour une descente, argent pour une finale perdue ou une place de vice-champion, doré avec un éclat qui passe pour un titre. Forcer : `!!` (titre), `!` (couleur du thème) ou `.` (neutre) en début de résultat.
-- Logo en tête de ligne : un emoji avant le nom dans la ligne `Compétitions` (`:laliga: Liga EA Sport`). Sur mobile, le logo seul.
+- Logo en tête de ligne : un emoji avant le nom dans la ligne `Compétitions` (`:laliga: Liga EA Sport`) ; le logo remplace alors le nom (affiché au survol).
 - Bilan en haut (titres, montées, qualifications, finales, descentes) ; apparition de gauche à droite quand la frise arrive à l'écran.
 - Attributs : `club`, `titre` (« Frise du parcours »).
 

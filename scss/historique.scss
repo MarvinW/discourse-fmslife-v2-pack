@@ -459,6 +459,24 @@
     }
   }
 
+  // le logo (emoji) remplace le nom, gardé au survol
+  .fms-frise__comp.--logo {
+    justify-content: center;
+
+    .fms-frise__comp-nom {
+      display: none;
+    }
+
+    img {
+      width: 2em !important;
+      height: 2em !important;
+    }
+  }
+
+  .fms-frise.--logos {
+    --fr-lab: 3.4em;
+  }
+
   .fms-frise__cel {
     position: relative;
     display: flex;
@@ -642,17 +660,10 @@
       --fr-col: 42px;
     }
 
-    // logo seul quand la compétition en a un
-    .fms-frise__comp.--logo .fms-frise__comp-nom {
-      display: none;
-    }
-
     .fms-frise__comp {
       padding-right: 0.3em;
     }
 
-    .fms-frise.--logos {
-      --fr-lab: 46px;
-    }
+
   }
 }
