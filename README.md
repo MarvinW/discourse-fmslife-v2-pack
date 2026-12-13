@@ -719,13 +719,14 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 ```
 
 - Ligne de saison : `saison | [équipementier] | [sponsor]`, valables pour tous les maillots de la saison.
+- Grille : 3 colonnes jusqu'à 3 maillots (une place reste libre s'il n'y en a que deux), 4 au-delà ; 2 par rangée sur mobile à partir de 4 maillots.
 - Maillot en image : `nom | image`, ou plusieurs images sur une ligne (leur texte alternatif sert de nom). Un clic agrandit l'image.
 - Maillot plat généré : `nom | #couleur | [#couleur 2] | [motif] | [équipementier] | [sponsor]` (les deux derniers remplacent ceux de la saison). La deuxième couleur fait le col et le motif ; sans elle, blanc ou noir selon la couleur principale.
 - Équipementier et sponsor : du texte, ou un emoji / une image (ton propre logo, par exemple un emoji du forum).
 
 ### Couvert nativement, sans rien importer
 
-Écrire simplement le nom (majuscules et accents indifférents) suffit. Les marques et sponsors sont rendus en mots-symboles stylisés (typographie), pas avec leurs logos déposés : pour un vrai logo, ajoute-le en emoji du forum et mets l'emoji à la place du nom.
+Écrire simplement le nom (majuscules et accents indifférents) suffit. Les marques et sponsors marqués ✔ s'affichent avec leur vrai logo, fourni avec le thème (`assets/kits/`, logos du domaine public de Wikimedia Commons, voir `CREDITS-LOGOS.md`), à la couleur des marquages du maillot. Les autres sont rendus en mot-symbole stylisé. Pour un logo non couvert, ajoute-le en emoji du forum et mets l'emoji à la place du nom.
 
 | Motifs (design) | Rendu |
 |---|---|
@@ -740,7 +741,7 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 
 | Équipementiers (14) | Sponsors (12) |
 |---|---|
-| adidas, Nike, Puma, Kappa, Macron, Umbro, Joma, Hummel, New Balance, Castore, Le Coq Sportif, Erreà, Lotto, Mizuno | Emirates (avec « Fly Better »), Fly Emirates, Betano, Etihad (Etihad Airways), Qatar Airways, Spotify, Visit Rwanda, Rakuten, bwin, TIM, Jeep, Pirelli |
+| adidas ✔, Nike ✔, Puma ✔, Kappa ✔, Macron ✔, Umbro ✔, Joma ✔, Hummel ✔, New Balance ✔, Le Coq Sportif ✔, Erreà ✔, Lotto ✔, Mizuno ✔, Castore | Emirates ✔, Fly Emirates ✔, Betano ✔, Etihad ✔ (Etihad Airways), Qatar Airways ✔, Jeep ✔, Spotify, Visit Rwanda, Rakuten, bwin, TIM, Pirelli |
 
 Tout autre nom fonctionne aussi, dans un style neutre en capitales. `Texte / Sous-texte` met un sponsor sur deux lignes (`Banco Minho / Seguros`).
 

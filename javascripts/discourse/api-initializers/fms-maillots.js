@@ -162,7 +162,38 @@ const SPONSORS = {
   pirelli: ["PIRELLI"],
 };
 
-// logo d'équipementier ou de sponsor : emoji / image fournie, sinon texte
+// vrais logos fournis avec le thème (assets/kits, voir CREDITS-LOGOS.md) :
+// clé de l'asset kit_<nom> et rapport largeur / hauteur
+const LOGOS = {
+  adidas: 1.69,
+  nike: 2.81,
+  puma: 3.23,
+  kappa: 4.33,
+  macron: 2.88,
+  umbro: 1.54,
+  joma: 3.9,
+  hummel: 1.15,
+  "new-balance": 1.82,
+  "le-coq-sportif": 5.39,
+  errea: 1,
+  lotto: 5.88,
+  mizuno: 1.81,
+  emirates: 1.46,
+  betano: 4.6,
+  etihad: 2.82,
+  "qatar-airways": 2.86,
+  jeep: 2.5,
+};
+const ALIAS = { "fly-emirates": "emirates", "etihad-airways": "etihad" };
+
+function logoTheme(k) {
+  const nom = ALIAS[k] || k;
+  const url = settings.theme_uploads?.[`kit_${nom.replace(/-/g, "_")}`];
+  return url && LOGOS[nom] ? { url, ratio: LOGOS[nom] } : null;
+}
+
+// logo d'équipementier ou de sponsor : emoji / image fournie, sinon vrai
+// logo du thème, sinon texte stylisé
 function marquage(champ, type) {
   const span = creer("span", `fms-ml__${type}`);
   const imgs = champ.noeuds.filter((n) => n.nodeName === "IMG").concat(champ.photos.map((p) => (p.nodeName === "IMG" ? p : p.querySelector("img"))).filter(Boolean));
@@ -180,6 +211,15 @@ function marquage(champ, type) {
     return null;
   }
   const k = cle(t);
+  const logo = logoTheme(k);
+  if (logo) {
+    span.classList.add("--logo");
+    span.setAttribute("role", "img");
+    span.setAttribute("aria-label", t);
+    span.style.setProperty("--ratio", logo.ratio);
+    span.style.setProperty("--logo", `url("${logo.url}")`);
+    return span;
+  }
   if (type === "marque") {
     span.classList.add(MARQUES.includes(k) ? `--${k}` : "--autre");
     span.textContent = k === "adidas" ? "adidas" : t;
@@ -373,7 +413,8 @@ export function rendreMaillots(bloc) {
       });
       sec.appendChild(h);
     }
-    const grille = creer("div", "fms-ml__grille");
+    // 3 colonnes jusqu'à 3 maillots (place gardée pour un 3e), 4 au-delà
+    const grille = creer("div", `fms-ml__grille ${s.maillots.length > 3 ? "--quatre" : "--trois"}`);
     s.maillots.forEach((m) => {
       const carte = creer("figure", "fms-ml__carte");
       const visuel = creer("div", "fms-ml__visuel");

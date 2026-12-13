@@ -102,8 +102,12 @@
 
   .fms-ml__grille {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(96px, 22cqw, 150px), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.6em;
+
+    &.--quatre {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   .fms-ml__carte {
@@ -490,6 +494,40 @@
     }
   }
 
+  // vrais logos : silhouette du logo, à la couleur des marquages
+  .fms-ml__marque.--logo,
+  .fms-ml__sponsor.--logo {
+    display: block;
+    background: var(--encre);
+    -webkit-mask: var(--logo) center / contain no-repeat;
+    mask: var(--logo) center / contain no-repeat;
+  }
+
+  .fms-ml__marque.--logo {
+    --h: min(8cqw, calc(30cqw / var(--ratio)));
+    width: calc(var(--h) * var(--ratio));
+    height: var(--h);
+  }
+
+  .fms-ml__sponsor.--logo {
+    --h: min(26cqw, calc(66cqw / var(--ratio)));
+    top: 38%;
+    left: 50%;
+    right: auto;
+    width: calc(var(--h) * var(--ratio));
+    height: var(--h);
+    transform: translateX(-50%);
+  }
+
+  // halo pour la lisibilité sur les motifs à deux couleurs
+  .fms-ml__plat:is(.--rayures, .--bandes, .--moitie, .--diagonale, .--centre) :is(.fms-ml__marque, .fms-ml__sponsor).--logo {
+    filter: drop-shadow(0 0.05em 0.15em rgba(0, 0, 0, 0.6));
+  }
+
+  .fms-ml__plat.--encre-sombre :is(.fms-ml__marque, .fms-ml__sponsor).--logo {
+    filter: drop-shadow(0 0 0.15em rgba(255, 255, 255, 0.6));
+  }
+
   .fms-ml__visuel.--vide .fms-ml__cadre {
     opacity: 0.45;
   }
@@ -499,6 +537,11 @@
   }
 
   @container fmsml (max-width: 540px) {
+    // 4 maillots ou plus : deux par rangée sur petit écran
+    .fms-ml__grille.--quatre {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .fms-ml__carte figcaption b {
       font-size: 0.75em;
       letter-spacing: 0;
