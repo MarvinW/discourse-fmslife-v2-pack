@@ -18,6 +18,7 @@
 //  - bilan des objectifs atteints calculé en bas
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -259,19 +260,16 @@ export default apiInitializer((api) => {
     { id: "fms-objectifs" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_objectifs",
-      group: "extras",
-      icon: "list-check",
-      title: themePrefix("objectifs.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=objectifs saison="2046/47" confiance="70"]\n',
-          "\n[/wrap]",
-          themePrefix("objectifs.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_objectifs",
+    icon: "list-check",
+    title: themePrefix("objectifs.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=objectifs saison="2046/47" confiance="70"]\n',
+        "\n[/wrap]",
+        themePrefix("objectifs.exemple"),
+        { multiline: false }
+      ),
   });
 });

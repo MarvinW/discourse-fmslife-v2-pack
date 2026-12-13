@@ -14,6 +14,7 @@
 //    défaut), forme="VVNDV|DVVVN" (5 derniers résultats, V/N/D ou W/D/L)
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { emojiUrlFor } from "discourse/lib/text";
 import { normaliser } from "../lib/fms-normaliser";
 
@@ -218,19 +219,16 @@ export default apiInitializer((api) => {
     { id: "fms-affiche" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_affiche",
-      group: "extras",
-      icon: "ticket",
-      title: themePrefix("affiche.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=affiche competition="Championnat · J1" date="Samedi 12 août" heure="20:45" lieu="Stade" forme=""]\n',
-          "\n[/wrap]",
-          themePrefix("affiche.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_affiche",
+    icon: "ticket",
+    title: themePrefix("affiche.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=affiche competition="Championnat · J1" date="Samedi 12 août" heure="20:45" lieu="Stade" forme=""]\n',
+        "\n[/wrap]",
+        themePrefix("affiche.exemple"),
+        { multiline: false }
+      ),
   });
 });

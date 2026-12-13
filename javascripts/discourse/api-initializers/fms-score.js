@@ -19,6 +19,7 @@
 // Paramètres facultatifs : competition (émojis acceptés), lieu, tab="4-3" (tirs au but).
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -303,19 +304,16 @@ export default apiInitializer((api) => {
     { id: "fms-score" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_score",
-      group: "extras",
-      icon: "trophy",
-      title: themePrefix("score.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=score competition="Championnat" lieu="Stade"]\n',
-          "\n[/wrap]",
-          themePrefix("score.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_score",
+    icon: "trophy",
+    title: themePrefix("score.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=score competition="Championnat" lieu="Stade"]\n',
+        "\n[/wrap]",
+        themePrefix("score.exemple"),
+        { multiline: false }
+      ),
   });
 });

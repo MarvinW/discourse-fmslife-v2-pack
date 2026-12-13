@@ -22,6 +22,7 @@
 // Bilan (V N D, buts) en bas si au moins un match est joué ; bilan=non pour le masquer.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -388,19 +389,16 @@ export default apiInitializer((api) => {
     { id: "fms-calendrier" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_calendrier",
-      group: "extras",
-      icon: "calendar-days",
-      title: themePrefix("calendrier.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=calendrier titre="Calendrier"]\n',
-          "\n[/wrap]",
-          themePrefix("calendrier.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_calendrier",
+    icon: "calendar-days",
+    title: themePrefix("calendrier.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=calendrier titre="Calendrier"]\n',
+        "\n[/wrap]",
+        themePrefix("calendrier.exemple"),
+        { multiline: false }
+      ),
   });
 });

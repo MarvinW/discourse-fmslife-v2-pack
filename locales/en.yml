@@ -59,3 +59,5 @@ en:
   interview:
     bouton: "Insert an interview"
     exemple: "Le chapô : le contexte de l'interview.\n\nQ: Votre première question ?\nR: La réponse.\n\nQ: Une deuxième question ?\nR: Une autre réponse.\n\n> La phrase forte à mettre en avant."
+  story:
+    bouton: "Story: insert an FMSLife module"

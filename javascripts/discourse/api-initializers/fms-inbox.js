@@ -16,6 +16,7 @@
 // séparés par |), choix (la réponse retenue, mise en avant).
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { emojiUrlFor } from "discourse/lib/text";
 import { normaliser } from "../lib/fms-normaliser";
 
@@ -238,19 +239,16 @@ export default apiInitializer((api) => {
     { id: "fms-inbox" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_inbox",
-      group: "extras",
-      icon: "envelope",
-      title: themePrefix("inbox.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=inbox type="board" de="Nom" role="Président" objet="Objet du message" date="" reponses="Accepter|Refuser"]\n',
-          "\n[/wrap]",
-          themePrefix("inbox.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_inbox",
+    icon: "envelope",
+    title: themePrefix("inbox.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=inbox type="board" de="Nom" role="Président" objet="Objet du message" date="" reponses="Accepter|Refuser"]\n',
+        "\n[/wrap]",
+        themePrefix("inbox.exemple"),
+        { multiline: false }
+      ),
   });
 });

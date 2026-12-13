@@ -22,6 +22,7 @@
 // Attribut facultatif devise="£" (par défaut €).
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -276,19 +277,16 @@ export default apiInitializer((api) => {
     { id: "fms-mercato" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_mercato",
-      group: "extras",
-      icon: "right-left",
-      title: themePrefix("mercato.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=mercato titre="Mercato"]\n',
-          "\n[/wrap]",
-          themePrefix("mercato.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_mercato",
+    icon: "right-left",
+    title: themePrefix("mercato.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=mercato titre="Mercato"]\n',
+        "\n[/wrap]",
+        themePrefix("mercato.exemple"),
+        { multiline: false }
+      ),
   });
 });

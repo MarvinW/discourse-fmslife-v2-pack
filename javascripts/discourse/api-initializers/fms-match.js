@@ -25,6 +25,7 @@
 // Autres lignes : statistiques « libellé | domicile | extérieur », en barres.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -344,19 +345,16 @@ export default apiInitializer((api) => {
     { id: "fms-match" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_match",
-      group: "extras",
-      icon: "chart-simple",
-      title: themePrefix("match.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=match dom="Domicile" ext="Extérieur" score="0-0" competition="" homme="" note=""]\n',
-          "\n[/wrap]",
-          themePrefix("match.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_match",
+    icon: "chart-simple",
+    title: themePrefix("match.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=match dom="Domicile" ext="Extérieur" score="0-0" competition="" homme="" note=""]\n',
+        "\n[/wrap]",
+        themePrefix("match.exemple"),
+        { multiline: false }
+      ),
   });
 });

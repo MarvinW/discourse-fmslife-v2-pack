@@ -19,6 +19,7 @@
 //    sans image, le nom du journal est écrit dans sa police
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -219,19 +220,16 @@ export default apiInitializer((api) => {
     { id: "fms-presse" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_presse",
-      group: "extras",
-      icon: "newspaper",
-      title: themePrefix("presse.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=presse journal="lequipe" date="" rubrique="" auteur=""]\n',
-          "\n[/wrap]",
-          themePrefix("presse.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_presse",
+    icon: "newspaper",
+    title: themePrefix("presse.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=presse journal="lequipe" date="" rubrique="" auteur=""]\n',
+        "\n[/wrap]",
+        themePrefix("presse.exemple"),
+        { multiline: false }
+      ),
   });
 });

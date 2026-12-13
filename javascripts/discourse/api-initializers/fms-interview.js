@@ -23,6 +23,7 @@
 //    nom, affiché tel quel
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -328,19 +329,16 @@ export default apiInitializer((api) => {
     { id: "fms-interview" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_interview",
-      group: "extras",
-      icon: "microphone",
-      title: themePrefix("interview.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=interview media="" nom="" role="" date="" titre=""]\n',
-          "\n[/wrap]",
-          themePrefix("interview.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_interview",
+    icon: "microphone",
+    title: themePrefix("interview.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=interview media="" nom="" role="" date="" titre=""]\n',
+        "\n[/wrap]",
+        themePrefix("interview.exemple"),
+        { multiline: false }
+      ),
   });
 });

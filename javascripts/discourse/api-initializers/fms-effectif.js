@@ -21,6 +21,7 @@
 // Pied : nombre de joueurs et âge moyen.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -382,19 +383,16 @@ export default apiInitializer((api) => {
     { id: "fms-effectif" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_effectif",
-      group: "extras",
-      icon: "users",
-      title: themePrefix("effectif.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=effectif titre="Effectif"]\n',
-          "\n[/wrap]",
-          themePrefix("effectif.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_effectif",
+    icon: "users",
+    title: themePrefix("effectif.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=effectif titre="Effectif"]\n',
+        "\n[/wrap]",
+        themePrefix("effectif.exemple"),
+        { multiline: false }
+      ),
   });
 });

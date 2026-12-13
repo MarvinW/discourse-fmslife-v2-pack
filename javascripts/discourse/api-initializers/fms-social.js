@@ -18,6 +18,7 @@
 // (oui / or), date, likes, partages, reponses, vues, lieu (insta), couleur.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -362,19 +363,16 @@ export default apiInitializer((api) => {
     { id: "fms-social" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_social",
-      group: "extras",
-      icon: "hashtag",
-      title: themePrefix("social.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=social nom="Nom du compte" pseudo="pseudo" certifie=oui date="2 h" likes="1,2 k" partages="300" reponses="85" vues="40 k"]\n',
-          "\n[/wrap]",
-          themePrefix("social.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_social",
+    icon: "hashtag",
+    title: themePrefix("social.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=social nom="Nom du compte" pseudo="pseudo" certifie=oui date="2 h" likes="1,2 k" partages="300" reponses="85" vues="40 k"]\n',
+        "\n[/wrap]",
+        themePrefix("social.exemple"),
+        { multiline: false }
+      ),
   });
 });

@@ -18,6 +18,7 @@
 //  - titre : texte de la pastille
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 // Types de zones : libellé de la légende (couleurs dans scss/fms-visuels.scss)
@@ -450,19 +451,16 @@ export default apiInitializer((api) => {
     { id: "fms-classement" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_classement",
-      group: "extras",
-      icon: "list-ol",
-      title: themePrefix("classement.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=classement championnat=ligue1 titre="Ligue 1"]\n',
-          "\n[/wrap]",
-          themePrefix("classement.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_classement",
+    icon: "list-ol",
+    title: themePrefix("classement.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=classement championnat=ligue1 titre="Ligue 1"]\n',
+        "\n[/wrap]",
+        themePrefix("classement.exemple"),
+        { multiline: false }
+      ),
   });
 });

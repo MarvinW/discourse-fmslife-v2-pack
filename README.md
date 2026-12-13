@@ -40,6 +40,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_duel` | `scss/duel.scss`, `javascripts/discourse/api-initializers/fms-duel.js`, `locales/` | duel de deux joueurs ou clubs à partir de la balise `[wrap=duel]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_scout` | `scss/scout.scss`, `javascripts/discourse/api-initializers/fms-scout.js`, `locales/` | rapport de recrutement à partir de la balise `[wrap=scout]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_interview` | `scss/interview.scss`, `javascripts/discourse/api-initializers/fms-interview.js`, `locales/` | interview question-réponse à partir de la balise `[wrap=interview]`, et bouton dans l'éditeur | nouveau (V2) |
+| `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.

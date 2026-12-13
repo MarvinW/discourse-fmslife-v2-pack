@@ -34,6 +34,7 @@
 //    « nom du joueur | Joueur actuel ».
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -390,16 +391,13 @@ export default apiInitializer((api) => {
     { id: "fms-scout" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_scout",
-      group: "extras",
-      icon: "binoculars",
-      title: themePrefix("scout.bouton"),
-      perform: (e) =>
-        e.applySurround('[wrap=scout nom="Nom du joueur" recruteur=""]\n', "\n[/wrap]", themePrefix("scout.exemple"), {
-          multiline: false,
-        }),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_scout",
+    icon: "binoculars",
+    title: themePrefix("scout.bouton"),
+    perform: (e) =>
+      e.applySurround('[wrap=scout nom="Nom du joueur" recruteur=""]\n', "\n[/wrap]", themePrefix("scout.exemple"), {
+        multiline: false,
+      }),
   });
 });

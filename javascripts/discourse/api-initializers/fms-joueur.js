@@ -30,6 +30,7 @@
 //    graphiques en bas de la fiche, côte à côte s'il y a la place
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -413,19 +414,16 @@ export default apiInitializer((api) => {
     { id: "fms-joueur" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_joueur",
-      group: "extras",
-      icon: "id-card",
-      title: themePrefix("joueur.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=joueur nom="Prénom Nom" numero="10"]\n',
-          "\n[/wrap]",
-          themePrefix("joueur.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_joueur",
+    icon: "id-card",
+    title: themePrefix("joueur.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=joueur nom="Prénom Nom" numero="10"]\n',
+        "\n[/wrap]",
+        themePrefix("joueur.exemple"),
+        { multiline: false }
+      ),
   });
 });

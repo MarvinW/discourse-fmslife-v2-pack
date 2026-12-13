@@ -21,6 +21,7 @@
 // Paramètre libelle="4-3-3 pointe basse" : texte de la pastille à la place du schéma.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -283,19 +284,16 @@ export default apiInitializer((api) => {
     { id: "fms-compo-tactique" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_compo",
-      group: "extras",
-      icon: "futbol",
-      title: themePrefix("compo.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          "[wrap=compo schema=4-3-3]\n",
-          "\n[/wrap]",
-          themePrefix("compo.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_compo",
+    icon: "futbol",
+    title: themePrefix("compo.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        "[wrap=compo schema=4-3-3]\n",
+        "\n[/wrap]",
+        themePrefix("compo.exemple"),
+        { multiline: false }
+      ),
   });
 });

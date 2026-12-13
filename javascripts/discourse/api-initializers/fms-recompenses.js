@@ -21,6 +21,7 @@
 // (sans « | »), sinon de l'image du thème si elle existe, sinon d'un émoji.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
@@ -297,19 +298,16 @@ export default apiInitializer((api) => {
     { id: "fms-recompenses" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_recompenses",
-      group: "extras",
-      icon: "medal",
-      title: themePrefix("recompenses.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=recompenses titre=":trophy: Meilleurs buteurs" unite="buts"]\n',
-          "\n[/wrap]",
-          themePrefix("recompenses.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_recompenses",
+    icon: "medal",
+    title: themePrefix("recompenses.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=recompenses titre=":trophy: Meilleurs buteurs" unite="buts"]\n',
+        "\n[/wrap]",
+        themePrefix("recompenses.exemple"),
+        { multiline: false }
+      ),
   });
 });

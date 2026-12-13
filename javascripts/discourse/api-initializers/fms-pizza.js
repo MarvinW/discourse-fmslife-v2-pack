@@ -20,6 +20,7 @@
 // Se place aussi dans une fiche joueur ([wrap=joueur] … [wrap=pizza]…[/wrap] …).
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -250,16 +251,13 @@ export default apiInitializer((api) => {
     { id: "fms-pizza" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_pizza",
-      group: "extras",
-      icon: "chart-pie",
-      title: themePrefix("pizza.bouton"),
-      perform: (e) =>
-        e.applySurround('[wrap=pizza titre="Pizza chart"]\n', "\n[/wrap]", themePrefix("pizza.exemple"), {
-          multiline: false,
-        }),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_pizza",
+    icon: "chart-pie",
+    title: themePrefix("pizza.bouton"),
+    perform: (e) =>
+      e.applySurround('[wrap=pizza titre="Pizza chart"]\n', "\n[/wrap]", themePrefix("pizza.exemple"), {
+        multiline: false,
+      }),
   });
 });

@@ -25,6 +25,7 @@
 //    le titre s'affiche sous « DERBY »
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -321,16 +322,13 @@ export default apiInitializer((api) => {
     { id: "fms-duel" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_duel",
-      group: "extras",
-      icon: "scale-balanced",
-      title: themePrefix("duel.bouton"),
-      perform: (e) =>
-        e.applySurround('[wrap=duel titre="Le duel"]\n', "\n[/wrap]", themePrefix("duel.exemple"), {
-          multiline: false,
-        }),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_duel",
+    icon: "scale-balanced",
+    title: themePrefix("duel.bouton"),
+    perform: (e) =>
+      e.applySurround('[wrap=duel titre="Le duel"]\n', "\n[/wrap]", themePrefix("duel.exemple"), {
+        multiline: false,
+      }),
   });
 });

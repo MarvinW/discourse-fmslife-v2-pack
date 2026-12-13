@@ -22,6 +22,7 @@
 // equipe="…" : le parcours de ce club est mis en valeur.
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { emojiUrlFor } from "discourse/lib/text";
 import { normaliser } from "../lib/fms-normaliser";
 
@@ -296,19 +297,16 @@ export default apiInitializer((api) => {
     { id: "fms-coupe" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_coupe",
-      group: "extras",
-      icon: "sitemap",
-      title: themePrefix("coupe.bouton"),
-      perform: (e) =>
-        e.applySurround(
-          '[wrap=coupe titre="Coupe" equipe=""]\n',
-          "\n[/wrap]",
-          themePrefix("coupe.exemple"),
-          { multiline: false }
-        ),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_coupe",
+    icon: "sitemap",
+    title: themePrefix("coupe.bouton"),
+    perform: (e) =>
+      e.applySurround(
+        '[wrap=coupe titre="Coupe" equipe=""]\n',
+        "\n[/wrap]",
+        themePrefix("coupe.exemple"),
+        { multiline: false }
+      ),
   });
 });

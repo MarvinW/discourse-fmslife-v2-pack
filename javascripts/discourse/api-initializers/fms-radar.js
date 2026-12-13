@@ -20,6 +20,7 @@
 // Se place aussi dans une fiche joueur ([wrap=joueur] … [wrap=radar]…[/wrap] …).
 
 import { apiInitializer } from "discourse/lib/api";
+import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
@@ -251,16 +252,13 @@ export default apiInitializer((api) => {
     { id: "fms-radar" }
   );
 
-  api.onToolbarCreate((toolbar) => {
-    toolbar.addButton({
-      id: "fms_radar",
-      group: "extras",
-      icon: "bullseye",
-      title: themePrefix("radar.bouton"),
-      perform: (e) =>
-        e.applySurround('[wrap=radar titre="Général"]\n', "\n[/wrap]", themePrefix("radar.exemple"), {
-          multiline: false,
-        }),
-    });
+  boutonModule(api, settings.menu_story, {
+    id: "fms_radar",
+    icon: "bullseye",
+    title: themePrefix("radar.bouton"),
+    perform: (e) =>
+      e.applySurround('[wrap=radar titre="Général"]\n', "\n[/wrap]", themePrefix("radar.exemple"), {
+        multiline: false,
+      }),
   });
 });
