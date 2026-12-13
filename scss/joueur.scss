@@ -243,6 +243,7 @@
 
     &.--entete {
       min-height: 0;
+      white-space: nowrap;
       border-color: transparent;
       font-size: 0.8em;
       font-weight: 700;
@@ -354,15 +355,63 @@
       margin: 0;
     }
 
+    // chaque graphique en colonne : titre en haut, dessin centré dans la
+    // hauteur restante, pour que radar et pizza restent alignés côte à côte
+    > .d-wrap {
+      display: flex;
+    }
+
     .fms-radar,
     .fms-pizza {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       margin: 0;
       padding: 0.3em 0.2em;
       border: 0;
       background: transparent;
     }
 
-    &.--n1 .fms-radar__figure svg {
+    .fms-radar__figure,
+    .fms-pizza__figure {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .fms-radar__figure svg,
+    .fms-pizza__figure svg {
+      max-height: 22em;
+    }
+
+    // encart du pizza chart sur une ligne compacte
+    .fms-pizza__encart {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0 0.7em;
+      max-width: none;
+      margin-top: 0.3em;
+      padding: 0.2em 0.6em;
+      font-size: 0.85em;
+    }
+
+    .fms-pizza__encart-titre {
+      font-size: 1em;
+    }
+
+    .fms-pizza__encart-chiffres {
+      gap: 0 0.7em;
+      font-size: 0.9em;
+    }
+
+    .fms-pizza__legende {
+      margin-top: 0;
+    }
+
+    &.--n1 .fms-radar__figure svg,
+    &.--n1 .fms-pizza__figure svg {
       max-width: 440px;
     }
   }

@@ -62,6 +62,18 @@ function bande(p) {
 }
 
 const R = 100;
+
+// largeur estimée d'un texte (en unités du SVG) : sert à cadrer le dessin au
+// plus près des libellés, même quand le message n'est pas encore affiché
+const largeurTexte = (t, taille, gras) => String(t).length * taille * (gras ? 0.62 : 0.55);
+
+function cadrer(boites, marge = 4) {
+  const x0 = Math.min(...boites.map((b) => b[0])) - marge;
+  const y0 = Math.min(...boites.map((b) => b[1])) - marge;
+  const x1 = Math.max(...boites.map((b) => b[2])) + marge;
+  const y1 = Math.max(...boites.map((b) => b[3])) + marge;
+  return `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`;
+}
 const rad = (deg) => (deg * Math.PI) / 180;
 const pt = (r, deg) => [r * Math.cos(rad(deg)), r * Math.sin(rad(deg))].map((x) => x.toFixed(2));
 
@@ -139,6 +151,7 @@ export function rendrePizza(bloc) {
   });
 
   // valeurs en pastilles, libellés autour
+  const boites = [[-R, -R, R, R]];
   tranches.forEach((t, i) => {
     const centre = -90 + i * pas;
     const [vx, vy] = pt(R * 0.78, centre);
@@ -150,6 +163,11 @@ export function rendrePizza(bloc) {
     const ancre = Math.abs(c) < 0.25 ? "middle" : c > 0 ? "start" : "end";
     const decale = Math.abs(c) < 0.25 ? (s < 0 ? -4 : 6) : 0;
     svg += `<text class="fms-pizza__nom" x="${lx}" y="${(Number(ly) + decale).toFixed(1)}" text-anchor="${ancre}" dominant-baseline="middle">${echapper(t.nom)}</text>`;
+    const l = largeurTexte(t.nom, 11);
+    const x = Number(lx);
+    const y = Number(ly) + decale;
+    const x0 = ancre === "middle" ? x - l / 2 : ancre === "start" ? x : x - l;
+    boites.push([x0, y - 8, x0 + l, y + 8]);
   });
 
   const racine = creer("div", "fms-pizza fms-visuel");
@@ -184,7 +202,7 @@ export function rendrePizza(bloc) {
   racine.appendChild(encart);
 
   const figure = creer("div", "fms-pizza__figure");
-  figure.innerHTML = `<svg viewBox="-190 -132 380 264" role="img" aria-label="${echapper(d.titre || "Pizza chart")}">${svg}</svg>`;
+  figure.innerHTML = `<svg viewBox="${cadrer(boites)}" role="img" aria-label="${echapper(d.titre || "Pizza chart")}">${svg}</svg>`;
   figure.addEventListener("pointerover", (e) => {
     const cible = e.target.closest("[data-i]");
     if (cible) {

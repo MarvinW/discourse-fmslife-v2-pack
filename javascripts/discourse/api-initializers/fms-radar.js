@@ -65,6 +65,18 @@ function niveau(v, max) {
 
 const R = 100;
 
+// largeur estimée d'un texte (en unités du SVG) : sert à cadrer le dessin au
+// plus près des libellés, même quand le message n'est pas encore affiché
+const largeurTexte = (t, taille, gras) => String(t).length * taille * (gras ? 0.62 : 0.55);
+
+function cadrer(boites, marge = 4) {
+  const x0 = Math.min(...boites.map((b) => b[0])) - marge;
+  const y0 = Math.min(...boites.map((b) => b[1])) - marge;
+  const x1 = Math.max(...boites.map((b) => b[2])) + marge;
+  const y1 = Math.max(...boites.map((b) => b[3])) + marge;
+  return `${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}`;
+}
+
 export function rendreRadar(bloc) {
   if (bloc.dataset.fmsRadar === "ok") {
     return;
@@ -112,6 +124,7 @@ export function rendreRadar(bloc) {
   });
 
   // libellés : valeur du côté du radar
+  const boites = [[-R, -R, R, R]];
   axes.forEach((a, i) => {
     const [cx, cy] = [Math.cos(angle(i)), Math.sin(angle(i))];
     const [x, y] = pt(R + 12, i);
@@ -125,11 +138,15 @@ export function rendreRadar(bloc) {
         ? `${nom.replace("<tspan", `<tspan x="${x.toFixed(1)}"`)}<tspan x="${x.toFixed(1)}" dy="14" class="fms-radar__valeur --${niveau(a.v, max)}">${echapper(String(a.v).replace(".", ","))}</tspan>`
         : `${val.replace("<tspan", `<tspan x="${x.toFixed(1)}"`)}<tspan x="${x.toFixed(1)}" dy="14" class="fms-radar__nom">${echapper(a.nom)}</tspan>`;
       svg += "</text>";
+      const l = Math.max(largeurTexte(a.nom, 10.5), largeurTexte(a.v, 12, true)) / 2;
+      boites.push(haut ? [x - l, y - 21, x + l, y + 6] : [x - l, y - 3, x + l, y + 24]);
     } else {
       const droite = cx > 0;
       svg += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${droite ? "start" : "end"}" dominant-baseline="middle">`;
       svg += droite ? `${val} ${nom}` : `${nom} ${val}`;
       svg += "</text>";
+      const l = largeurTexte(a.v, 12, true) + largeurTexte(` ${a.nom}`, 10.5);
+      boites.push(droite ? [x, y - 8, x + l, y + 8] : [x - l, y - 8, x, y + 8]);
     }
   });
 
@@ -138,7 +155,7 @@ export function rendreRadar(bloc) {
     racine.appendChild(creer("div", "fms-radar__titre", d.titre));
   }
   const figure = creer("div", "fms-radar__figure");
-  figure.innerHTML = `<svg viewBox="-185 -140 370 280" role="img" aria-label="${echapper(d.titre || "Radar")}">${svg}</svg>`;
+  figure.innerHTML = `<svg viewBox="${cadrer(boites)}" role="img" aria-label="${echapper(d.titre || "Radar")}">${svg}</svg>`;
   racine.appendChild(figure);
 
   if (deux) {
