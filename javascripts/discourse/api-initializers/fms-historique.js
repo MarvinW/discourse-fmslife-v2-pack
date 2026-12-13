@@ -319,6 +319,24 @@ function rendreFrise(bloc) {
   tete.appendChild(textes);
   racine.appendChild(tete);
 
+  // un titre qui qualifie aussi pour l'Europe : écrit (« Champion, qualif LdC »)
+  // ou implicite pour un titre de champion dans l'élite (première compétition
+  // de la ligne « Compétitions », ou attribut division)
+  const elite = d.division ? sansAccent(d.division) : ordre[0];
+  saisons.forEach((s) =>
+    s.evenements.forEach((ev, cle) => {
+      if (ev.type !== "titre") {
+        return;
+      }
+      const t = sansAccent(ev.resultat);
+      if (/qualif/.test(t)) {
+        ev.qualif = /(conference|\bc4\b)/.test(t) ? "c4" : /(europa|\bc3\b)/.test(t) ? "c3" : "c1";
+      } else if (cle === elite && /^(champion|1er|1re|titre|sacre)/.test(t)) {
+        ev.qualif = "c1";
+      }
+    })
+  );
+
   const tous = saisons.flatMap((s) => [...s.evenements.values()]);
   const bilan = creer("div", "fms-frise__bilan");
   [
@@ -328,7 +346,7 @@ function rendreFrise(bloc) {
     ["finale", "finale perdue", "finales perdues"],
     ["descente", "descente", "descentes"],
   ].forEach(([type, un, plusieurs]) => {
-    const n = tous.filter((e) => e.type === type).length;
+    const n = tous.filter((e) => e.type === type || (type === "europe" && e.qualif)).length;
     if (n) {
       const b = creer("span", `fms-frise__puce --${type}`);
       b.appendChild(creer("i", "", ICONES[type]));
@@ -378,6 +396,11 @@ function rendreFrise(bloc) {
         // pion : le résultat en bref, coloré selon l'événement ; le détail au survol
         const m = creer("span", `fms-frise__pion --n${ev.niveau}${ev.type ? ` --${ev.type}` : ""}${ev.sous ? ` --${ev.sous}` : ""}`, pionCourt(ev));
         m.title = `${s.nom} · ${c.nom} : ${ev.resultat}`;
+        if (ev.qualif) {
+          // petite pastille : ce titre qualifie aussi pour l'Europe
+          cel.appendChild(creer("span", `fms-frise__qualif --${ev.qualif}`));
+          m.title += ` (qualif. ${{ c1: "Ligue des champions", c3: "Europa League", c4: "Conference League" }[ev.qualif]})`;
+        }
         cel.appendChild(m);
       }
       grille.appendChild(cel);

@@ -559,6 +559,25 @@
     }
   }
 
+  // pastille d'un titre qui qualifie aussi pour l'Europe
+  .fms-frise__qualif {
+    // hors du pion (qui rogne son éclat), posée sur son coin haut droit
+    position: absolute;
+    top: calc(50% - 0.72em);
+    left: calc(50% + 0.3em);
+    z-index: 1;
+    width: 0.5em;
+    height: 0.5em;
+    opacity: 0;
+    transition: opacity 0.3s ease calc(var(--i) * 0.07s + 0.4s);
+    border-radius: 50%;
+    background: var(--fr-c1);
+    box-shadow: 0 0 0 0.14em var(--secondary);
+
+    &.--c3 { background: var(--fr-c3); }
+    &.--c4 { background: var(--fr-c4); }
+  }
+
   .fms-frise__coin {
     position: sticky;
     left: 0;
@@ -611,6 +630,10 @@
     .fms-frise__pion {
       opacity: 1;
       transform: none;
+    }
+
+    .fms-frise__qualif {
+      opacity: 1;
     }
 
     .fms-frise__pion.--titre {
