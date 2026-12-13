@@ -44,6 +44,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_carriere` | `scss/carriere.scss`, `javascripts/discourse/api-initializers/fms-carriere.js`, `locales/` | frise de carrière à partir de la balise `[wrap=carriere]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_finances` | `scss/finances.scss`, `javascripts/discourse/api-initializers/fms-finances.js`, `locales/` | bilan financier à partir de la balise `[wrap=finances]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_infirmerie` | `scss/infirmerie.scss`, `javascripts/discourse/api-initializers/fms-infirmerie.js`, `locales/` | bulletin de l'infirmerie à partir de la balise `[wrap=infirmerie]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_chapitre` | `scss/chapitre.scss`, `javascripts/discourse/api-initializers/fms-chapitre.js`, `locales/` | en-tête de chapitre à partir de la balise `[wrap=chapitre]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -579,6 +580,25 @@ Opéré cette semaine à Porto, il manquera le reste de la saison.
 - Lignes `libellé | valeur` : faits en tuiles. La ligne `Durée` (ou Absence, Indisponibilité) donne la gravité et la couleur de la carte ; `2/3 semaines` affiche le temps restant et une barre de rétablissement.
 - Autres lignes : communiqué, sous la carte. `Suspension` comme blessure : carton rouge à la place de la silhouette.
 - Attributs : `joueur`, `poste`, `club`, `date`, `titre` (« Blessure »).
+
+## Chapitre (`module_chapitre`)
+```text
+[wrap=chapitre saison="3" episode="12" club="Vianense" date="Août 2051"]
+![bannière](upload://…)
+:vianense: :portugal:
+Le retour au sommet
+Une saison pour tout reconquérir, avec un effectif rajeuni.
+- Le mercato d'été
+- Les premiers matchs
+- Le derby du Minho
+[/wrap]
+```
+
+- Image seule : fond du bandeau, assombri pour lire le texte. Sans image : dégradé aux couleurs du thème et grand numéro d'épisode en filigrane.
+- Ligne faite seulement d'emojis ou de logos : rangée de logos en bas du bandeau.
+- Première ligne de texte : titre ; lignes suivantes : chapô.
+- Liste à puces : sommaire numéroté sous le bandeau.
+- Attributs : `saison` et `episode` (ou `chapitre`) forment « Saison 3 · Épisode 12 » ; `surtitre` remplace ce texte (« Saison 2023/2024 », « Prologue »…) ; `club`, `date` ; `titre` à la place de la première ligne.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

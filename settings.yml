@@ -179,6 +179,11 @@ module_infirmerie:
   default: true
   description: "Infirmerie : balise [wrap=infirmerie] (bulletin médical : blessure située sur une silhouette, gravité selon la durée, rétablissement, incertains et suspendus ; et [wrap=blessure] : annonce de la blessure d'un joueur avec photo et silhouette), et boutons dans l'éditeur"
 
+module_chapitre:
+  type: bool
+  default: true
+  description: "Chapitre : balise [wrap=chapitre] (bandeau d'ouverture d'un chapitre : saison et épisode, titre, chapô, image de fond, logos, sommaire numéroté), et bouton dans l'éditeur"
+
 menu_story:
   type: bool
   default: true
@@ -187,5 +192,5 @@ menu_story:
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced », « binoculars », « microphone », « book-open », « award », « route », « coins », « kit-medical » ni « user-injured » : bouton Story et boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel, Rapport de scout, Interview, Palmarès, Carrière, Finances, Infirmerie, Annonce de blessure de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced », « binoculars », « microphone », « book-open », « award », « route », « coins », « kit-medical », « user-injured » ni « bookmark » : bouton Story et boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel, Rapport de scout, Interview, Palmarès, Carrière, Finances, Infirmerie, Annonce de blessure, Chapitre de l'éditeur)"
