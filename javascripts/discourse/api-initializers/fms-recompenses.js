@@ -16,7 +16,7 @@
 // Les 3 premiers montent sur le podium (or, argent, bronze), les suivants sont
 // listés en dessous. Une photo envoyée s'affiche détourée, sans rond coloré.
 //
-// Éditions spéciales : modele="ballondor" ou modele="goldenboy" (scène dorée
+// Éditions spéciales : modele="ballondor" ou modele="kopa" (scène dorée
 // avec le trophée). Le trophée vient d'une image envoyée seule sur une ligne
 // (sans « | »), sinon de l'image du thème si elle existe, sinon d'un émoji.
 
@@ -157,7 +157,7 @@ function visage(j) {
 // éditions spéciales ; image = nom de l'image du thème (about.json → assets)
 const MODELES = {
   ballondor: { cle: "ballondor", titre: "Ballon d'Or", surtitre: "France Football", image: "trophee_ballon_dor" },
-  goldenboy: { cle: "goldenboy", titre: "Golden Boy", surtitre: "Tuttosport", image: "trophee_golden_boy" },
+  kopa: { cle: "kopa", titre: "Trophée Kopa", surtitre: "France Football", image: "trophee_kopa" },
 };
 
 const MEDAILLES = ["1st_place_medal", "2nd_place_medal", "3rd_place_medal"];

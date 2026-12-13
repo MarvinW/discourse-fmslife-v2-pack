@@ -152,7 +152,7 @@ BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 - `unite` s'ajoute après chaque valeur (buts, passes, pts…). `titre` accepte les émojis.
 - Les 3 premiers montent sur le podium (2e, 1er, 3e, avec médailles et marches), les suivants sont listés en dessous.
 - Une photo envoyée (visage détouré façon facepack FM) s'affiche telle quelle, sans rond ni fond coloré.
-- Éditions spéciales : `modele="ballondor"` ou `modele="goldenboy"` (scène noir et or, rayons de lumière, grand titre doré, reflet sur la marche d'or ; `edition="2045"` affiche l'année). Le trophée : une image envoyée seule sur une ligne (sans `|`), sinon l'image du thème `trophee_ballon_dor` / `trophee_golden_boy` si elle existe, sinon l'émoji 🏆.
+- Éditions spéciales : `modele="ballondor"` ou `modele="kopa"` (Trophée Kopa) (scène noir et or, rayons de lumière, grand titre doré, reflet sur la marche d'or ; `edition="2045"` affiche l'année). Le trophée : une image envoyée seule sur une ligne (sans `|`), sinon l'image du thème `trophee_ballon_dor` / `trophee_kopa` (fournies dans `assets/`), sinon l'émoji 🏆.
 
 ## Presse (`module_presse`)
 ```text
@@ -167,7 +167,7 @@ Le texte de l'article, avec toute la mise en forme habituelle (citations, gras, 
 
 - `journal` : `lequipe`, `francefootball`, `marca`, `as`, `mundodeportivo`, `sport`, `gazzetta`, `corriere`, `tuttosport`, `bild`, `kicker`, `record`, `abola`, `ojogo`, `thesun` (les noms complets marchent aussi : « Gazzetta dello Sport »…). Un autre nom s'affiche tel quel avec un habillage neutre ; `couleur="#rrggbb"` change la couleur du bandeau.
 - Style « média en ligne » : photo plein cadre avec titre en surimpression, logo du journal sur une pastille en verre dépoli, rubrique en étiquette, chapô avec liseré de couleur, signature avec initiales et temps de lecture calculé, citations mises en valeur. La couleur d'accent suit le journal.
-- Logos : images du thème nommées `logo_<journal>` (`logo_lequipe`, `logo_marca`…, à déclarer dans `about.json` → `assets`). Sans image, le nom du journal s'affiche dans sa police. Les logos sont des marques déposées appartenant à leurs propriétaires.
+- Logos : images du thème `assets/logo_<journal>.png` (les 15 journaux, rendus PNG des fichiers de Wikimedia Commons), déclarées dans `about.json` → `assets`. Pour un journal sans logo, le nom s'affiche dans sa police. Les logos sont des marques déposées appartenant à leurs propriétaires.
 - La première image envoyée devient la grande photo (légende dessous) ; le premier titre `#` ou `##` devient le titre (ou `titre="…"`) ; un premier paragraphe tout en gras devient le chapô ; le reste forme le corps (tout le Markdown habituel y marche).
 - `date`, `rubrique`, `auteur`, `legende` facultatifs.
 

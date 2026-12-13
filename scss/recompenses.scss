@@ -310,7 +310,7 @@
     }
   }
 
-  // ============ éditions spéciales : Ballon d'Or, Golden Boy ============
+  // ============ éditions spéciales : Ballon d'Or, Trophée Kopa ============
   .fms-recompenses.--special {
     --or1: #fff4c2;
     --or2: #f5c542;
@@ -465,11 +465,11 @@
     color: var(--or2);
   }
 
-  // Golden Boy : noir profond et or plus chaud, titre en capitales droites
-  .fms-recompenses.--goldenboy {
-    --or1: #ffe9a8;
-    --or2: #e8b33a;
-    --or3: #9c6b12;
+  // Trophée Kopa (meilleur jeune) : or plus clair et champagne, titre en capitales droites
+  .fms-recompenses.--kopa {
+    --or1: #fbf1d6;
+    --or2: #d9bf86;
+    --or3: #8a6f3d;
 
     .fms-recompenses__grandtitre {
       font-family: "Helvetica Neue", Arial, sans-serif;
