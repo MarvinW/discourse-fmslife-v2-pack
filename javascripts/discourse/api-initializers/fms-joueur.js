@@ -28,6 +28,7 @@
 //  - nom : « Prénom Nom » (le nom en grand) ou « Prénom // Nom »
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
   const el = document.createElement(tag);
@@ -376,7 +377,10 @@ export default apiInitializer((api) => {
 
   api.decorateCookedElement(
     (elem) => {
-      elem.querySelectorAll('div.d-wrap[data-wrap="joueur"]').forEach(rendreJoueur);
+      elem.querySelectorAll('div.d-wrap[data-wrap="joueur"]').forEach((b) => {
+          normaliser(b);
+          rendreJoueur(b);
+        });
     },
     { id: "fms-joueur" }
   );

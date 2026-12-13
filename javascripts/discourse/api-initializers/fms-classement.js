@@ -18,6 +18,7 @@
 //  - titre : texte de la pastille
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 
 // Types de zones : libellé de la légende (couleurs dans scss/fms-visuels.scss)
 const ZONES = {
@@ -441,7 +442,10 @@ export default apiInitializer((api) => {
     (elem) => {
       elem
         .querySelectorAll('div.d-wrap[data-wrap="classement"]')
-        .forEach(rendreClassement);
+        .forEach((b) => {
+          normaliser(b);
+          rendreClassement(b);
+        });
     },
     { id: "fms-classement" }
   );

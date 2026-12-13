@@ -21,6 +21,7 @@
 // Pied : nombre de joueurs et âge moyen.
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
@@ -373,7 +374,10 @@ export default apiInitializer((api) => {
     (elem) => {
       elem
         .querySelectorAll('div.d-wrap[data-wrap="effectif"]')
-        .forEach(rendreEffectif);
+        .forEach((b) => {
+          normaliser(b);
+          rendreEffectif(b);
+        });
     },
     { id: "fms-effectif" }
   );

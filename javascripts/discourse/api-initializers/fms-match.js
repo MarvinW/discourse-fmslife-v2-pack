@@ -25,6 +25,7 @@
 // Autres lignes : statistiques « libellé | domicile | extérieur », en barres.
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
@@ -335,7 +336,10 @@ export default apiInitializer((api) => {
 
   api.decorateCookedElement(
     (elem) => {
-      elem.querySelectorAll('div.d-wrap[data-wrap="match"]').forEach(rendreMatch);
+      elem.querySelectorAll('div.d-wrap[data-wrap="match"]').forEach((b) => {
+          normaliser(b);
+          rendreMatch(b);
+        });
     },
     { id: "fms-match" }
   );

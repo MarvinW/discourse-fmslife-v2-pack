@@ -22,6 +22,7 @@
 // Bilan (V N D, buts) en bas si au moins un match est joué ; bilan=non pour le masquer.
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
@@ -379,7 +380,10 @@ export default apiInitializer((api) => {
     (elem) => {
       elem
         .querySelectorAll('div.d-wrap[data-wrap="calendrier"]')
-        .forEach(rendreCalendrier);
+        .forEach((b) => {
+          normaliser(b);
+          rendreCalendrier(b);
+        });
     },
     { id: "fms-calendrier" }
   );

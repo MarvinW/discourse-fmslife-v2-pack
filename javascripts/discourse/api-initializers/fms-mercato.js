@@ -22,6 +22,7 @@
 // Attribut facultatif devise="£" (par défaut €).
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
   const el = document.createElement(tag);
@@ -267,7 +268,10 @@ export default apiInitializer((api) => {
 
   api.decorateCookedElement(
     (elem) => {
-      elem.querySelectorAll('div.d-wrap[data-wrap="mercato"]').forEach(rendreMercato);
+      elem.querySelectorAll('div.d-wrap[data-wrap="mercato"]').forEach((b) => {
+          normaliser(b);
+          rendreMercato(b);
+        });
     },
     { id: "fms-mercato" }
   );

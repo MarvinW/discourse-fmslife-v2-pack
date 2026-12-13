@@ -19,6 +19,7 @@
 //    sans image, le nom du journal est écrit dans sa police
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 
 function creer(tag, classe, texte) {
   const el = document.createElement(tag);
@@ -210,7 +211,10 @@ export default apiInitializer((api) => {
 
   api.decorateCookedElement(
     (elem) => {
-      elem.querySelectorAll('div.d-wrap[data-wrap="presse"]').forEach(rendrePresse);
+      elem.querySelectorAll('div.d-wrap[data-wrap="presse"]').forEach((b) => {
+          normaliser(b);
+          rendrePresse(b);
+        });
     },
     { id: "fms-presse" }
   );

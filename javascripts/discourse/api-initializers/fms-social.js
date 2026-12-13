@@ -18,6 +18,7 @@
 // (oui / or), date, likes, partages, reponses, vues, lieu (insta), couleur.
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
@@ -353,7 +354,10 @@ export default apiInitializer((api) => {
 
   api.decorateCookedElement(
     (elem) => {
-      elem.querySelectorAll('div.d-wrap[data-wrap="social"]').forEach(rendreSocial);
+      elem.querySelectorAll('div.d-wrap[data-wrap="social"]').forEach((b) => {
+          normaliser(b);
+          rendreSocial(b);
+        });
     },
     { id: "fms-social" }
   );

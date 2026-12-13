@@ -21,6 +21,7 @@
 // Paramètre libelle="4-3-3 pointe basse" : texte de la pastille à la place du schéma.
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -274,7 +275,10 @@ export default apiInitializer((api) => {
     (elem) => {
       elem
         .querySelectorAll('div.d-wrap[data-wrap="compo"]')
-        .forEach(rendreCompo);
+        .forEach((b) => {
+          normaliser(b);
+          rendreCompo(b);
+        });
     },
     { id: "fms-compo-tactique" }
   );

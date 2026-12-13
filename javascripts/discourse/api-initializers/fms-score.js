@@ -19,6 +19,7 @@
 // Paramètres facultatifs : competition (émojis acceptés), lieu, tab="4-3" (tirs au but).
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
@@ -294,7 +295,10 @@ export default apiInitializer((api) => {
 
   api.decorateCookedElement(
     (elem) => {
-      elem.querySelectorAll('div.d-wrap[data-wrap="score"]').forEach(rendreScore);
+      elem.querySelectorAll('div.d-wrap[data-wrap="score"]').forEach((b) => {
+          normaliser(b);
+          rendreScore(b);
+        });
     },
     { id: "fms-score" }
   );

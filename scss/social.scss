@@ -11,7 +11,7 @@
     --so-accent: #1d9bf0;
     --so-texte2: var(--primary-medium);
 
-    max-width: 560px;
+    max-width: 760px;
     margin: 0.8em auto;
     border: 0.1rem solid var(--fv-bord);
     border-radius: 1em;
@@ -40,7 +40,19 @@
 
     &.--insta {
       --so-accent: #4f8ef7;
-      max-width: 470px;
+    }
+
+    // #hashtag qui correspond à un tag du forum : lien sans icône, avec « # »
+    a.hashtag-cooked {
+      .hashtag-icon-placeholder,
+      svg,
+      img {
+        display: none;
+      }
+
+      &::before {
+        content: "#";
+      }
     }
   }
 
@@ -269,6 +281,13 @@
       img {
         aspect-ratio: 1;
         max-height: none;
+      }
+
+      // photo seule : on garde son format (paysage ou portrait)
+      &.--n1 img {
+        aspect-ratio: auto;
+        height: auto !important;
+        max-height: 40em;
       }
     }
 

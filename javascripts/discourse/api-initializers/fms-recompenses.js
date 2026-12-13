@@ -21,6 +21,7 @@
 // (sans « | »), sinon de l'image du thème si elle existe, sinon d'un émoji.
 
 import { apiInitializer } from "discourse/lib/api";
+import { normaliser } from "../lib/fms-normaliser";
 import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
@@ -288,7 +289,10 @@ export default apiInitializer((api) => {
     (elem) => {
       elem
         .querySelectorAll('div.d-wrap[data-wrap="recompenses"]')
-        .forEach(rendreRecompenses);
+        .forEach((b) => {
+          normaliser(b);
+          rendreRecompenses(b);
+        });
     },
     { id: "fms-recompenses" }
   );
