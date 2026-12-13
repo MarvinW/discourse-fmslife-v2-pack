@@ -143,12 +143,10 @@
     }
   }
 
+  // format du gabarit DF11 (4/5) pour les images comme pour les maillots générés
   .fms-ml__visuel {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 1;
-    padding: 8%;
-    background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--primary) 10%, var(--secondary)), color-mix(in srgb, var(--primary) 3%, var(--secondary)) 70%);
+    display: block;
+    padding: 0.55em 0.45em 0;
     box-sizing: border-box;
 
     a.lightbox {
@@ -162,27 +160,28 @@
     img {
       display: block;
       width: 100% !important;
-      height: 100% !important;
+      height: auto !important;
       max-width: none;
+      aspect-ratio: 4 / 5;
       object-fit: contain;
-      filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.3));
+      filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.35));
     }
 
   }
 
   // --- maillot plat généré, vu de face, dans un cadre
+  // même cadre que les dos du merch : bord sombre, fond transparent, ombre
   .fms-ml__cadre {
-    --fond-cadre: #d4d6da;
+    // fond de la carte, vu à travers le col et les emmanchures
+    --fond-cadre: color-mix(in srgb, var(--primary) 4%, var(--secondary));
     container-type: inline-size;
     width: 100%;
     aspect-ratio: 4 / 5;
     padding: 0;
-    border: 0.4em solid #f4f5f7;
-    border-radius: 0.55em;
-    background: var(--fond-cadre);
-    box-shadow:
-      0 0.45em 1em rgba(0, 0, 0, 0.45),
-      inset 0 0 0 0.08em rgba(0, 0, 0, 0.18);
+    border: 0.35em solid color-mix(in srgb, var(--primary) 8%, #161616);
+    border-radius: 0.45em;
+    background: transparent;
+    box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.4);
     box-sizing: border-box;
     overflow: hidden;
   }
@@ -532,14 +531,10 @@
     opacity: 0.45;
   }
 
-  .fms-ml__visuel:has(.fms-ml__cadre) {
-    padding: 7% 9%;
-  }
-
   @container fmsml (max-width: 540px) {
-    // 4 maillots ou plus : deux par rangée sur petit écran
+    // même taille de maillot partout sur petit écran : 3 par rangée
     .fms-ml__grille.--quatre {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .fms-ml__carte figcaption b {

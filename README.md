@@ -720,7 +720,7 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 ```
 
 - Ligne de saison : `saison | [équipementier] | [sponsor]`, valables pour tous les maillots de la saison.
-- Grille : 3 colonnes jusqu'à 3 maillots (une place reste libre s'il n'y en a que deux), 4 au-delà ; 2 par rangée sur mobile à partir de 4 maillots.
+- Grille : 3 colonnes jusqu'à 3 maillots (une place reste libre s'il n'y en a que deux), 4 au-delà ; 3 par rangée sur mobile. Maillots générés et images au format du gabarit DF11 (4/5), cadre sombre avec ombre.
 - Maillot en image : `nom | image`, ou plusieurs images sur une ligne (leur texte alternatif sert de nom). Un clic agrandit l'image.
 - Maillot plat généré : `nom | #couleur | [#couleur 2] | [motif] | [équipementier] | [sponsor]` (les deux derniers remplacent ceux de la saison). La deuxième couleur fait le col et le motif ; sans elle, blanc ou noir selon la couleur principale.
 - Équipementier et sponsor : du texte, ou un emoji / une image (ton propre logo, par exemple un emoji du forum).
