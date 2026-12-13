@@ -158,6 +158,11 @@
         width: 4.2em;
         height: 4.2em;
       }
+
+      .fms-palmares__icone.--trophee {
+        width: 5.4em;
+        height: 6.4em;
+      }
     }
 
     // seulement des finales perdues : en retrait
@@ -174,11 +179,25 @@
     width: 3.4em;
     height: 3.4em;
 
+    // l'image remplit la zone de l'icône sans jamais en sortir
     img {
+      position: absolute;
+      inset: 0;
       width: 100% !important;
       height: 100% !important;
+      max-width: none;
       object-fit: contain;
       filter: drop-shadow(0 0.2em 0.35em rgba(0, 0, 0, 0.35));
+    }
+
+    // vraie coupe (image du thème) : plus haute que large
+    &.--trophee {
+      width: 4.6em;
+      height: 5.4em;
+
+      img {
+        filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.45));
+      }
     }
 
     &.--defaut {
@@ -194,6 +213,7 @@
 
   .fms-palmares__nombre {
     position: absolute;
+    z-index: 1;
     right: -0.9em;
     bottom: -0.2em;
     padding: 0.15em 0.45em;

@@ -475,6 +475,7 @@ Distinctions individuelles
 ```
 
 - Ligne `icône Nom | années gagnées | finales perdues` : un trophée. L'icône est un emoji ou une image en début de ligne (coupe dorée par défaut).
+- Trophées reconnus : pour 46 compétitions (coupes d'Europe, coupes continentales, Coupe du monde, Euro, D1 et D2 des grands championnats européens et sud-américains, coupes nationales), le nom suffit à afficher la vraie coupe (`Ligue des champions`, `C1`, `Liga Portugal`, `Coupe du monde 2050`…). Une image envoyée par l'auteur reste prioritaire ; un emoji est remplacé. Images `assets/trophee_*.png` issues de Wikimedia Commons : auteurs et licences dans `CREDITS-TROPHEES.md`.
 - Années séparées par des virgules, en or ; finales perdues en argent (pointillés). Un simple nombre (`| 3`) donne le nombre de titres sans les années.
 - Ligne sans `|` : titre de section, avec son total. `!` devant le nom : trophée majeur, bordé d'or.
 - Attributs : `titre` (« Palmarès »), `nom`, `periode`. Le total de titres s'affiche dans l'en-tête.
