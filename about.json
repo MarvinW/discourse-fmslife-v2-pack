@@ -270,7 +270,8 @@
     "trophee_knvb": "assets/trophee_knvb.png",
     "trophee_taca_liga": "assets/trophee_taca_liga.png",
     "trophee_efl_cup": "assets/trophee_efl_cup.png",
-    "trophee_copa_america": "assets/trophee_copa_america.png"
+    "trophee_copa_america": "assets/trophee_copa_america.png",
+    "police_laliga": "assets/police-laliga-23-24.ttf"
   },
   "color_schemes": {},
   "modifiers": {}

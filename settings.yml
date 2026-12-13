@@ -202,7 +202,7 @@ module_joueursaison:
 police_flocage:
   type: string
   default: ""
-  description: "Joueur de la saison : adresse d'un fichier de police (.ttf, .woff2) pour le flocage du dos de maillot, que vous hébergez vous-même et avez le droit de diffuser. Vide : la police « La Liga 23 - 24 » si elle est installée sur l'ordinateur du lecteur, sinon une police condensée."
+  description: "Joueur de la saison : adresse d'un autre fichier de police (.ttf, .woff2) pour le flocage du dos de maillot. Vide : la police « La Liga 23 - 24 » fournie avec le thème."
 
 menu_story:
   type: bool

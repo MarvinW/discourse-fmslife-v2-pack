@@ -2,6 +2,14 @@
 // javascripts/discourse/api-initializers/fms-joueursaison.js
 @if $module_joueursaison == "true" {
 
+  // police de flocage « La Liga 23 - 24 » (assets/police-laliga-23-24.ttf,
+  // voir CREDITS-POLICES.md)
+  @font-face {
+    font-family: "FMS La Liga";
+    src: url($police_laliga) format("truetype");
+    font-display: swap;
+  }
+
   .d-wrap.fms-js-source > p,
   .d-wrap.fms-js-source > ul,
   .d-wrap.fms-js-source > ol,
@@ -129,8 +137,9 @@
 
   .fms-js__note {
     position: absolute;
-    top: 0.4em;
-    right: 0.4em;
+    bottom: 0.4em;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -149,6 +158,7 @@
     small {
       font-size: 0.55em;
       font-weight: 800;
+      white-space: nowrap;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -156,8 +166,8 @@
 
   .fms-js__poste {
     position: absolute;
+    top: 0.4em;
     left: 0.4em;
-    bottom: 0.4em;
     padding: 0.05em 0.45em;
     border-radius: 0.3em;
     background: rgba(0, 0, 0, 0.72);
@@ -202,7 +212,7 @@
     box-shadow: 0 0.5em 1.2em rgba(0, 0, 0, 0.45);
     box-sizing: border-box;
     overflow: hidden;
-    font-family: "FMS Flocage", "La Liga 23 - 24", "Teko", "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    font-family: "FMS Flocage", "FMS La Liga", "La Liga 23 - 24", "Teko", "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
     line-height: 0.9;
     text-align: center;
     white-space: nowrap;
@@ -217,7 +227,7 @@
   .fms-js__flocage-numero {
     --js-c: 2;
     font-size: min(84cqw, calc(165cqw / var(--js-c)));
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: 0.03em;
   }
 
