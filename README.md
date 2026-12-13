@@ -40,6 +40,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_duel` | `scss/duel.scss`, `javascripts/discourse/api-initializers/fms-duel.js`, `locales/` | duel de deux joueurs ou clubs à partir de la balise `[wrap=duel]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_scout` | `scss/scout.scss`, `javascripts/discourse/api-initializers/fms-scout.js`, `locales/` | rapport de recrutement à partir de la balise `[wrap=scout]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_interview` | `scss/interview.scss`, `javascripts/discourse/api-initializers/fms-interview.js`, `locales/` | interview question-réponse à partir de la balise `[wrap=interview]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_palmares` | `scss/palmares.scss`, `javascripts/discourse/api-initializers/fms-palmares.js`, `locales/` | vitrine de trophées à partir de la balise `[wrap=palmares]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -460,6 +461,23 @@ R: Je suis heureux ici. **Je veux gagner un titre avec Vianense.**
 - `Q:` (ou `Question :`) : question, en couleur ; `R:` (ou `Réponse :`) : réponse, marquée des initiales de `nom`. Les lignes suivantes sans préfixe prolongent la réponse.
 - `> citation` : grande citation en exergue, signée `nom`. Un titre `##` dans le corps devient un intertitre.
 - Attributs : `media` (mêmes journaux et logos que l'article de presse, ou un nom libre), `nom`, `role`, `date`, `auteur` (« Propos recueillis par… »), `titre` (sinon le premier `#`), `genre` (« Interview »).
+
+## Palmarès (`module_palmares`)
+```text
+[wrap=palmares nom="Vianense" periode="2045 – 2049"]
+Trophées collectifs
+:trophy: !Liga Portugal | 2047, 2049
+:taca: Taça de Portugal | 2046, 2048 | 2049
+:medal_sports: Supertaça | 2047
+Distinctions individuelles
+:star: Entraîneur de l'année | 2047, 2049
+[/wrap]
+```
+
+- Ligne `icône Nom | années gagnées | finales perdues` : un trophée. L'icône est un emoji ou une image en début de ligne (coupe dorée par défaut).
+- Années séparées par des virgules, en or ; finales perdues en argent (pointillés). Un simple nombre (`| 3`) donne le nombre de titres sans les années.
+- Ligne sans `|` : titre de section, avec son total. `!` devant le nom : trophée majeur, bordé d'or.
+- Attributs : `titre` (« Palmarès »), `nom`, `periode`. Le total de titres s'affiche dans l'en-tête.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

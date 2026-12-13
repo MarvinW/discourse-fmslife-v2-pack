@@ -61,3 +61,6 @@ fr:
     exemple: "Le chapô : le contexte de l'interview.\n\nQ: Votre première question ?\nR: La réponse.\n\nQ: Une deuxième question ?\nR: Une autre réponse.\n\n> La phrase forte à mettre en avant."
   story:
     bouton: "Story : insérer un module FMSLife"
+  palmares:
+    bouton: "Insérer un palmarès"
+    exemple: "Trophées collectifs\n:trophy: !Championnat | 2047, 2049\n:medal_sports: Coupe nationale | 2046 | 2048\nDistinctions individuelles\n:star: Entraîneur de l'année | 2047"
