@@ -332,12 +332,12 @@
   // --- variante frise : saisons en colonnes, compétitions en lignes
   .fms-frise {
     --fr-or: #f5b301;
-    --fr-montee: #22c55e;
+    --fr-montee: #1f6f43;
     --fr-descente: #ef4444;
     --fr-europe: #3b82f6;
     --fr-c1: #2563eb;
     --fr-c3: #f97316;
-    --fr-c4: #16a34a;
+    --fr-c4: #39ff14;
     --fr-finale: #a8b3c2;
     --fr-lab: clamp(84px, 18cqw, 130px);
     --fr-col: 44px;
@@ -538,7 +538,7 @@
     &.--europe { --fr-c: var(--fr-europe); }
     &.--c1 { --fr-c: var(--fr-c1); }
     &.--c3 { --fr-c: var(--fr-c3); }
-    &.--c4 { --fr-c: var(--fr-c4); }
+    &.--c4 { --fr-c: var(--fr-c4); color: #0b2a05; }
     &.--finale { --fr-c: var(--fr-finale); color: #1b2230; }
     &.--fort { --fr-c: var(--fv-accent); }
 
