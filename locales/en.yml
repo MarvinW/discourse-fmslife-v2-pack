@@ -23,3 +23,6 @@ en:
   joueur:
     bouton: "Insert a player profile"
     exemple: "Âge: 21\nNationalité: :england:\nValeur: €10M\nSalaire: €50k/m\nContrat: 30/06/2030\nPoste: MC\nRôle: Playmaker\nNiveau: 3\nPotentiel: 4.5\n:england: 44/45 | | PRO | Club | 30 | 5 | 8"
+  mercato:
+    bouton: "Insert a transfer window"
+    exemple: "Arrivées\n:brazil: Player | Club | 40 M€\n:portugal: Player | Club | prêt\nDéparts\n:spain: Player | Club | 25 M€\n:france: Player | | libre"

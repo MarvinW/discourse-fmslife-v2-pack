@@ -28,6 +28,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_recompenses` | `scss/recompenses.scss`, `javascripts/discourse/api-initializers/fms-recompenses.js`, `locales/` | podium et classement de récompenses à partir de la balise `[wrap=recompenses]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_presse` | `scss/presse.scss`, `javascripts/discourse/api-initializers/fms-presse.js`, `locales/` | article façon journal sportif à partir de la balise `[wrap=presse]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_joueur` | `scss/joueur.scss`, `javascripts/discourse/api-initializers/fms-joueur.js`, `locales/` | fiche joueur à partir de la balise `[wrap=joueur]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_mercato` | `scss/mercato.scss`, `javascripts/discourse/api-initializers/fms-mercato.js`, `locales/` | arrivées, départs et bilan à partir de la balise `[wrap=mercato]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -196,6 +197,24 @@ Potentiel: 4
 - Lignes `Clé: valeur` : infos en pastilles, dans l'ordre et avec les libellés de ton choix. `Nationalité` (drapeaux), `Poste` (pastille aux couleurs de l'effectif), `Rôle`, `Niveau` et `Potentiel` (étoiles 0 à 5, demi-étoiles) vont dans la bande profil.
 - Lignes avec `|` : parcours `saison | compétition | catégorie | club | matchs | buts | passes` (drapeau facultatif devant la saison, compétition vide possible). Catégories colorées : U18/U19 rouge, U20-U23 vert, PRO or, sélection bleu. `!pret` ajoute une étiquette « prêt », `!selection` (ou catégorie `A` / `SEL`) marque une ligne en sélection.
 - Totaux calculés en bas (clubs et sélection séparés s'il y a des lignes en sélection).
+
+## Mercato (`module_mercato`)
+```text
+[wrap=mercato titre="Mercato été 2045"]
+Arrivées
+:brazil: Vitor Roque | :barcabadge: FC Barcelone | 40 M€
+:portugal: Rodrigo Mora | :porto: FC Porto | prêt
+Départs
+:portugal: Gonçalo Inácio | :real_madrid_cf: Real Madrid | 65 M€ | clause
+:spain: Álex Moreno | | libre
+[/wrap]
+```
+
+- Une ligne `Arrivées` puis une ligne `Départs` ouvrent les deux sections (pas de `+` / `-` en début de ligne : le forum en ferait une liste à puces). `IN` / `OUT` devant le nom forcent le sens d'une ligne.
+- Une ligne par transfert : `joueur | club | montant | détail`. Joueur : drapeau(x) et/ou photo, puis nom. Club : d'où il vient ou où il va.
+- Montant : `40 M€`, `12,5 M€`, `800 k€`, `1,2 Md€`… ou un mot. Type reconnu dans le montant ou le détail, en étiquette colorée : prêt (bleu), libre (gris), clause (or), retour de prêt (violet) ; sinon achat.
+- Bilan automatique : dépenses, recettes, solde (vert ou rouge) ; `bilan=non` pour le masquer ; `devise="£"` pour changer la devise.
+- Deux colonnes côte à côte, l'une sous l'autre sur mobile.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

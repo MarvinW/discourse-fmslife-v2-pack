@@ -99,8 +99,13 @@ module_joueur:
   default: true
   description: "Fiche joueur : balise [wrap=joueur] (photos, infos, poste, étoiles, parcours avec totaux), et bouton dans l'éditeur"
 
+module_mercato:
+  type: bool
+  default: true
+  description: "Mercato : balise [wrap=mercato] (arrivées, départs, type de transfert, bilan financier), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper » ni « id-card » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse et Fiche joueur de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » ni « right-left » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur et Mercato de l'éditeur)"

@@ -23,3 +23,6 @@ fr:
   joueur:
     bouton: "Insérer une fiche joueur"
     exemple: "Âge: 21\nNationalité: :france:\nValeur: 10 M€\nSalaire: 50 k€/m\nContrat: 30/06/2030\nPoste: MC\nRôle: Meneur de jeu\nNiveau: 3\nPotentiel: 4.5\n:france: 44/45 | | PRO | Club | 30 | 5 | 8"
+  mercato:
+    bouton: "Insérer un mercato"
+    exemple: "Arrivées\n:brazil: Joueur | Club | 40 M€\n:portugal: Joueur | Club | prêt\nDéparts\n:spain: Joueur | Club | 25 M€\n:france: Joueur | | libre"

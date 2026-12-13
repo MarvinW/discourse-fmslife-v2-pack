@@ -1,0 +1,274 @@
+// Module « mercato » : arrivées / départs / bilan, dessiné par
+// javascripts/discourse/api-initializers/fms-mercato.js
+// Deux colonnes (vert : arrivées, rouge : départs) qui s'empilent sur mobile,
+// type de transfert en étiquette, bilan financier en bas.
+// Couleurs du cadre : scss/fms-visuels.scss (--fv-*).
+@if $module_mercato == "true" {
+
+  .d-wrap.fms-mercato-source > p,
+  .d-wrap.fms-mercato-source > ul,
+  .d-wrap.fms-mercato-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-mercato-source {
+    container: fmsmercato / inline-size;
+  }
+
+  .fms-mercato {
+    --in: #22c55e;
+    --out: #ef4444;
+
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.6em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-mercato__tete {
+    display: flex;
+    margin-bottom: 0.6em;
+  }
+
+  .fms-mercato__titre {
+    padding: 0.1em 0.7em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.7em;
+    color: var(--fv-accent);
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  .fms-mercato__grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7em;
+  }
+
+  .fms-mercato__colonne {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    &.--arrivees { --sens: var(--in); }
+    &.--departs { --sens: var(--out); }
+  }
+
+  .fms-mercato__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.25em 0.6em;
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--sens) 16%, transparent);
+    border: 0.1rem solid color-mix(in srgb, var(--sens) 55%, transparent);
+  }
+
+  .fms-mercato__titrecol {
+    font-weight: 800;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sens);
+  }
+
+  .fms-mercato__compte {
+    min-width: 1.6em;
+    padding: 0 0.4em;
+    border-radius: 1em;
+    background: var(--sens);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .fms-mercato__vide {
+    padding: 0.6em;
+    font-size: 0.85em;
+    font-style: italic;
+    text-align: center;
+    color: var(--primary-medium);
+  }
+
+  // une carte par transfert
+  .fms-mercato__ligne {
+    display: grid;
+    grid-template-columns: 1.3em auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "fleche photo joueur droite"
+      "fleche photo club droite";
+    align-items: center;
+    column-gap: 0.45em;
+    min-height: 2.6em;
+    padding: 0.3em 0.55em 0.3em 0.4em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.3em solid var(--sens);
+    border-radius: 0.6em;
+    box-sizing: border-box;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: color-mix(in srgb, var(--fv-accent) 12%, transparent);
+    }
+
+    // couleur de l'étiquette selon le type
+    --type: var(--fv-accent);
+    &.--pret { --type: #3b82f6; }
+    &.--libre { --type: #9ca3af; }
+    &.--clause { --type: #f5a524; }
+    &.--retour { --type: #8b5cf6; }
+  }
+
+  .fms-mercato__fleche {
+    grid-area: fleche;
+    font-weight: 900;
+    font-size: 1.1em;
+    color: var(--sens);
+    text-align: center;
+  }
+
+  .fms-mercato__photo {
+    grid-area: photo;
+    width: 2.2em;
+    height: 2.2em;
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      object-position: bottom;
+    }
+  }
+
+  .fms-mercato__joueur {
+    grid-area: joueur;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    min-width: 0;
+    font-weight: 700;
+
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.15em !important;
+      height: 1.15em !important;
+    }
+  }
+
+  .fms-mercato__nom {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fms-mercato__club {
+    grid-area: club;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    min-width: 0;
+    font-size: 0.8em;
+    color: var(--primary-medium);
+
+    img,
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.3em !important;
+      height: 1.3em !important;
+      object-fit: contain;
+    }
+
+    > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .fms-mercato__sens {
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  .fms-mercato__droite {
+    grid-area: droite;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.15em;
+    text-align: right;
+  }
+
+  .fms-mercato__montant {
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .fms-mercato__type {
+    padding: 0 0.45em;
+    border: 0.1rem solid var(--type);
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--type) 18%, transparent);
+    font-size: 0.68em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .fms-mercato__detail {
+    max-width: 9em;
+    font-size: 0.7em;
+    color: var(--primary-medium);
+  }
+
+  // bilan
+  .fms-mercato__bilan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5em;
+    margin-top: 0.7em;
+  }
+
+  .fms-mercato__chiffre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.35em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.6em;
+
+    &.--depenses { --c: var(--out); }
+    &.--recettes { --c: var(--in); }
+    &.--positif { --c: var(--in); border-color: var(--in); background: color-mix(in srgb, var(--in) 12%, transparent); }
+    &.--negatif { --c: var(--out); border-color: var(--out); background: color-mix(in srgb, var(--out) 12%, transparent); }
+  }
+
+  .fms-mercato__libelle {
+    font-size: 0.7em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary-medium);
+  }
+
+  .fms-mercato__valeur {
+    font-weight: 900;
+    font-size: 1.15em;
+    font-variant-numeric: tabular-nums;
+    color: var(--c, var(--primary));
+  }
+
+  // mobile : colonnes l'une sous l'autre
+  @container fmsmercato (max-width: 560px) {
+    .fms-mercato__grille {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
