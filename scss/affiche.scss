@@ -1,0 +1,252 @@
+// Module « affiche » : affiche d'avant-match façon « Matchday », construite par
+// javascripts/discourse/api-initializers/fms-affiche.js
+// Fond sombre teinté à gauche de la couleur du club à domicile (--dom) et à
+// droite de celle du club à l'extérieur (--ext) ; à défaut, couleur d'accent.
+@if $module_affiche == "true" {
+
+  .d-wrap.fms-affiche-source > p,
+  .d-wrap.fms-affiche-source > ul,
+  .d-wrap.fms-affiche-source > ol,
+  .d-wrap.fms-affiche-source > .lightbox-wrapper,
+  .d-wrap.fms-affiche-source > div:not(.fms-affiche) {
+    display: none;
+  }
+
+  .d-wrap.fms-affiche-source {
+    container: fmsaffiche / inline-size;
+  }
+
+  .fms-affiche {
+    --dom: var(--fv-accent);
+    --ext: var(--fv-accent);
+    --nuit: #0b0d12;
+
+    position: relative;
+    isolation: isolate;
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: clamp(14px, 4cqw, 28px) clamp(10px, 3cqw, 24px);
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.8em;
+    overflow: hidden;
+    box-sizing: border-box;
+    color: #fff;
+    text-align: center;
+    background:
+      repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 14px),
+      linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--dom) 55%, var(--nuit)) 0%,
+        var(--nuit) 46%,
+        var(--nuit) 54%,
+        color-mix(in srgb, var(--ext) 55%, var(--nuit)) 100%
+      );
+
+    // trait lumineux en diagonale au centre
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -20% auto -20% 50%;
+      width: 0.15rem;
+      transform: rotate(15deg);
+      background: linear-gradient(transparent, rgba(255, 255, 255, 0.35), transparent);
+      z-index: -1;
+    }
+  }
+
+  .fms-affiche__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+    filter: grayscale(0.3);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%);
+  }
+
+  .fms-affiche.--photo {
+    background:
+      linear-gradient(
+        105deg,
+        color-mix(in srgb, var(--dom) 45%, transparent) 0%,
+        transparent 46%,
+        transparent 54%,
+        color-mix(in srgb, var(--ext) 45%, transparent) 100%
+      ),
+      var(--nuit);
+  }
+
+  .fms-affiche__haut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+  }
+
+  .fms-affiche__surtitre {
+    font-size: clamp(20px, 6.5cqw, 44px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 0.06em 0.3em rgba(0, 0, 0, 0.6);
+  }
+
+  .fms-affiche__competition {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.15em 0.8em;
+    border: 0.1rem solid rgba(255, 255, 255, 0.35);
+    border-radius: 2em;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: clamp(11px, 2.4cqw, 15px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    img.emoji {
+      width: 1.3em !important;
+      height: 1.3em !important;
+    }
+  }
+
+  .fms-affiche__duel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(6px, 2cqw, 18px);
+    margin: clamp(12px, 3.5cqw, 26px) 0 clamp(8px, 2cqw, 16px);
+  }
+
+  .fms-affiche__equipe {
+    --eq: transparent;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45em;
+    min-width: 0;
+  }
+
+  .fms-affiche__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(56px, 17cqw, 124px);
+    height: clamp(56px, 17cqw, 124px);
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.3em 0.8em rgba(0, 0, 0, 0.6))
+        drop-shadow(0 0 0.6em color-mix(in srgb, var(--eq) 70%, transparent));
+    }
+  }
+
+  .fms-affiche__initiales {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 0.15rem solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    font-size: clamp(16px, 5cqw, 34px);
+    font-weight: 900;
+  }
+
+  .fms-affiche__nom {
+    max-width: 100%;
+    font-size: clamp(13px, 3.6cqw, 24px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    text-shadow: 0 0.06em 0.3em rgba(0, 0, 0, 0.6);
+  }
+
+  .fms-affiche__forme {
+    display: flex;
+    gap: 0.2em;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: clamp(14px, 3.4cqw, 20px);
+      height: clamp(14px, 3.4cqw, 20px);
+      border-radius: 0.25em;
+      font-size: clamp(8px, 2cqw, 11px);
+      font-weight: 800;
+      color: #fff;
+
+      &.--v { background: #16a34a; }
+      &.--n { background: #6b7280; }
+      &.--d { background: #dc2626; }
+    }
+  }
+
+  .fms-affiche__centre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+  }
+
+  .fms-affiche__heure,
+  .fms-affiche__vs {
+    padding: 0.05em 0.35em;
+    border: 0.12rem solid rgba(255, 255, 255, 0.8);
+    border-radius: 0.2em;
+    background: rgba(0, 0, 0, 0.45);
+    font-size: clamp(22px, 7.5cqw, 52px);
+    font-weight: 900;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fms-affiche__vs {
+    font-style: italic;
+  }
+
+  .fms-affiche__date {
+    font-size: clamp(10px, 2.3cqw, 14px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    max-width: 9em;
+    text-wrap: balance;
+    opacity: 0.9;
+  }
+
+  .fms-affiche__lieu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: clamp(11px, 2.4cqw, 14px);
+    opacity: 0.85;
+
+    svg {
+      width: 1.2em;
+      height: 1.2em;
+      flex: none;
+    }
+
+    img.emoji {
+      width: 1.2em !important;
+      height: 1.2em !important;
+    }
+  }
+
+  .fms-affiche__accroche {
+    max-width: 34em;
+    margin: 0.7em auto 0;
+    padding-top: 0.6em;
+    border-top: 0.1rem solid rgba(255, 255, 255, 0.25);
+    font-size: clamp(13px, 3cqw, 18px);
+    font-weight: 700;
+    font-style: italic;
+  }
+}

@@ -35,6 +35,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_coupe` | `scss/coupe.scss`, `javascripts/discourse/api-initializers/fms-coupe.js`, `locales/` | tableau de coupe à élimination directe à partir de la balise `[wrap=coupe]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_radar` | `scss/radar.scss`, `javascripts/discourse/api-initializers/fms-radar.js`, `locales/` | radar d'attributs façon FM à partir de la balise `[wrap=radar]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
 | `module_pizza` | `scss/pizza.scss`, `javascripts/discourse/api-initializers/fms-pizza.js`, `locales/` | pizza chart façon Electric Panther à partir de la balise `[wrap=pizza]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
+| `module_affiche` | `scss/affiche.scss`, `javascripts/discourse/api-initializers/fms-affiche.js`, `locales/` | affiche d'avant-match façon « Matchday » à partir de la balise `[wrap=affiche]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -323,6 +324,19 @@ Int/90 | 2,88 | 50
 
 ### Radar et pizza dans la fiche joueur
 Un `[wrap=radar]…[/wrap]` ou `[wrap=pizza]…[/wrap]` placé à l'intérieur d'un `[wrap=joueur]` s'affiche en bas de la fiche (côte à côte s'il y en a deux et que la place le permet).
+
+## Affiche d'avant-match (`module_affiche`)
+```text
+[wrap=affiche competition=":taca: Taça de Portugal · Finale" date="Samedi 21 mai 2046" heure="20:45" lieu="Estádio Nacional, Oeiras" forme="VVNVV|VDVVN"]
+:vianense: Vianense #1d4ed8
+:sporting: Sporting CP #16a34a
+Le premier trophée majeur de l'histoire du club ?
+[/wrap]
+```
+
+- 1re ligne : club à domicile, 2e ligne : club à l'extérieur (logo émoji ou image, nom, couleur `#hex` facultative qui teinte son côté de l'affiche).
+- Lignes suivantes : accroche / enjeu. Une photo envoyée dans le bloc sert de fond.
+- `competition`, `date`, `heure` (en grand au centre, sinon « VS »), `lieu`, `titre` (« Matchday » par défaut), `forme="VVNDV|DVVVN"` (5 derniers résultats de chaque club, V/N/D).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
