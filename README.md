@@ -742,7 +742,7 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 
 | Équipementiers (14) | Sponsors (12) |
 |---|---|
-| adidas ✔, Nike ✔, Puma ✔, Kappa ✔, Macron ✔, Umbro ✔, Joma ✔, Hummel ✔, New Balance ✔, Le Coq Sportif ✔, Erreà ✔, Lotto ✔, Mizuno ✔, Castore | Emirates ✔, Fly Emirates ✔, Betano ✔, Etihad ✔ (Etihad Airways), Qatar Airways ✔, Jeep ✔, Spotify, Visit Rwanda, Rakuten, bwin, TIM, Pirelli |
+| adidas ✔, Nike ✔, Puma ✔, Kappa ✔, Macron ✔, Umbro ✔, Joma ✔, Hummel ✔, New Balance ✔, Le Coq Sportif ✔, Erreà ✔, Lotto ✔, Mizuno ✔, Castore | Emirates ✔, Fly Emirates ✔, Betano ✔, Etihad ✔ (Etihad Airways), Qatar Airways ✔, Jeep ✔, Spotify ✔, Rakuten ✔, bwin ✔, TIM ✔, Pirelli ✔, Visit Rwanda |
 
 Tout autre nom fonctionne aussi, dans un style neutre en capitales. `Texte / Sous-texte` met un sponsor sur deux lignes (`Banco Minho / Seguros`).
 

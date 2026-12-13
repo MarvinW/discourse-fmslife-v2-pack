@@ -22,3 +22,8 @@ Utilisés par la galerie des maillots (`[wrap=maillots]`) pour les maillots gén
 | `assets/kits/etihad.svg` | [Etihad-airways-logo.svg](https://commons.wikimedia.org/wiki/File:Etihad-airways-logo.svg) | Domaine public | Etihad Airways |
 | `assets/kits/qatar_airways.svg` | [Qatar Airways logo.svg](https://commons.wikimedia.org/wiki/File:Qatar_Airways_logo.svg) | Domaine public | Qatar Airways |
 | `assets/kits/jeep.svg` | [Jeep wordmark.svg](https://commons.wikimedia.org/wiki/File:Jeep_wordmark.svg) | Domaine public | Stellantis |
+| `assets/kits/spotify.png` | [Black Spotify logo with text.svg](https://commons.wikimedia.org/wiki/File:Black_Spotify_logo_with_text.svg) (rendu PNG 960 px) | Domaine public | Spotify AB |
+| `assets/kits/rakuten.png` | [Rakuten logo 2.svg](https://commons.wikimedia.org/wiki/File:Rakuten_logo_2.svg) (rendu PNG 960 px) | Domaine public | Rakuten Group |
+| `assets/kits/bwin.png` | [Logo Bwin.svg](https://commons.wikimedia.org/wiki/File:Logo_Bwin.svg) (rendu PNG 960 px ; lettres seules, cadre retiré) | Domaine public | Entain |
+| `assets/kits/tim.png` | [TIM logo (2004-2014).svg](https://commons.wikimedia.org/wiki/File:TIM_logo_%282004-2014%29.svg) (rendu PNG 960 px ; lettres seules, fond et bandes retirés) | Domaine public | Telecom Italia |
+| `assets/kits/pirelli.png` | [Pirelli - logo black (Italy, 1970).svg](https://commons.wikimedia.org/wiki/File:Pirelli_-_logo_black_%28Italy%2C_1970%29.svg) (rendu PNG 960 px) | Domaine public | Pirelli & C. |

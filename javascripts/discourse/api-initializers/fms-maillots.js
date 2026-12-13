@@ -183,6 +183,11 @@ const LOGOS = {
   etihad: 2.82,
   "qatar-airways": 2.86,
   jeep: 2.5,
+  spotify: 3.33,
+  rakuten: 5.85,
+  bwin: 2.88,
+  tim: 2.29,
+  pirelli: 4.53,
 };
 const ALIAS = { "fly-emirates": "emirates", "etihad-airways": "etihad" };
 

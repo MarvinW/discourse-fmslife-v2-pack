@@ -289,7 +289,12 @@
     "kit_betano": "assets/kits/betano.svg",
     "kit_etihad": "assets/kits/etihad.svg",
     "kit_qatar_airways": "assets/kits/qatar_airways.svg",
-    "kit_jeep": "assets/kits/jeep.svg"
+    "kit_jeep": "assets/kits/jeep.svg",
+    "kit_spotify": "assets/kits/spotify.png",
+    "kit_rakuten": "assets/kits/rakuten.png",
+    "kit_bwin": "assets/kits/bwin.png",
+    "kit_tim": "assets/kits/tim.png",
+    "kit_pirelli": "assets/kits/pirelli.png"
   },
   "color_schemes": {},
   "modifiers": {}
