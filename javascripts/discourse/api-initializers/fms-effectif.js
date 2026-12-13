@@ -8,9 +8,9 @@
 //
 // Une ligne par joueur :
 //   poste | nationalités | nom | âge | valeur | salaire | contrat | niveau | potentiel
-//  - poste : GB, DC, DD, DG, MDC, MC, MOC, AD, AG, BU… (FR ou EN) ; il donne
-//    l'icône et la couleur de début de ligne (gardien, défenseur, milieu,
-//    attaquant, buteur)
+//  - poste : GB, DC, DD, DG, MDC, MC, MOC, AD, AG, BU… (FR ou EN) ; affiché en
+//    premier, il donne la couleur de la ligne (gardien, défenseur, milieu,
+//    attaquant, buteur) et la place du point sur le mini-terrain
 //  - nationalités : un ou deux drapeaux en émoji (:portugal: :brazil:)
 //  - contrat facultatif : avec 8 champs, il n'y a pas de colonne contrat
 //  - niveau et potentiel : étoiles de 0 à 5, demi-étoiles acceptées (3.5, 3,5, 3½) ;
@@ -90,11 +90,11 @@ function lireLignes(bloc) {
 
 // familles de postes : icône, libellé
 const FAMILLES = {
-  g: { icone: "gloves", nom: "Gardien" },
-  d: { icone: "shield", nom: "Défenseur" },
-  m: { icone: "compass", nom: "Milieu" },
-  a: { icone: "zap", nom: "Attaquant" },
-  b: { icone: "dart", nom: "Buteur" },
+  g: { nom: "Gardien" },
+  d: { nom: "Défenseur" },
+  m: { nom: "Milieu" },
+  a: { nom: "Attaquant" },
+  b: { nom: "Buteur" },
 };
 const POSTES = {
   g: "G GB GK GAR",
@@ -108,13 +108,50 @@ Object.entries(POSTES).forEach(([f, liste]) =>
   liste.split(" ").forEach((p) => (FAMILLE_DU_POSTE[p] = f))
 );
 
-function famille(poste) {
-  const premier = (poste || "")
+function codePoste(poste) {
+  return (poste || "")
     .toUpperCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .split(/[\s/,;-]+/)[0];
-  return FAMILLE_DU_POSTE[premier] || null;
+}
+
+function famille(poste) {
+  return FAMILLE_DU_POSTE[codePoste(poste)] || null;
+}
+
+// position du point sur le mini-terrain (x, y en %, l'attaque vers le haut)
+const HAUTEUR = { g: 90, d: 73, m: 50, a: 27, b: 13 };
+const HAUTEUR_POSTE = {
+  MDC: 62, DM: 62, CDM: 62, MCD: 62,
+  MOC: 36, MO: 36, AM: 36, CAM: 36, MOD: 34, MOG: 34,
+  LWB: 64, RWB: 64, WB: 64, DLD: 64, DLG: 64,
+  SS: 22, AC: 18, AVC: 18, ATC: 18,
+};
+function coordonnees(poste, f) {
+  const c = codePoste(poste);
+  const y = HAUTEUR_POSTE[c] ?? HAUTEUR[f] ?? 50;
+  const cote = f && f !== "g" && f !== "b";
+  let x = 50;
+  if (/^(DCD|MCD)$/.test(c)) {
+    x = 64;
+  } else if (/^(DCG|MCG)$/.test(c)) {
+    x = 36;
+  } else if (cote && (/^R/.test(c) || (/D$/.test(c) && c !== "D"))) {
+    x = 82;
+  } else if (cote && (/^L/.test(c) || /G$/.test(c))) {
+    x = 18;
+  }
+  return [x, y];
+}
+
+// petit terrain vu de dessus, point à la couleur du poste
+function miniTerrain(poste, f) {
+  const [x, y] = coordonnees(poste, f);
+  const el = creer("span", "fms-effectif__ico");
+  el.title = f ? FAMILLES[f].nom : "";
+  el.innerHTML = `<svg viewBox="0 0 20 28" aria-hidden="true"><rect x="0.75" y="0.75" width="18.5" height="26.5" rx="1.5" class="t-fond"/><g class="t-lignes"><line x1="0.75" y1="14" x2="19.25" y2="14"/><circle cx="10" cy="14" r="3"/><rect x="5" y="0.75" width="10" height="4.5"/><rect x="5" y="22.75" width="10" height="4.5"/></g><circle cx="${(x / 100) * 20}" cy="${(y / 100) * 28}" r="3.4" class="t-point"/></svg>`;
+  return el;
 }
 
 // « 4.5 », « 4,5 », « 4½ », « 4 » → 0 à 5 par demi-étoile (null si absent)
@@ -193,12 +230,12 @@ function lireMarqueurs(champs) {
 function ligneEntete() {
   const row = creer("div", "fms-effectif__ligne --entete");
   [
+    ["pos", "Poste"],
     ["ico", ""],
     ["cat", ""],
     ["nat", "Nat."],
     ["nom", "Joueur"],
     ["age", "Âge"],
-    ["pos", "Poste"],
     ["niv", "Niveau"],
     ["pot", "Potentiel"],
   ].forEach(([cl, t]) => row.appendChild(creer("span", `fms-effectif__${cl}`, t)));
@@ -221,12 +258,12 @@ function ligneJoueur(champs) {
     }`
   );
 
-  const ico = creer("span", "fms-effectif__ico");
-  const img = f && imageEmoji(FAMILLES[f].icone, FAMILLES[f].nom);
-  if (img) {
-    ico.appendChild(img);
+  const pos = creer("span", "fms-effectif__pos", poste?.texte || "");
+  if (f) {
+    pos.title = FAMILLES[f].nom;
   }
-  row.appendChild(ico);
+  row.appendChild(pos);
+  row.appendChild(miniTerrain(poste?.texte, f));
   row.appendChild(creer("span", "fms-effectif__cat", m.equipe));
 
   const drapeaux = creer("span", "fms-effectif__nat");
@@ -267,7 +304,12 @@ function ligneJoueur(champs) {
     [contrat, "Fin de contrat"],
   ].forEach(([c, t]) => {
     if (c?.texte) {
-      const s = creer("span", "", c.texte);
+      // salaire : « / mois » ajouté s'il n'y a pas déjà une période
+      const texte =
+        c === salaire && !/\/|mois|sem|an\b|par\b/i.test(c.texte)
+          ? `${c.texte} / mois`
+          : c.texte;
+      const s = creer("span", "", texte);
       s.title = t;
       infos.appendChild(s);
     }
@@ -275,11 +317,6 @@ function ligneJoueur(champs) {
   row.appendChild(infos);
 
   row.appendChild(creer("span", "fms-effectif__age", age?.texte || ""));
-  const pos = creer("span", "fms-effectif__pos", poste?.texte || "");
-  if (f) {
-    pos.title = FAMILLES[f].nom;
-  }
-  row.appendChild(pos);
   row.appendChild(etoiles(lireEtoiles(niveau?.texte), "fms-effectif__niv"));
   row.appendChild(etoiles(lireEtoiles(potentiel?.texte), "fms-effectif__pot"));
 

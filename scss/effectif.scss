@@ -55,10 +55,10 @@
 
   .fms-effectif__ligne {
     display: grid;
-    grid-template-columns: 1.7em 2.6em 3.3em minmax(0, 1fr) 2.2em 3.4em 5.2em 5.2em;
+    grid-template-columns: 3.4em 1.9em 2.6em 3.3em minmax(0, 1fr) 2.2em 5.2em 5.2em;
     grid-template-areas:
-      "ico cat nat nom age pos niv pot"
-      "ico cat nat infos age pos niv pot";
+      "pos ico cat nat nom age niv pot"
+      "pos ico cat nat infos age niv pot";
     align-items: center;
     column-gap: 0.4em;
     min-height: 2.2em;
@@ -83,12 +83,15 @@
       padding-top: 0;
       padding-bottom: 0.1em;
       border-color: transparent;
-      font-size: 0.8em;
       font-weight: 700;
       color: var(--primary-medium);
 
+      // taille réduite sur le texte seulement : les colonnes (en em) restent
+      // alignées avec celles des joueurs
       > span {
         grid-row: 1;
+        justify-self: stretch;
+        font-size: 0.8em;
         text-align: center;
       }
 
@@ -98,14 +101,35 @@
     }
   }
 
+  // mini-terrain : point à la place du poste
   .fms-effectif__ico {
     grid-area: ico;
     display: flex;
     justify-content: center;
 
-    img.emoji {
-      width: 1.3em !important;
-      height: 1.3em !important;
+    svg {
+      width: 1.5em;
+      height: 2.1em;
+      overflow: visible;
+    }
+
+    .t-fond {
+      fill: color-mix(in srgb, #22c55e 14%, transparent);
+      stroke: color-mix(in srgb, var(--primary) 45%, transparent);
+      stroke-width: 1;
+    }
+
+    .t-lignes {
+      fill: none;
+      stroke: color-mix(in srgb, var(--primary) 35%, transparent);
+      stroke-width: 0.9;
+    }
+
+    .t-point {
+      fill: var(--poste, var(--primary));
+      stroke: var(--secondary);
+      stroke-width: 0.8;
+      filter: drop-shadow(0 0 1.5px var(--poste, transparent));
     }
   }
 
@@ -249,11 +273,11 @@
   // mobile / colonne étroite : chaque joueur sur trois lignes
   @container fmseffectif (max-width: 520px) {
     .fms-effectif__ligne {
-      grid-template-columns: 1.7em 3em minmax(0, 1fr) auto;
+      grid-template-columns: 3.4em 3em minmax(0, 1fr) auto;
       grid-template-areas:
-        "ico nat nom age"
+        "pos nat nom age"
         "ico cat infos infos"
-        "ico pos niv pot";
+        "ico cat niv pot";
       row-gap: 0.15em;
       padding: 0.35em 0.5em 0.35em 0.4em;
 
@@ -266,8 +290,7 @@
       justify-content: flex-start;
     }
 
-    .fms-effectif__cat,
-    .fms-effectif__pos {
+    .fms-effectif__cat {
       justify-self: start;
     }
 

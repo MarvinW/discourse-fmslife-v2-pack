@@ -130,7 +130,8 @@ BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 ```
 
 - Une ligne par joueur : `poste | nationalités | nom | âge | valeur | salaire | contrat | niveau | potentiel`. Sans colonne contrat (8 champs), la fin de contrat n'est pas affichée.
-- Poste (FR ou EN : GB, DC, DD, MDC, MC, MOC, AD, AG, BU, ST…) : il donne l'icône de début de ligne et la couleur du liseré gauche : gardien 🧤 jaune, défenseur 🛡️ bleu, milieu 🧭 vert, attaquant ⚡ rouge, buteur 🎯 rose.
+- Poste (FR ou EN : GB, DC, DD, MDC, MC, MOC, AD, AG, BU, ST…) : cartouche en tout début de ligne, couleur du liseré gauche (gardien jaune, défenseur bleu, milieu vert, attaquant rouge, buteur rose) et mini-terrain à côté avec un point à la place du poste (côté droit pour DD/AD/RB…, gauche pour DG/AG/LB…, hauteur selon la ligne).
+- Salaire : « / mois » est ajouté s'il n'y a pas déjà une période (`/sem`, `/an`…).
 - Nationalités : un ou deux drapeaux en émoji.
 - Niveau et potentiel : 0 à 5 étoiles, demi-étoiles acceptées (`3.5`, `3,5`, `3½`). Couleur selon la note : neutre (< 2), bronze (2), argent (3), or (4), diamant (5).
 - Marqueurs n'importe où dans la ligne : `!franchise` (👑, ligne légèrement dorée), `!pepite` (💎), `!capitaine` (C), `!pret` (🔁 prêté) ; `!u19`, `!u21`, `!u23` ou `!reserve` remplacent l'encadré PRO.
@@ -150,6 +151,8 @@ BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 - Joueur : une photo envoyée (facultative, affichée en rond, cerclée or / argent / bronze) et/ou un drapeau, puis le nom. Sans photo : le logo du club s'il y en a un, sinon les initiales.
 - `unite` s'ajoute après chaque valeur (buts, passes, pts…). `titre` accepte les émojis.
 - Les 3 premiers montent sur le podium (2e, 1er, 3e, avec médailles et marches), les suivants sont listés en dessous.
+- Une photo envoyée (visage détouré façon facepack FM) s'affiche telle quelle, sans rond ni fond coloré.
+- Éditions spéciales : `modele="ballondor"` ou `modele="goldenboy"` (scène noir et or, rayons de lumière, grand titre doré, reflet sur la marche d'or ; `edition="2045"` affiche l'année). Le trophée : une image envoyée seule sur une ligne (sans `|`), sinon l'image du thème `trophee_ballon_dor` / `trophee_golden_boy` si elle existe, sinon l'émoji 🏆.
 
 ## Presse (`module_presse`)
 ```text
@@ -163,8 +166,9 @@ Le texte de l'article, avec toute la mise en forme habituelle (citations, gras, 
 ```
 
 - `journal` : `lequipe`, `francefootball`, `marca`, `as`, `mundodeportivo`, `sport`, `gazzetta`, `corriere`, `tuttosport`, `bild`, `kicker`, `record`, `abola`, `ojogo`, `thesun` (les noms complets marchent aussi : « Gazzetta dello Sport »…). Un autre nom s'affiche tel quel avec un habillage neutre ; `couleur="#rrggbb"` change la couleur du bandeau.
-- Chaque journal a son habillage (couleur et police du bandeau, police du titre ; papier rose pour la Gazzetta) : couleurs et polices approchées, sans logo officiel.
-- La première image envoyée devient la grande photo (avec la rubrique en étiquette et la légende dessous) ; le premier titre `#` ou `##` devient le titre (ou `titre="…"`) ; un premier paragraphe tout en gras devient le chapô ; le reste forme le corps, avec lettrine, sur deux colonnes quand la place le permet.
+- Style « média en ligne » : photo plein cadre avec titre en surimpression, logo du journal sur une pastille en verre dépoli, rubrique en étiquette, chapô avec liseré de couleur, signature avec initiales et temps de lecture calculé, citations mises en valeur. La couleur d'accent suit le journal.
+- Logos : images du thème nommées `logo_<journal>` (`logo_lequipe`, `logo_marca`…, à déclarer dans `about.json` → `assets`). Sans image, le nom du journal s'affiche dans sa police. Les logos sont des marques déposées appartenant à leurs propriétaires.
+- La première image envoyée devient la grande photo (légende dessous) ; le premier titre `#` ou `##` devient le titre (ou `titre="…"`) ; un premier paragraphe tout en gras devient le chapô ; le reste forme le corps (tout le Markdown habituel y marche).
 - `date`, `rubrique`, `auteur`, `legende` facultatifs.
 
 ## Fiche joueur (`module_joueur`)

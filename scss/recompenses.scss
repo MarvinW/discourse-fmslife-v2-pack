@@ -290,4 +290,198 @@
       white-space: nowrap;
     }
   }
+
+  // --- photo envoyée par le membre : détourée, sans rond ni fond coloré
+  .fms-recompenses__visage.--photo {
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+
+    img {
+      object-fit: contain;
+      object-position: bottom;
+      filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.55));
+    }
+
+    &.--petit img {
+      border-radius: 0.4em;
+    }
+  }
+
+  // ============ éditions spéciales : Ballon d'Or, Golden Boy ============
+  .fms-recompenses.--special {
+    --or1: #fff4c2;
+    --or2: #f5c542;
+    --or3: #b8860b;
+    position: relative;
+    overflow: hidden;
+    padding-top: 0;
+    border-color: color-mix(in srgb, var(--or2) 70%, transparent);
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 18%, color-mix(in srgb, var(--or2) 30%, transparent), transparent 70%),
+      radial-gradient(circle at 12% 30%, color-mix(in srgb, var(--or1) 55%, transparent) 0 1px, transparent 2px),
+      radial-gradient(circle at 85% 22%, color-mix(in srgb, var(--or1) 55%, transparent) 0 1px, transparent 2px),
+      radial-gradient(circle at 70% 48%, color-mix(in srgb, var(--or1) 40%, transparent) 0 1px, transparent 2px),
+      radial-gradient(circle at 25% 60%, color-mix(in srgb, var(--or1) 40%, transparent) 0 1px, transparent 2px),
+      linear-gradient(180deg, #0c0a05, #15110a 55%, #0b0a08);
+    box-shadow: inset 0 0 0 1px rgba(255, 220, 120, 0.15), 0 0 2em rgba(245, 197, 66, 0.12);
+
+    // lisérés dorés haut et bas
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--or2), var(--or1), var(--or2), transparent);
+    }
+
+    &::before { top: 0; }
+    &::after { bottom: 0; }
+
+    .fms-recompenses__nom,
+    .fms-recompenses__rang {
+      color: #fff;
+    }
+
+    .fms-recompenses__club,
+    .fms-recompenses__detail {
+      color: rgba(255, 240, 200, 0.7);
+    }
+
+    .fms-recompenses__ligne {
+      border-color: rgba(245, 197, 66, 0.3);
+      background: rgba(255, 255, 255, 0.03);
+
+      .fms-recompenses__valeur {
+        color: var(--or2);
+      }
+    }
+
+    // la marche d'or brille
+    .fms-recompenses__marche.--or .fms-recompenses__socle {
+      background:
+        linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 45%, transparent 60%) 0 0 / 250% 100%,
+        linear-gradient(180deg, var(--or1), var(--or2) 35%, var(--or3));
+      animation: fms-reflet 4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes fms-reflet {
+    0%, 40% { background-position: 120% 0, 0 0; }
+    100% { background-position: -120% 0, 0 0; }
+  }
+
+  @keyframes fms-rayons {
+    to { transform: translateX(-50%) rotate(360deg); }
+  }
+
+  .fms-recompenses__scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.2em 0.5em 0.9em;
+    text-align: center;
+
+    // rayons de lumière derrière le trophée
+    &::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      width: 34em;
+      height: 34em;
+      transform: translateX(-50%);
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 215, 100, 0.1) 0deg 6deg,
+        transparent 6deg 18deg
+      );
+      mask-image: radial-gradient(circle, #000 15%, transparent 60%);
+      animation: fms-rayons 60s linear infinite;
+      pointer-events: none;
+    }
+
+    > * {
+      position: relative;
+    }
+  }
+
+  .fms-recompenses__trophee {
+    width: auto !important;
+    height: clamp(110px, 32cqw, 220px) !important;
+    max-width: 70%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 1.2em rgba(245, 197, 66, 0.55)) drop-shadow(0 0.6em 0.8em rgba(0, 0, 0, 0.7));
+
+    &.--emoji {
+      height: clamp(70px, 18cqw, 120px) !important;
+    }
+  }
+
+  .fms-recompenses__surtitre {
+    margin-top: 0.6em;
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45em;
+    color: rgba(255, 235, 180, 0.75);
+  }
+
+  .fms-recompenses__grandtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 8.5cqw, 54px);
+    font-weight: 700;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: linear-gradient(180deg, var(--or1), var(--or2) 50%, var(--or3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0.08em 0.1em rgba(0, 0, 0, 0.6));
+
+    img.emoji {
+      width: 0.8em !important;
+      height: 0.8em !important;
+    }
+  }
+
+  .fms-recompenses__edition {
+    margin-top: 0.3em;
+    padding: 0.05em 0.9em;
+    border: 1px solid rgba(245, 197, 66, 0.6);
+    border-radius: 2em;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--or2);
+  }
+
+  // Golden Boy : noir profond et or plus chaud, titre en capitales droites
+  .fms-recompenses.--goldenboy {
+    --or1: #ffe9a8;
+    --or2: #e8b33a;
+    --or3: #9c6b12;
+
+    .fms-recompenses__grandtitre {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-recompenses__scene::before,
+    .fms-recompenses.--special .fms-recompenses__socle {
+      animation: none !important;
+    }
+  }
 }

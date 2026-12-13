@@ -14,7 +14,9 @@
 //  - la première image envoyée devient la grande photo ; le premier titre (#, ##)
 //    devient le titre (ou l'attribut titre="…") ; un premier paragraphe tout en
 //    gras devient le chapô ; le reste forme le corps de l'article
-//  - date, rubrique, auteur, legende et couleur="#rrggbb" (bandeau) sont facultatifs
+//  - date, rubrique, auteur, legende et couleur="#rrggbb" (accent) sont facultatifs
+//  - logos : images du thème logo_lequipe, logo_marca… (about.json → assets) ;
+//    sans image, le nom du journal est écrit dans sa police
 
 import { apiInitializer } from "discourse/lib/api";
 
@@ -75,6 +77,23 @@ function vide(el) {
   );
 }
 
+// logo du journal : image du thème « logo_<journal> » (about.json → assets),
+// sinon le nom du journal écrit dans sa police
+function logo(k, nom) {
+  const url = k && settings.theme_uploads?.[`logo_${k}`];
+  const el = creer("span", "fms-presse__logo");
+  if (url) {
+    const img = creer("img");
+    img.src = url;
+    img.alt = nom;
+    el.appendChild(img);
+  } else {
+    el.classList.add("--texte");
+    el.textContent = nom;
+  }
+  return el;
+}
+
 export function rendrePresse(bloc) {
   if (bloc.dataset.fmsPresse === "ok") {
     return;
@@ -83,43 +102,39 @@ export function rendrePresse(bloc) {
 
   const d = bloc.dataset;
   const k = cle(d.journal);
+  const nom = k ? JOURNAUX[k] : d.journal || "FMSLife";
   const racine = creer("div", `fms-presse fms-visuel --${k || "autre"}`);
   if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(d.couleur || "")) {
-    racine.style.setProperty("--pr-bandeau", d.couleur);
+    racine.style.setProperty("--pr-accent", d.couleur);
   }
 
-  // bandeau du journal
-  const tete = creer("div", "fms-presse__tete");
-  tete.appendChild(
-    creer("span", "fms-presse__journal", k ? JOURNAUX[k] : d.journal || "FMSLife")
-  );
-  if (d.date) {
-    tete.appendChild(creer("span", "fms-presse__date", d.date));
-  }
-  racine.appendChild(tete);
-
-  // grande photo : première image envoyée (pas un émoji)
+  // --- une : grande photo (ou bandeau), logo, date, rubrique et titre par-dessus
+  const une = creer("div", "fms-presse__une");
   const img = bloc.querySelector("img:not(.emoji):not(.avatar)");
   if (img) {
     const noeud = img.closest(".lightbox-wrapper") || img;
     const parent = noeud.parentElement;
-    const figure = creer("figure", "fms-presse__image");
-    figure.appendChild(noeud);
-    if (d.rubrique) {
-      figure.appendChild(creer("span", "fms-presse__rubrique", d.rubrique));
-    }
-    if (d.legende) {
-      figure.appendChild(creer("figcaption", "", d.legende));
-    }
+    const photo = creer("div", "fms-presse__photo");
+    photo.appendChild(noeud);
+    une.appendChild(photo);
     if (vide(parent) && parent !== bloc) {
       parent.remove();
     }
-    racine.appendChild(figure);
-  } else if (d.rubrique) {
-    racine.appendChild(creer("span", "fms-presse__rubrique --seule", d.rubrique));
+  } else {
+    une.classList.add("--sans-photo");
   }
 
-  // titre
+  const haut = creer("div", "fms-presse__haut");
+  haut.appendChild(logo(k, nom));
+  if (d.date) {
+    haut.appendChild(creer("span", "fms-presse__date", d.date));
+  }
+  une.appendChild(haut);
+
+  const bas = creer("div", "fms-presse__bas");
+  if (d.rubrique) {
+    bas.appendChild(creer("span", "fms-presse__rubrique", d.rubrique));
+  }
   const h = bloc.querySelector(":scope > h1, :scope > h2, :scope > h3");
   const titre = creer("div", "fms-presse__titre");
   if (d.titre) {
@@ -129,10 +144,16 @@ export function rendrePresse(bloc) {
     h.remove();
   }
   if (titre.childNodes.length) {
-    racine.appendChild(titre);
+    bas.appendChild(titre);
+  }
+  une.appendChild(bas);
+  racine.appendChild(une);
+
+  if (d.legende) {
+    racine.appendChild(creer("div", "fms-presse__legende", d.legende));
   }
 
-  // chapô : premier paragraphe entièrement en gras
+  // --- chapô : premier paragraphe entièrement en gras
   const premier = [...bloc.children].find((e) => !vide(e));
   if (
     premier?.nodeName === "P" &&
@@ -146,10 +167,7 @@ export function rendrePresse(bloc) {
     racine.appendChild(chapo);
   }
 
-  if (d.auteur) {
-    racine.appendChild(creer("div", "fms-presse__auteur", `Par ${d.auteur}`));
-  }
-
+  // --- corps
   const corps = creer("div", "fms-presse__corps");
   [...bloc.childNodes].forEach((n) => {
     if (!vide(n) && (n.nodeType === 1 || n.textContent.trim())) {
@@ -158,6 +176,25 @@ export function rendrePresse(bloc) {
       n.remove();
     }
   });
+
+  // --- signature : auteur · temps de lecture
+  const mots = (racine.textContent + " " + corps.textContent).split(/\s+/).length;
+  const meta = creer("div", "fms-presse__meta");
+  if (d.auteur) {
+    const initiales = d.auteur
+      .split(/\s+/)
+      .map((m) => m[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+    meta.appendChild(creer("span", "fms-presse__avatar", initiales));
+    meta.appendChild(creer("span", "fms-presse__auteur", d.auteur));
+  }
+  meta.appendChild(
+    creer("span", "fms-presse__lecture", `${Math.max(1, Math.round(mots / 220))} min de lecture`)
+  );
+  racine.appendChild(meta);
+
   if (corps.childNodes.length) {
     racine.appendChild(corps);
   }

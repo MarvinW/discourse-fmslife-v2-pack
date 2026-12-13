@@ -14,7 +14,11 @@
 //  - valeur : buts, passes, points, note… ; unite="buts" l'ajoute après
 //  - détail : texte libre facultatif (« en 38 matchs »)
 // Les 3 premiers montent sur le podium (or, argent, bronze), les suivants sont
-// listés en dessous.
+// listés en dessous. Une photo envoyée s'affiche détourée, sans rond coloré.
+//
+// Éditions spéciales : modele="ballondor" ou modele="goldenboy" (scène dorée
+// avec le trophée). Le trophée vient d'une image envoyée seule sur une ligne
+// (sans « | »), sinon de l'image du thème si elle existe, sinon d'un émoji.
 
 import { apiInitializer } from "discourse/lib/api";
 import { emojiUrlFor } from "discourse/lib/text";
@@ -133,6 +137,7 @@ function blocNom(j, classe) {
 function visage(j) {
   const el = creer("span", "fms-recompenses__visage");
   if (j.photo) {
+    el.classList.add("--photo");
     el.appendChild(propre(j.photo));
   } else if (j.club?.imgs?.length) {
     el.classList.add("--logo");
@@ -148,6 +153,12 @@ function visage(j) {
   }
   return el;
 }
+
+// éditions spéciales ; image = nom de l'image du thème (about.json → assets)
+const MODELES = {
+  ballondor: { cle: "ballondor", titre: "Ballon d'Or", surtitre: "France Football", image: "trophee_ballon_dor" },
+  goldenboy: { cle: "goldenboy", titre: "Golden Boy", surtitre: "Tuttosport", image: "trophee_golden_boy" },
+};
 
 const MEDAILLES = ["1st_place_medal", "2nd_place_medal", "3rd_place_medal"];
 const METAUX = ["or", "argent", "bronze"];
@@ -197,11 +208,51 @@ export function rendreRecompenses(bloc) {
   }
   bloc.dataset.fmsRecompenses = "ok";
 
-  const { titre, unite } = bloc.dataset;
-  const joueurs = lireLignes(bloc).map((c) => lireJoueur(c, unite));
-  const racine = creer("div", "fms-recompenses fms-visuel");
+  const { unite } = bloc.dataset;
+  const modele = MODELES[(bloc.dataset.modele || "").toLowerCase().replace(/[^a-z]/g, "")];
+  const titre = bloc.dataset.titre || modele?.titre;
 
-  if (titre) {
+  // une image seule sur une ligne (sans « | ») : le trophée
+  let trophee = null;
+  const lignes = lireLignes(bloc).filter((c) => {
+    const seule = c.length === 1 && !c[0].texte && c[0].imgs.length;
+    if (seule && !trophee) {
+      trophee = propre(c[0].imgs[0]);
+      return false;
+    }
+    return true;
+  });
+  const joueurs = lignes.map((c) => lireJoueur(c, unite));
+  const racine = creer(
+    "div",
+    `fms-recompenses fms-visuel${modele ? ` --special --${modele.cle}` : ""}`
+  );
+
+  if (modele) {
+    const scene = creer("div", "fms-recompenses__scene");
+    const url = settings.theme_uploads?.[modele.image];
+    if (!trophee && url) {
+      trophee = creer("img");
+      trophee.src = url;
+      trophee.alt = modele.titre;
+    }
+    if (!trophee) {
+      trophee = imageEmoji("trophy");
+      trophee?.classList.add("--emoji");
+    }
+    if (trophee) {
+      trophee.classList.add("fms-recompenses__trophee");
+      scene.appendChild(trophee);
+    }
+    scene.appendChild(creer("span", "fms-recompenses__surtitre", modele.surtitre));
+    const t = creer("span", "fms-recompenses__grandtitre");
+    t.appendChild(texteAvecEmojis(titre));
+    scene.appendChild(t);
+    if (bloc.dataset.edition) {
+      scene.appendChild(creer("span", "fms-recompenses__edition", bloc.dataset.edition));
+    }
+    racine.appendChild(scene);
+  } else if (titre) {
     const tete = creer("div", "fms-recompenses__tete");
     const t = creer("span", "fms-recompenses__titre");
     t.appendChild(texteAvecEmojis(titre));
