@@ -30,7 +30,8 @@
     .--zone-ofc { --zone: var(--grootCanard, #317166); }
     .--zone-montee { --zone: #22c55e; }
     .--zone-barrage-montee { --zone: #8fe3ad; }
-    .--zone-barrage { --zone: #f5a524; }
+    // rose : bien distinct de l'or du titre et de l'orange de la Ligue Europa
+    .--zone-barrage { --zone: #e83e8c; }
     .--zone-relegation { --zone: var(--grootRed2, #ea1818); }
   }
 

@@ -65,7 +65,7 @@
     grid-template-columns: 1.8em 4em 3.2em minmax(0, 1fr) 5.4em;
     grid-template-areas:
       "comp date lieu adv score"
-      ". . . note score";
+      "comp . . note score";
     align-items: center;
     column-gap: 0.5em;
     min-height: 2.2em;
@@ -125,7 +125,9 @@
   }
 
   .fms-calendrier__competition {
+    // sur toute la hauteur de la ligne, centré verticalement (comme le score)
     grid-area: comp;
+    align-self: center;
     justify-content: center;
     cursor: default;
   }
@@ -244,7 +246,7 @@
       grid-template-areas:
         "comp lieu adv score"
         "comp date adv score"
-        ". . note score";
+        "comp . note score";
       row-gap: 0.15em;
       padding: 0.35em 0.5em;
     }
