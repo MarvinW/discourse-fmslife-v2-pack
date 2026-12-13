@@ -218,7 +218,6 @@ function maillotPlat({ couleurs: [c1, c2, motif], marque, sponsor }, blason, clu
     m.classList.add("--clair");
   }
   m.appendChild(creer("span", "fms-ml__col"));
-  m.appendChild(creer("span", "fms-ml__liseres"));
   const haut = creer("span", "fms-ml__poitrine");
   const mq = marque && marquage(marque, "marque");
   haut.appendChild(mq || creer("span"));
@@ -239,8 +238,13 @@ function maillotPlat({ couleurs: [c1, c2, motif], marque, sponsor }, blason, clu
   if (sp) {
     m.appendChild(sp);
   }
-  m.setAttribute("aria-label", [sponsor?.texte, marque?.texte].filter(Boolean).join(" · ") || "maillot");
-  return m;
+  // le maillot posé dans un cadre, comme un maillot encadré
+  const cadre = creer("div", "fms-ml__cadre");
+  cadre.setAttribute("role", "img");
+  cadre.setAttribute("aria-label", [sponsor?.texte, marque?.texte].filter(Boolean).join(" · ") || "maillot");
+  m.removeAttribute("role");
+  cadre.appendChild(m);
+  return cadre;
 }
 
 function preparerPhoto(n) {
