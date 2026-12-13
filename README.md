@@ -48,6 +48,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_stats` | `scss/stats.scss`, `javascripts/discourse/api-initializers/fms-stats.js`, `locales/` | statistiques du récit à partir de la balise `[wrap=stats]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_historique` | `scss/historique.scss`, `javascripts/discourse/api-initializers/fms-historique.js`, `lib/fms-trophees.js`, `locales/` | historique d'une compétition à partir de la balise `[wrap=historique]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_joueursaison` | `scss/joueursaison.scss`, `javascripts/discourse/api-initializers/fms-joueursaison.js`, `locales/` | carte du joueur de la saison à partir de la balise `[wrap=joueursaison]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_rivalite` | `scss/rivalite.scss`, `javascripts/discourse/api-initializers/fms-rivalite.js`, `locales/` | bilan face à un autre entraîneur à partir de la balise `[wrap=rivalite]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -664,6 +665,21 @@ Révélation de la saison, il a gagné sa place chez les pros.
 - Lignes `libellé | valeur` : statistiques en tuiles (une valeur emoji, comme un drapeau, s'affiche en grand). Une ligne `Note` ou `Moyenne` devient un badge doré sur la photo.
 - Autres lignes : texte de présentation.
 - Attributs : `joueur`, `numero`, `nom` (nom au dos), `poste`, `saison`, `club`, `titre` (« Joueur de la saison » ; « Révélation de l'année »…), `couleur` (maillot, `#hex`), `texte` (couleur du nom et du numéro ; sinon blanc ou noir selon le maillot).
+
+## Rivalité (`module_rivalite`)
+```text
+[wrap=rivalite coach="Paulo Fonseca" moi="Marvin W." club="Vianense"]
+![photo de l'adversaire](upload://…)
+2050/51 | :spain: | :atletico: Atletico Madrid | :laliga: | 2-1 | C. Echeverri (55), J. Infante (58, 82)
+2050/51 | :spain: | :atletico: Atletico Madrid | :copa: | 0-1 | T. Araújo (45)
+[/wrap]
+```
+
+- Une ligne par match : `[date] | [drapeau] | club adverse | [compétition] | score | [buteurs]`. Le score se lit de ton point de vue (`2-1` : 2 pour toi) ; `1-1 (4-3 tab)` compte comme un nul.
+- Drapeau : emoji standard avant le club. Logo : emoji en tête du club. Compétition : emoji seul (ou texte) après le club.
+- Bilan calculé : victoires, nuls, défaites, barre tricolore, buts marqués et encaissés, différence, pourcentage de victoires.
+- Première image : photo de l'adversaire ; deuxième image : ta photo, pour un face-à-face.
+- Attributs : `coach` (adversaire), `moi`, `club` (ton club), `titre` (« Rivalité »).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

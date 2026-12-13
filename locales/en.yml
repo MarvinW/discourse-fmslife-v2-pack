@@ -88,3 +88,6 @@ en:
   joueursaison:
     bouton: "Insert player of the season"
     exemple: "Âge | 18\nNationalité | :portugal:\nApparitions | 15\nButs | 3\nPasses | 4\nNote moyenne | 7,21\nUne phrase pour présenter le joueur."
+  rivalite:
+    bouton: "Insert a rivalry with a manager"
+    exemple: "2050/51 | :spain: | Club adverse | Liga | 2-1 | Buteur (55)\n2050/51 | :spain: | Club adverse | Coupe | 0-1 | Buteur (45)"
