@@ -204,6 +204,45 @@
     }
   }
 
+  // sommaire groupé par actes
+  .fms-chapitre__groupe {
+    & + & {
+      margin-top: 0.9em;
+    }
+
+    ol {
+      padding-left: 0.2em !important;
+    }
+  }
+
+  .fms-chapitre__groupe-tete {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    margin-bottom: 0.35em;
+    padding-bottom: 0.35em;
+    border-bottom: 0.12rem solid color-mix(in srgb, var(--fv-accent) 45%, transparent);
+    font-size: 1.08em;
+
+    .fms-chapitre__item {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .fms-chapitre__acte {
+    flex: none;
+    padding: 0.15em 0.5em;
+    border-radius: 0.25em;
+    background: var(--fv-accent);
+    color: var(--secondary);
+    font-size: 0.72em;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
   .fms-chapitre__sommaire-titre {
     margin-bottom: 0.5em;
     font-size: 0.75em;

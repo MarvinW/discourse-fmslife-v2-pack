@@ -16,7 +16,10 @@
 //  - ligne faite seulement d'emojis ou de logos : rangée de logos
 //  - première ligne de texte : titre ; lignes suivantes : chapô
 //  - liste à puces (ou lignes commençant par « - ») : sommaire numéroté.
-//    Un élément peut être un lien : « - [Titre](lien) » ou « - Titre | lien »
+//    Un élément peut être un lien : « - [Titre](lien) » ou « - Titre | lien ».
+//    Liste imbriquée : sommaire groupé (un acte, puis ses épisodes), pour
+//    le post récapitulatif en tête de récit
+//  - acte="0 - Introduction" : « Acte 0 · Introduction »
 //  - attributs : acte (et actes, le total), saison, episode (ou chapitre),
 //    numero (grand numéro en filigrane, par exemple la saison dans tout le
 //    récit) et saisons (leur total), surtitre (remplace « Acte 3 · Saison 2 »),
@@ -66,6 +69,18 @@ const texteSans = (noeuds) =>
     .join("")
     .replace(/\s+/g, " ")
     .trim();
+
+// « 3 » → Acte 3 (/ total) ; « 0 - Introduction » → Acte 0 · Introduction
+function acteDe(d) {
+  if (!d.acte) {
+    return [];
+  }
+  const m = d.acte.match(/^(\d+)\s*(?:[-–—:·|]\s*(.+))?$/);
+  if (!m) {
+    return [d.acte];
+  }
+  return [`Acte ${m[1]}${d.actes ? ` / ${d.actes}` : ""}`, m[2] || ""].filter(Boolean);
+}
 
 // élément du sommaire, cliquable s'il contient un lien :
 // « [Titre](lien) », « Titre | lien » ou « Titre | [texte](lien) »
@@ -117,7 +132,24 @@ export function rendreChapitre(bloc) {
 
   [...bloc.children].forEach((el) => {
     if (el.nodeName === "UL" || el.nodeName === "OL") {
-      el.querySelectorAll(":scope > li").forEach((li) => sommaire.push([...li.childNodes]));
+      el.querySelectorAll(":scope > li").forEach((li) => {
+        const sous = li.querySelector(":scope > ul, :scope > ol");
+        if (!sous) {
+          sommaire.push([...li.childNodes]);
+          return;
+        }
+        // élément avec sous-liste : un groupe (« Acte 1 · … » et ses épisodes)
+        const tete = [...li.childNodes].filter((n) => n.nodeName !== "UL" && n.nodeName !== "OL");
+        // texte en paragraphe dans une liste « aérée »
+        const p = tete.length === 1 && tete[0].nodeName === "P" ? [...tete[0].childNodes] : tete;
+        sommaire.push({
+          tete: p,
+          items: [...sous.querySelectorAll(":scope > li")].map((x) => {
+            const q = x.querySelector(":scope > p");
+            return q ? [...q.childNodes] : [...x.childNodes];
+          }),
+        });
+      });
       return;
     }
     if (el.classList.contains("lightbox-wrapper") || el.nodeName === "IMG") {
@@ -179,7 +211,8 @@ export function rendreChapitre(bloc) {
   }
 
   // grand numéro en filigrane
-  const numero = d.numero || d.episode || d.chapitre || (d.acte ? d.saison : "") || "";
+  const numero =
+    d.numero || d.episode || d.chapitre || (d.acte ? d.saison || d.acte.match(/^\d+/)?.[0] : "") || "";
   if (numero && !fond) {
     banniere.appendChild(creer("span", "fms-chapitre__filigrane", numero));
   }
@@ -190,7 +223,7 @@ export function rendreChapitre(bloc) {
   const morceaux = d.surtitre
     ? [d.surtitre]
     : [
-        d.acte ? (/^\d+$/.test(d.acte) ? `Acte ${d.acte}${d.actes ? ` / ${d.actes}` : ""}` : d.acte) : "",
+        ...acteDe(d),
         d.saison ? (/^\d+$/.test(d.saison) ? `Saison ${d.saison}` : d.saison) : "",
         d.episode ? `Épisode ${d.episode}` : d.chapitre ? `Chapitre ${d.chapitre}` : "",
       ].filter(Boolean);
@@ -247,15 +280,59 @@ export function rendreChapitre(bloc) {
 
   if (sommaire.length) {
     const s = creer("div", "fms-chapitre__sommaire");
-    s.appendChild(creer("div", "fms-chapitre__sommaire-titre", "Au sommaire"));
-    const ol = creer("ol");
-    sommaire.forEach((noeuds, i) => {
-      const li = creer("li");
-      li.appendChild(creer("span", "fms-chapitre__num", String(i + 1).padStart(2, "0")));
-      li.appendChild(element(noeuds));
-      ol.appendChild(li);
+    s.appendChild(creer("div", "fms-chapitre__sommaire-titre", d.sommaire || "Au sommaire"));
+    const liste = (elements) => {
+      const ol = creer("ol");
+      elements.forEach((noeuds, i) => {
+        const li = creer("li");
+        li.appendChild(creer("span", "fms-chapitre__num", String(i + 1).padStart(2, "0")));
+        li.appendChild(element(noeuds));
+        ol.appendChild(li);
+      });
+      return ol;
+    };
+    let seuls = [];
+    const vider = () => {
+      if (seuls.length) {
+        s.appendChild(liste(seuls));
+        seuls = [];
+      }
+    };
+    sommaire.forEach((x) => {
+      if (Array.isArray(x)) {
+        seuls.push(x);
+        return;
+      }
+      vider();
+      s.classList.add("--groupes");
+      const g = creer("div", "fms-chapitre__groupe");
+      const tete = creer("div", "fms-chapitre__groupe-tete");
+      // « Acte 1 · Titre » : l'acte en étiquette
+      // premier texte, même dans un lien (« [Acte 2 · La montée](…) »)
+      const premier = x.tete
+        .map((n) => {
+          if (n.nodeType === Node.TEXT_NODE) {
+            return n.textContent.trim() ? n : null;
+          }
+          const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, {
+            acceptNode: (t) => (t.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP),
+          });
+          return w.nextNode();
+        })
+        .find(Boolean);
+      const m = premier?.textContent.match(/^\s*((?:acte|partie|livre|chapitre|saison)\s*\d+|prologue|introduction|[ée]pilogue)\s*(?:[-–—:·|]\s*)?/i);
+      if (m && m[0].trim().length < premier.textContent.trim().length) {
+        tete.appendChild(creer("span", "fms-chapitre__acte", m[1]));
+        premier.textContent = premier.textContent.replace(m[0], "");
+      }
+      tete.appendChild(element(x.tete));
+      g.appendChild(tete);
+      if (x.items.length) {
+        g.appendChild(liste(x.items));
+      }
+      s.appendChild(g);
     });
-    s.appendChild(ol);
+    vider();
     racine.appendChild(s);
   }
 

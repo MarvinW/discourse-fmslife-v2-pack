@@ -608,6 +608,21 @@ Une saison pour tout reconquérir, avec un effectif rajeuni.
 - Liste à puces : sommaire numéroté sous le bandeau.
 - Sommaire en liens : `- [Un premier stage](https://fmslife.fr/t/…)` ou `- Un premier stage | https://fmslife.fr/t/…` rend l'élément cliquable (flèche, couleur au survol).
 - Récit en actes : `acte="3" actes="10" saison="2" numero="12" saisons="26"` affiche « Acte 3 / 10 · Saison 2 », le grand numéro 12 en filigrane et « 12ᵉ saison sur 26 » en bas. `actes` et `saisons` (les totaux) sont facultatifs ; `numero` choisit le grand numéro (sinon l'épisode, ou la saison quand il y a un acte).
+- Acte avec un nom : `acte="0 - Introduction"` affiche « Acte 0 · Introduction » (texte libre aussi : `acte="Prologue"`).
+- Post récapitulatif du récit : une liste imbriquée groupe le sommaire par acte (l'acte en étiquette, ses épisodes numérotés dessous, tous cliquables). `sommaire="Le récit"` renomme « Au sommaire ».
+```text
+[wrap=chapitre surtitre="Sommaire du récit" club="Vianense SC" sommaire="Tous les épisodes"]
+:vianense:
+La légende du Vianense
+26 saisons, 10 actes : retrouvez chaque épisode ici.
+- Acte 0 · Introduction
+  - Présentation du club | https://fmslife.fr/t/…
+  - Le staff | https://fmslife.fr/t/…
+- Acte 1 · Des débuts dans l'ombre
+  - Un premier stage constructif | https://fmslife.fr/t/…
+  - L'effectif | https://fmslife.fr/t/…
+[/wrap]
+```
 - Attributs : `saison` et `episode` (ou `chapitre`) forment « Saison 3 · Épisode 12 » ; `surtitre` remplace ce texte (« Saison 2023/2024 », « Prologue »…) ; `club`, `date` ; `titre` à la place de la première ligne.
 
 ## Statistiques du récit (`module_stats`)
