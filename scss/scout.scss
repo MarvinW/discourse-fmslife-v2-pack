@@ -95,6 +95,7 @@
     flex-direction: column;
     gap: 0.55em;
     min-width: 0;
+    align-self: start;
   }
 
   .fms-scout__id {
@@ -242,6 +243,22 @@
     text-overflow: ellipsis;
   }
 
+  // --- hauteur commune : fixée par la fiche (--sc-h, mesurée en JS)
+  .fms-scout__haut[data-h] {
+    .fms-scout__photo img {
+      height: max(var(--sc-h), 7em) !important;
+      width: auto !important;
+      max-width: 26cqw;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+
+    // titre et légende du radar compris dans la hauteur
+    .fms-scout__radar .fms-radar__figure svg {
+      max-height: calc(max(var(--sc-h), 13em) - 3.4em);
+    }
+  }
+
   // --- radar comparatif à droite
   .fms-scout__haut.--radar {
     grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.9fr);
@@ -360,6 +377,10 @@
     .fms-scout__haut:not(:has(.fms-scout__photo)) .fms-scout__centre,
     .fms-scout__radar {
       grid-column: 1 / -1;
+    }
+
+    .fms-scout__haut[data-h] .fms-scout__radar .fms-radar__figure svg {
+      max-height: none;
     }
 
     .fms-scout__reco {

@@ -308,6 +308,20 @@ export function rendreScout(bloc) {
   }
   racine.appendChild(haut);
 
+  // photo et radar à la hauteur de la fiche (nom + infos + notes) : c'est
+  // elle qui fixe la hauteur de la zone. Seuil de 2 px contre les
+  // allers-retours quand la fiche change de hauteur en rétrécissant.
+  if ((photo || radar) && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      const h = Math.round(centre.getBoundingClientRect().height);
+      const avant = Number(haut.dataset.h || 0);
+      if (h > 0 && Math.abs(h - avant) > 2) {
+        haut.dataset.h = h;
+        haut.style.setProperty("--sc-h", `${h}px`);
+      }
+    }).observe(centre);
+  }
+
   // --- points forts / faibles
   if (sections.forts.length || sections.faibles.length) {
     const pts = creer("div", "fms-scout__points");
