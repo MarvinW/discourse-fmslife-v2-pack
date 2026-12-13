@@ -94,3 +94,6 @@ fr:
   affluence:
     bouton: "Insérer le suivi d'affluence"
     exemple: "2050/51 | 4 120 | 7 850\n2051/52 | 6 540 | 10 200\nRecord | 10 200 | Adversaire, 2051/52"
+  maillots:
+    bouton: "Insérer la galerie des maillots"
+    exemple: "2050/51 | Équipementier | Sponsor\nDomicile | #00965e | #ffffff | rayures\nExtérieur | #111111 | #00965e"

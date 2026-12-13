@@ -50,6 +50,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_joueursaison` | `scss/joueursaison.scss`, `javascripts/discourse/api-initializers/fms-joueursaison.js`, `locales/` | carte du joueur de la saison à partir de la balise `[wrap=joueursaison]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_rivalite` | `scss/rivalite.scss`, `javascripts/discourse/api-initializers/fms-rivalite.js`, `locales/` | bilan face à un autre entraîneur à partir de la balise `[wrap=rivalite]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_affluence` | `scss/affluence.scss`, `javascripts/discourse/api-initializers/fms-affluence.js`, `locales/` | suivi des spectateurs saison par saison à partir de la balise `[wrap=affluence]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_maillots` | `scss/maillots.scss`, `javascripts/discourse/api-initializers/fms-maillots.js`, `locales/` | galerie des maillots par saison à partir de la balise `[wrap=maillots]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -701,6 +702,26 @@ Le stade a été agrandi à 15 000 places à l'été 2053.
 - Calculé : moyenne de la dernière saison et évolution, taux de remplissage, progression depuis la première saison, graphique (barres de moyenne, trait doré de meilleure affluence, capacité en pointillés).
 - Première image : photo du stade en bandeau. Les autres lignes : texte sous le graphique.
 - Attributs : `club`, `stade`, `capacite`, `titre` (« Affluence »).
+
+## Maillots (`module_maillots`)
+```text
+[wrap=maillots club="Vianense"]
+2050/51 | Puma | Câmara Municipal
+Domicile | ![](upload://…)
+Extérieur | ![](upload://…)
+2051/52 | Kappa | Betano
+Domicile | #00965e | #ffffff | rayures
+Maillot du centenaire
+Extérieur | #111111 | #00965e
+Third | #f5b301 | #111111 | moitie
+[/wrap]
+```
+
+- Ligne de saison : `saison | [équipementier] | [sponsor]`.
+- Maillot en image : `nom | image`, ou plusieurs images sur une ligne (leur texte alternatif sert de nom). Un clic agrandit l'image.
+- Maillot dessiné : `nom | #couleur | [#couleur 2] | [motif]`. Motifs : `uni`, `rayures`, `bandes`, `moitie`, `diagonale`, `manches`.
+- Une ligne de texte seule après un maillot : note sous ce maillot.
+- Attributs : `club`, `titre` (« Maillots »), `ordre="recent"` (dernière saison en premier).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
