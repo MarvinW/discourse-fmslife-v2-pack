@@ -19,7 +19,7 @@
     &.--v { --res: #22c55e; }
     &.--n { --res: #ffb600; }
     &.--d { --res: var(--grootRed2, #ea1818); }
-    &.--avenir { --res: var(--fv-bord); }
+    &.--avenir { --res: var(--fv-ligne); }
   }
 
   .fms-calendrier {
@@ -70,22 +70,25 @@
     column-gap: 0.5em;
     min-height: 2.2em;
     padding: 0.25em 0.5em 0.25em 0.5em;
-    border: 0.1rem solid var(--fv-bord);
-    border-left: 0.35em solid var(--res);
+    // liseré droit : résultat ; liseré gauche : neutre, ou couleur de l'enjeu
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.35em solid var(--fv-ligne);
+    border-right: 0.35em solid var(--res);
     border-radius: 0.6em;
     box-sizing: border-box;
 
-    // enjeu (Europe, titre, montée, descente…) : contour à la couleur de la zone,
-    // le liseré gauche garde la couleur du résultat
+    // enjeu (coupe continentale, titre, montée, descente…) : contour et liseré
+    // gauche à la couleur de la zone
     &.--enjeu {
       border-top-color: var(--zone);
-      border-right-color: var(--zone);
       border-bottom-color: var(--zone);
+      border-left-color: var(--zone);
     }
 
     &.--avenir {
       border-style: dashed;
       border-left-style: solid;
+      border-right-style: solid;
     }
   }
 
@@ -139,7 +142,7 @@
     grid-area: lieu;
     justify-self: center;
     padding: 0 0.4em;
-    border: 0.1rem solid var(--fv-bord);
+    border: 0.1rem solid var(--fv-ligne);
     border-radius: 0.5em;
     font-size: 0.7em;
     font-weight: 700;

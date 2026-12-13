@@ -56,8 +56,14 @@
     min-height: 2.1em;
     padding: 0.2em 0.5em 0.2em 0.4em;
     // contour et liseré gauche à la couleur de la zone (titre, Europe, montée…)
-    border: 0.1rem solid var(--zone, var(--fv-bord));
-    border-left: 0.35em solid var(--zone, var(--fv-bord));
+    border: 0.1rem solid var(--zone, var(--fv-ligne));
+    border-left: 0.35em solid var(--zone, var(--fv-ligne));
+    transition: background-color 0.15s;
+
+    // survol : teinte de la couleur d'accent (thème ou jelly)
+    &:not(.--entete):hover {
+      background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    }
     border-radius: 0.6em;
     font-variant-numeric: tabular-nums;
     box-sizing: border-box;
@@ -73,9 +79,11 @@
       font-weight: 700;
     }
 
-    // équipe mise en avant avec « * »
-    &.--moi {
-      background: var(--fv-fond);
+    // équipe du joueur (« * » ou nom en gras) : surlignée comme au survol,
+    // à la couleur d'accent (thème ou jelly)
+    &.--moi,
+    &.--moi:hover {
+      background: var(--fv-moi);
 
       .fms-classement__equipe,
       .fms-classement__stat.--pts {

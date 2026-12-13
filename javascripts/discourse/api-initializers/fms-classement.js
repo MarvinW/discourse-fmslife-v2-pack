@@ -8,7 +8,8 @@
 // Une ligne par équipe, dans l'ordre du classement : logo nom | J G N P Bm Be [Pts]
 //  - la différence de buts et les points (3 par victoire, 1 par nul) sont calculés ;
 //    un 7e nombre remplace les points calculés (pénalité, bonus…)
-//  - « * » devant le nom met l'équipe en surbrillance
+//  - « * » devant le nom, ou le nom en gras (**Vianense**), met l'équipe du joueur
+//    en surbrillance
 // Paramètres facultatifs :
 //  - championnat : colore seul les places (titre, Europe, Libertadores, Sudamericana,
 //    montée, barrages, relégation) ; liste CHAMPIONNATS ci-dessous
@@ -26,6 +27,10 @@ const ZONES = {
   lec: "Ligue Conférence",
   lib: "Copa Libertadores",
   sud: "Copa Sudamericana",
+  afc: "Ligue des champions AFC",
+  caf: "Ligue des champions CAF",
+  concacaf: "Coupe des champions CONCACAF",
+  ofc: "Ligue des champions OFC",
   montee: "Montée",
   "barrage-montee": "Barrages d'accession",
   barrage: "Barrage de relégation",
@@ -255,6 +260,10 @@ function lireLignes(bloc) {
     .map((noeuds) => {
       let logo = null;
       let texte = "";
+      // nom en gras (**Vianense**) : équipe du joueur, comme « * »
+      const gras = noeuds.some(
+        (n) => /^(STRONG|B)$/.test(n.nodeName) || n.querySelector?.("strong, b")
+      );
       for (const n of noeuds) {
         const img =
           n.nodeName === "IMG" ? n : n.querySelector?.("img:not(.avatar)");
@@ -265,7 +274,7 @@ function lireLignes(bloc) {
           texte += n.textContent || "";
         }
       }
-      return { logo, texte: texte.replace(/\s+/g, " ").trim() };
+      return { logo, gras, texte: texte.replace(/\s+/g, " ").trim() };
     })
     .filter((l) => l.logo || l.texte);
 }
@@ -277,7 +286,7 @@ function lireEquipe(ligne) {
     return { erreur: ligne.texte };
   }
   const [j, g, n, p, bm, be, pts] = nombres;
-  const moi = nomBrut.startsWith("*");
+  const moi = nomBrut.startsWith("*") || ligne.gras;
   return {
     logo: ligne.logo,
     nom: nomBrut.replace(/^\*\s*/, "") || "?",

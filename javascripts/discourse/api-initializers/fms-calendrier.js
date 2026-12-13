@@ -17,7 +17,8 @@
 //  - enjeu : contour de la ligne coloré. Coupes d'Europe reconnues seules par la
 //    compétition ; sinon un marqueur n'importe où dans la ligne : !titre (trophée
 //    à gauche), !montee, !barrage, !descente, !ldc, !europa, !conference,
-//    !libertadores, !sudamericana (Libertadores et Sudamericana reconnues seules aussi)
+//    !libertadores, !sudamericana, !afc, !caf, !concacaf, !ofc (toutes les coupes
+//    continentales sont aussi reconnues seules par le nom ou l'émoji)
 // Bilan (V N D, buts) en bas si au moins un match est joué ; bilan=non pour le masquer.
 
 import { apiInitializer } from "discourse/lib/api";
@@ -123,6 +124,14 @@ const ENJEUX = {
   lib: "lib",
   sudamericana: "sud",
   sud: "sud",
+  afc: "afc",
+  asie: "afc",
+  caf: "caf",
+  afrique: "caf",
+  concacaf: "concacaf",
+  ofc: "ofc",
+  oceanie: "ofc",
+  "océanie": "ofc",
 };
 const LIBELLES = {
   champion: "Titre",
@@ -134,6 +143,10 @@ const LIBELLES = {
   lec: "Ligue Conférence",
   lib: "Copa Libertadores",
   sud: "Copa Sudamericana",
+  afc: "Coupe d'Asie (AFC)",
+  caf: "Coupe d'Afrique (CAF)",
+  concacaf: "Coupe CONCACAF",
+  ofc: "Coupe d'Océanie (OFC)",
 };
 const MARQUEUR = /(^|\s)!([a-zàâçéèêëîïôûù-]+)(?=\s|$)/giu;
 
@@ -142,6 +155,19 @@ function zoneEurope(champ) {
   const texte = `${champ?.texte || ""} ${champ?.img?.alt || ""} ${
     champ?.img?.title || ""
   }`.toLowerCase();
+  // autres continents d'abord (« Ligue des champions de la CAF »…)
+  if (/\bafc\b|\bacl\b|asie|asian/.test(texte)) {
+    return "afc";
+  }
+  if (/\bcaf\b|afri|conf[ée]d[ée]ration/.test(texte)) {
+    return "caf";
+  }
+  if (/concacaf|leagues cup/.test(texte)) {
+    return "concacaf";
+  }
+  if (/\bofc\b|oc[ée]anie|oceania/.test(texte)) {
+    return "ofc";
+  }
   if (/champions|\bldc\b|\bucl\b/.test(texte)) {
     return "ldc";
   }

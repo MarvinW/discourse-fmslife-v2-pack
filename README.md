@@ -85,13 +85,13 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 ```
 
 - Une ligne par équipe, dans l'ordre : `logo nom | J G N P Bm Be`. Différence de buts et points (3/1/0) calculés ; un 7e nombre remplace les points (pénalité…).
-- `*` devant le nom : équipe mise en avant (couleurs du thème ou du jelly).
+- `*` devant le nom, ou nom en gras (`**Vianense**`) : équipe du joueur, surlignée (couleur du thème ou du jelly). Survol d'une ligne : teinte de la couleur d'accent.
 - `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, Copa Libertadores, Copa Sudamericana, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. 56 championnats (formats 2025-2026, phase régulière ; approximatif pour les ligues à play-offs) :
   - Europe D1 : ligue1, premierleague, liga, seriea, bundesliga, ligaportugal, eredivisie, jupilerproleague, premiership (Écosse), superlig, superleaguesuisse, bundesligaautriche, superligadanemark, eliteserien, allsvenskan, ekstraklasa, chanceliga, superleaguegrece, hnl, superligaserbie, superligaroumanie, upl, rpl ;
   - Europe D2 : ligue2, championship, leagueone, leaguetwo, liga2, serieb, bundesliga2, ligaportugal2, eerstedivisie, challengerproleague, scottishchampionship, tff1lig, challengeleague, 2ligaautriche, 1divisiondanemark, obosligaen, superettan, 1ligapologne ;
   - Amérique du Sud : brasileirao, brasileiraob, ligaprofesional (tableau annuel), primeranacional (par groupe), primerachili, primerabchili, ligabetplay, torneobetplay, primerauruguay, segundauruguay, ligapro, ligaprob, liga1perou, liga2perou, primeraparaguay.
   Majuscules, accents et espaces ignorés ; alias par pays (bresil, argentine, suisse, chili2…). Liste `CHAMPIONNATS` dans `fms-classement.js`.
-- `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, lib, sud, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
+- `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, lib, sud, afc, caf, concacaf, ofc, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
 - `debut=15` : rang de la première ligne, pour un extrait (bas de tableau).
 - Les lignes d'une zone ont leur contour et leur liseré à la couleur de la zone.
 - Sur mobile, seules les colonnes J, Diff et Pts restent.
@@ -108,12 +108,12 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Une ligne par match : `date | compétition | adversaire | score | note` (note facultative).
 - Compétition : seul son émoji s'affiche, tout à gauche (nom en info-bulle) ; sans émoji, une abréviation (LP, TAÇ…).
 - `@` devant l'adversaire : match à l'extérieur (EXT), sinon à domicile (DOM).
-- Score de ton point de vue (tes buts d'abord) : victoire en vert, nul en jaune (#FFB600), défaite en rouge. `tab 4-3` départage un nul ; `ap` affiche « a.p. ».
+- Score de ton point de vue (tes buts d'abord) : victoire en vert, nul en jaune (#FFB600), défaite en rouge, sur le liseré droit de la ligne et la pastille du score. `tab 4-3` départage un nul ; `ap` affiche « a.p. ».
 - Score non numérique (`21h00`, `reporté`) ou absent : match à venir (pointillés).
-- Enjeu : contour de la ligne à la couleur de la zone (mêmes couleurs que le classement). Coupes d'Europe reconnues seules (nom ou émoji contenant champions / europa / conférence) ; sinon un marqueur n'importe où dans la ligne : `!titre` (trophée à la place du logo), `!montee`, `!barrage`, `!descente`, `!ldc`, `!europa`, `!conference`, `!libertadores`, `!sudamericana` (Libertadores et Sudamericana aussi reconnues seules).
+- Enjeu : contour et liseré gauche de la ligne à la couleur de la zone (mêmes couleurs que le classement) ; sans enjeu, liseré gauche neutre. Coupes d'Europe reconnues seules (nom ou émoji contenant champions / europa / conférence) ; sinon un marqueur n'importe où dans la ligne : `!titre` (trophée à la place du logo), `!montee`, `!barrage`, `!descente`, `!ldc`, `!europa`, `!conference`, `!libertadores`, `!sudamericana`, `!afc`, `!caf`, `!concacaf`, `!ofc` (toutes les coupes continentales sont aussi reconnues seules : Ligue des champions/Europa/Conférence, Libertadores, Sudamericana, AFC, CAF et Confédération, CONCACAF et Leagues Cup, OFC).
 - Le score est centré verticalement sur toute la hauteur de la ligne.
 - Bilan en bas (V, N, D, buts) dès qu'un match est joué ; `bilan=non` pour le masquer. `titre` et `equipe` facultatifs.
 - Sur mobile, chaque match devient une petite carte.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
-Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`, et les couleurs de zone (`--zone`, classes `--zone-…`). Dans un bloc jelly, le cadre du bloc est masqué : seul celui du visuel reste. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
+Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`, et les couleurs de zone (`--zone`, classes `--zone-…`). Dans un bloc jelly, le cadre du bloc est masqué : seul celui du visuel reste. `--fv-ligne` (contour des lignes ordinaires) vaut la couleur du thème hors jelly et un gris neutre dans un jelly ; `--fv-moi` est le fond de la ligne de l'équipe du joueur. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.

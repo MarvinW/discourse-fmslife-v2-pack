@@ -3,11 +3,16 @@
 //  --fv-accent : pastilles, contours vifs, numéros (2e couleur du thème)
 //  --fv-fond   : remplissages (couleur principale du thème)
 //  --fv-bord   : contour du bloc et des étiquettes
+//  --fv-ligne  : contour des lignes ordinaires (classement, calendrier) ; gris
+//                neutre dans un jelly, pour que seules les lignes à enjeu ressortent
+//  --fv-moi    : fond de la ligne de l'équipe du joueur (classement)
 // Dans un bloc [jelly_…] ou un sujet étiqueté jelly_…, elles suivent la couleur du jelly.
 @mixin fv-couleurs-jelly($c) {
   --fv-accent: #{$c};
   --fv-fond: color-mix(in srgb, #{$c} 38%, #000);
   --fv-bord: color-mix(in srgb, #{$c} 60%, transparent);
+  --fv-ligne: color-mix(in srgb, var(--primary) 22%, var(--secondary));
+  --fv-moi: color-mix(in srgb, #{$c} 28%, transparent);
 }
 
 @if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" {
@@ -19,6 +24,10 @@
     .--zone-lec { --zone: var(--primaryUEFACL, #02bf13); }
     .--zone-lib { --zone: var(--grootLiberta, #4348a7); }
     .--zone-sud { --zone: var(--grootSudamericana, #11d4fc); }
+    .--zone-afc { --zone: var(--grootAFC, #ff8a84); }
+    .--zone-caf { --zone: var(--grootTerracotta, #b75b48); }
+    .--zone-concacaf { --zone: var(--grootConcacaf, #2bdbaf); }
+    .--zone-ofc { --zone: var(--grootCanard, #317166); }
     .--zone-montee { --zone: #22c55e; }
     .--zone-barrage-montee { --zone: #8fe3ad; }
     .--zone-barrage { --zone: #f5a524; }
@@ -30,6 +39,8 @@
     --fv-accent: var(--header_primary);
     --fv-fond: var(--tertiary);
     --fv-bord: var(--tertiary);
+    --fv-ligne: var(--fv-bord);
+    --fv-moi: var(--fv-fond);
   }
 
   // 1) Sujet qui porte une étiquette jelly_… : le thème a déjà mis la couleur
