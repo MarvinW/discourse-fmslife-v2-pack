@@ -531,9 +531,13 @@
         0 0 1.1em color-mix(in srgb, var(--fr-or) 65%, transparent);
       transition-delay: calc(var(--i) * 0.07s + 0.35s);
 
+      // coupe contenue dans le médaillon, quelle que soit sa forme
       img {
-        width: 72% !important;
-        height: 72% !important;
+        display: block;
+        width: 1.55em !important;
+        height: 1.55em !important;
+        max-width: 1.55em !important;
+        max-height: 1.55em !important;
         object-fit: contain;
         filter: drop-shadow(0 0.08em 0.12em rgba(0, 0, 0, 0.45));
       }
