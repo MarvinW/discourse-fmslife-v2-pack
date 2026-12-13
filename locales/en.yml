@@ -26,3 +26,6 @@ en:
   mercato:
     bouton: "Insert a transfer window"
     exemple: "Arrivées\n:brazil: Player | Club | 40 M€\n:portugal: Player | Club | prêt\nDéparts\n:spain: Player | Club | 25 M€\n:france: Player | | libre"
+  match:
+    bouton: "Insert a match report"
+    exemple: "12' | but Buteur (Passeur) |\n30' | | jaune Joueur\n60' | remp Sortant > Entrant |\nPossession | 55% | 45%\nTirs | 12 | 8"

@@ -126,10 +126,19 @@
 
   .fms-mercato__fleche {
     grid-area: fleche;
-    font-weight: 900;
-    font-size: 1.1em;
+    display: flex;
+    justify-content: center;
     color: var(--sens);
-    text-align: center;
+
+    svg {
+      width: 1em;
+      height: 1em;
+    }
+
+    // départ : flèche vers le haut à droite
+    .--departs & svg {
+      transform: rotate(-90deg);
+    }
   }
 
   .fms-mercato__photo {

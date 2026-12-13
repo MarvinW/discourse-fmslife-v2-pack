@@ -26,3 +26,6 @@ fr:
   mercato:
     bouton: "Insérer un mercato"
     exemple: "Arrivées\n:brazil: Joueur | Club | 40 M€\n:portugal: Joueur | Club | prêt\nDéparts\n:spain: Joueur | Club | 25 M€\n:france: Joueur | | libre"
+  match:
+    bouton: "Insérer une feuille de match"
+    exemple: "12' | but Buteur (Passeur) |\n30' | | jaune Joueur\n60' | remp Sortant > Entrant |\nPossession | 55% | 45%\nTirs | 12 | 8"

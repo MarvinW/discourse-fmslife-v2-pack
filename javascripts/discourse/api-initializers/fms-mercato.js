@@ -138,7 +138,11 @@ function ligneTransfert(champs, devise, section) {
 
   const row = creer("div", `fms-mercato__ligne --${type?.cle || "achat"}`);
 
-  const fleche = creer("span", "fms-mercato__fleche", arrivee ? "↘" : "↗");
+  // même flèche dessinée pour les deux sens (les caractères ↘ ↗ n'ont pas la
+  // même taille selon la police) ; le CSS la tourne pour les départs
+  const fleche = creer("span", "fms-mercato__fleche");
+  fleche.innerHTML =
+    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 5.5 V13 H5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   row.appendChild(fleche);
 
   const blocJoueur = creer("span", "fms-mercato__joueur");

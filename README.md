@@ -29,6 +29,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_presse` | `scss/presse.scss`, `javascripts/discourse/api-initializers/fms-presse.js`, `locales/` | article façon journal sportif à partir de la balise `[wrap=presse]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_joueur` | `scss/joueur.scss`, `javascripts/discourse/api-initializers/fms-joueur.js`, `locales/` | fiche joueur à partir de la balise `[wrap=joueur]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_mercato` | `scss/mercato.scss`, `javascripts/discourse/api-initializers/fms-mercato.js`, `locales/` | arrivées, départs et bilan à partir de la balise `[wrap=mercato]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_match` | `scss/match.scss`, `javascripts/discourse/api-initializers/fms-match.js`, `locales/` | feuille de match détaillée à partir de la balise `[wrap=match]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -215,6 +216,21 @@ Départs
 - Montant : `40 M€`, `12,5 M€`, `800 k€`, `1,2 Md€`… ou un mot. Type reconnu dans le montant ou le détail, en étiquette colorée : prêt (bleu), libre (gris), clause (or), retour de prêt (violet) ; sinon achat.
 - Bilan automatique : dépenses, recettes, solde (vert ou rouge) ; `bilan=non` pour le masquer ; `devise="£"` pour changer la devise.
 - Deux colonnes côte à côte, l'une sous l'autre sur mobile.
+
+## Feuille de match (`module_match`)
+```text
+[wrap=match dom=":vianense: Vianense" ext=":benfica: Benfica #e2001a" score="3-1" competition="Liga Portugal · J14" lieu="Estádio do Minho" homme="S.Mata" note="9.1"]
+12' | but S.Mata (Mamadú) |
+34' | | but Pavlidis
+67' | remp Núñez > Vitor Roque |
+Possession | 58% | 42%
+Tirs | 17 | 9
+[/wrap]
+```
+
+- Attributs : `dom`, `ext` (logo en émoji + nom, couleur `#rrggbb` facultative pour les barres), `score`, `competition`, `lieu`, `date`, `homme` (homme du match), `note`.
+- Ligne qui commence par une minute (`12'`, `45+2'`) : événement, dans la 2e colonne pour l'équipe à domicile, la 3e pour l'extérieur. Mot-clé en tête : `but`, `pen`, `csc`, `raté` (penalty manqué), `jaune`, `2jaune`, `rouge`, `remp` (`sortant > entrant`), `blessure`, `var` ; ou un émoji (`:soccer:`, `:yellow_square:`…). Passeur entre parenthèses.
+- Autres lignes : statistiques `libellé | domicile | extérieur`, en barres face à face ; la meilleure valeur est en gras.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
