@@ -435,6 +435,7 @@
   }
 
   .fms-frise__comp {
+    font-size: 0.75em !important;
     position: sticky;
     left: 0;
     z-index: 2;
@@ -445,11 +446,10 @@
     padding: 0 0.6em 0 clamp(12px, 3.5cqw, 18px);
     background: var(--secondary);
     box-shadow: 0.6em 0 0.6em -0.3em var(--secondary);
-    font-size: 0.8em;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.15;
     color: var(--primary-high);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
 
     img {
       flex: none;
@@ -466,8 +466,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.15em;
-    min-height: 4em;
-    padding: 0.3em 0.1em;
+    min-height: 2.9em;
+    padding: 0.2em 0.1em;
     // rail de la compétition
     background: linear-gradient(transparent calc(50% - 0.06rem), var(--fv-ligne) calc(50% - 0.06rem), var(--fv-ligne) calc(50% + 0.06rem), transparent calc(50% + 0.06rem));
 
@@ -504,8 +504,8 @@
     // voyant : pastille colorée avec icône
     &.--n2 {
       --fr-c: var(--fv-accent);
-      width: 1.6em;
-      height: 1.6em;
+      width: 1.35em;
+      height: 1.35em;
       background: var(--fr-c);
       color: #fff;
       font-size: 0.85em;
@@ -521,8 +521,9 @@
 
     // titre : médaillon doré animé
     &.--n3 {
-      width: 2.3em;
-      height: 2.3em;
+      width: 1.8em;
+      height: 1.8em;
+      overflow: hidden;
       background: radial-gradient(circle at 35% 30%, #fff3c4, var(--fr-or) 45%, #a86f00);
       color: #5a3b00;
       font-size: 1em;
@@ -534,26 +535,16 @@
       // coupe contenue dans le médaillon, quelle que soit sa forme
       img {
         display: block;
-        width: 1.55em !important;
-        height: 1.55em !important;
-        max-width: 1.55em !important;
-        max-height: 1.55em !important;
+        width: 1.25em !important;
+        height: 1.25em !important;
+        max-width: 1.25em !important;
+        max-height: 1.25em !important;
         object-fit: contain;
         filter: drop-shadow(0 0.08em 0.12em rgba(0, 0, 0, 0.45));
       }
 
       i {
         font-size: 1.15em;
-      }
-
-      // onde au moment de l'apparition
-      &::before {
-        content: "";
-        position: absolute;
-        inset: -0.1em;
-        border: 0.12em solid var(--fr-or);
-        border-radius: 50%;
-        opacity: 0;
       }
     }
   }
@@ -562,8 +553,8 @@
     // peut déborder un peu sur les voisines : coupe seulement entre les mots
     width: max-content;
     max-width: 6em;
-    font-size: 0.62em;
-    line-height: 1.15;
+    font-size: 0.58em;
+    line-height: 1.1;
     text-align: center;
     color: var(--primary-medium);
     overflow-wrap: normal;
@@ -649,10 +640,6 @@
 
     .fms-frise__marq.--n3 {
       animation: fms-frise-lueur 2.6s ease-in-out calc(var(--i) * 0.07s + 0.9s) infinite;
-
-      &::before {
-        animation: fms-frise-onde 1.2s ease-out calc(var(--i) * 0.07s + 0.6s) 2;
-      }
     }
   }
 
