@@ -254,11 +254,21 @@ export function rendreMatch(bloc) {
   // --- en-tête
   if (d.competition || d.lieu || d.date) {
     const infos = creer("div", "fms-match__infos");
-    [d.competition, d.date, d.lieu].filter(Boolean).forEach((t) => {
-      const s = creer("span", "");
-      s.appendChild(texteAvecEmojis(t));
-      infos.appendChild(s);
-    });
+    // icônes neutres (couleur du texte) pour la date et le stade
+    const ICONES = {
+      date: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+      lieu: '<svg viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="9" rx="6.5" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="8" cy="9" rx="3" ry="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.5 9v1.6c0 2 2.9 3.6 6.5 3.6s6.5-1.6 6.5-3.6V9M3.5 5.6V2.5M12.5 5.6V2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    };
+    [["competition", d.competition], ["date", d.date], ["lieu", d.lieu]]
+      .filter(([, t]) => t)
+      .forEach(([cle, t]) => {
+        const s = creer("span", `fms-match__info --${cle}`);
+        if (ICONES[cle]) {
+          s.insertAdjacentHTML("afterbegin", ICONES[cle]);
+        }
+        s.appendChild(texteAvecEmojis(t));
+        infos.appendChild(s);
+      });
     racine.appendChild(infos);
   }
   const tete = creer("div", "fms-match__tete");
