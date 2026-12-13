@@ -154,14 +154,10 @@
         color-mix(in srgb, var(--primary) 3%, var(--secondary));
       box-shadow: 0 0 0 0.1rem rgba(245, 197, 66, 0.25), 0 0.4em 1.2em rgba(245, 197, 66, 0.15);
 
-      .fms-palmares__icone {
+      .fms-palmares__icone:not(.--trophee) {
         width: 4.2em;
         height: 4.2em;
-      }
-
-      .fms-palmares__icone.--trophee {
-        width: 5.4em;
-        height: 6.4em;
+        margin-block: 0.6em;
       }
     }
 
@@ -178,6 +174,8 @@
     place-items: center;
     width: 3.4em;
     height: 3.4em;
+    // même encombrement que les vraies coupes : les noms restent alignés
+    margin-block: 1em;
 
     // l'image remplit la zone de l'icône sans jamais en sortir
     img {
@@ -191,11 +189,14 @@
     }
 
     // vraie coupe (image du thème) : plus haute que large
+    // toutes les coupes à la même hauteur, posées sur la même ligne
     &.--trophee {
-      width: 4.6em;
+      width: 6em;
       height: 5.4em;
+      margin-block: 0;
 
       img {
+        object-position: 50% 100%;
         filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.45));
       }
     }
@@ -264,7 +265,7 @@
   .fms-palmares__legende {
     justify-content: flex-end;
     padding: 0 clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 14px);
-    margin-top: -0.3em;
+    margin-top: 0.4em;
   }
 
   // --- étroit : deux trophées par ligne

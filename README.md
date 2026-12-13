@@ -475,7 +475,31 @@ Distinctions individuelles
 ```
 
 - Ligne `icône Nom | années gagnées | finales perdues` : un trophée. L'icône est un emoji ou une image en début de ligne (coupe dorée par défaut).
-- Trophées reconnus : pour 47 compétitions (coupes d'Europe, coupes continentales, Coupe du monde, Euro, D1 et D2 des grands championnats européens et sud-américains, coupes nationales), le nom suffit à afficher la vraie coupe (`Ligue des champions`, `C1`, `Liga Portugal`, `Coupe du monde 2050`…). Une image envoyée par l'auteur reste prioritaire ; un emoji est remplacé. Images `assets/trophee_*.png` issues de Wikimedia Commons : auteurs et licences dans `CREDITS-TROPHEES.md`.
+- Trophées reconnus : le nom de la compétition suffit à afficher la vraie coupe (accents, majuscules et année ignorés : `Coupe du monde 2050` marche). Une image envoyée par l'auteur reste prioritaire ; un emoji est remplacé. Toutes les coupes ont la même hauteur. Images `assets/trophee_*.png` issues de Wikimedia Commons : auteurs et licences dans `CREDITS-TROPHEES.md`.
+
+  Périmètre couvert (47 compétitions) et noms reconnus :
+
+  | Zone | Compétitions (noms acceptés) |
+  |---|---|
+  | Coupes d'Europe (UEFA) | Ligue des champions (`Champions League`, `LDC`, `C1`), Europa League (`Ligue Europa`, `C3`, `Coupe UEFA`), Conference League (`Ligue Conférence`, `C4`), Supercoupe d'Europe (`Supercoupe de l'UEFA`), Euro (`Championnat d'Europe`), Ligue des nations |
+  | Monde (FIFA) | Coupe du monde (`Mondial`), Coupe du monde des clubs (`Mondial des clubs`), Coupe intercontinentale |
+  | Amérique du Sud (CONMEBOL) | Copa América, Recopa Sudamericana |
+  | Autres continents | Ligue des champions AFC, Ligue des champions CAF, Coupe des champions CONCACAF, Coupe d'Afrique des nations (`CAN`), Coupe d'Asie, Gold Cup |
+  | Angleterre | Premier League, Championship (D2), FA Cup, EFL Cup (`League Cup`, `Carabao Cup`), Community Shield |
+  | Espagne | Liga (`LaLiga`), Copa del Rey (`Coupe du Roi`), Supercoupe d'Espagne |
+  | Italie | Serie A (`Scudetto`), Coupe d'Italie (`Coppa Italia`), Supercoupe d'Italie |
+  | Allemagne | Bundesliga, 2. Bundesliga (D2), DFB-Pokal (`Coupe d'Allemagne`) |
+  | France | Ligue 1, Coupe de France, Coupe de la Ligue |
+  | Pays-Bas | Eredivisie, Coupe des Pays-Bas (`KNVB Beker`) |
+  | Portugal | Liga Portugal (`Primeira Liga`), Taça de Portugal (`Coupe du Portugal`), Taça da Liga |
+  | Belgique | Pro League (`Jupiler Pro League`, `Championnat de Belgique`) |
+  | Brésil | Brasileirão (`Campeonato Brasileiro`), Brasileirão Série B (D2) |
+  | Argentine | Liga Profesional (`Championnat d'Argentine`) |
+  | Uruguay | Championnat d'Uruguay (`Primera División Uruguay`) |
+  | Colombie | Primera A (`Liga BetPlay`), Primera B (D2, `Torneo BetPlay`) |
+  | Équateur | LigaPro (`Championnat d'Équateur`) |
+
+  Pas encore couverts (faute d'image libre) : Libertadores, Sudamericana, Serie B, Segunda División, Ligue 2, Liga Portugal 2, Eerste Divisie, Challenger Pro League, D1 et D2 tchèques et turques, D2 argentine, uruguayenne et équatorienne, Trophée des champions, Supercoupe d'Allemagne. Ces lignes gardent leur emoji ou la coupe dorée.
 - Années séparées par des virgules, en or ; finales perdues en argent (pointillés). Un simple nombre (`| 3`) donne le nombre de titres sans les années.
 - Ligne sans `|` : titre de section, avec son total. `!` devant le nom : trophée majeur, bordé d'or.
 - Attributs : `titre` (« Palmarès »), `nom`, `periode`. Le total de titres s'affiche dans l'en-tête.
