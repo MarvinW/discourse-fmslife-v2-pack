@@ -1,0 +1,311 @@
+// Module « joueur de la saison », construit par
+// javascripts/discourse/api-initializers/fms-joueursaison.js
+@if $module_joueursaison == "true" {
+
+  .d-wrap.fms-js-source > p,
+  .d-wrap.fms-js-source > ul,
+  .d-wrap.fms-js-source > ol,
+  .d-wrap.fms-js-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-js-source {
+    container: fmsjs / inline-size;
+  }
+
+  .fms-js {
+    --js-maillot: var(--fv-accent);
+    --js-texte: #fff;
+    --js-or: #eab308;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid color-mix(in srgb, var(--js-maillot) 50%, var(--fv-bord));
+    border-radius: 0.8em;
+    background:
+      radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--js-maillot) 18%, transparent), transparent 60%),
+      var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  // --- bandeau
+  .fms-js__bandeau {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: clamp(10px, 3cqw, 16px);
+    background: linear-gradient(110deg, color-mix(in srgb, var(--js-maillot) 62%, #000), color-mix(in srgb, var(--js-maillot) 22%, var(--fv-fond)));
+    color: #fff;
+  }
+
+  .fms-js__etoile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fde68a, var(--js-or));
+    color: #7c4a03;
+    box-shadow: 0 0.2em 0.8em rgba(0, 0, 0, 0.35);
+
+    svg {
+      width: 1.35em;
+      height: 1.35em;
+    }
+  }
+
+  .fms-js__bandeau-textes {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fms-js__titre {
+    font-size: clamp(17px, 4.6cqw, 26px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .fms-js__sous {
+    font-size: 0.82em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+  }
+
+  .fms-js__logos {
+    display: flex;
+    flex: none;
+    gap: 0.3em;
+
+    img {
+      width: clamp(32px, 8cqw, 46px) !important;
+      height: clamp(32px, 8cqw, 46px) !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.1em 0.3em rgba(0, 0, 0, 0.45));
+    }
+  }
+
+  // --- corps
+  .fms-js__corps {
+    display: grid;
+    grid-template-columns: clamp(110px, 25cqw, 170px) clamp(100px, 23cqw, 160px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(10px, 3cqw, 18px);
+    padding: clamp(12px, 3.5cqw, 20px) clamp(10px, 3cqw, 16px);
+  }
+
+  .fms-js__photo {
+    position: relative;
+    aspect-ratio: 5 / 6;
+    border: 0.15rem solid color-mix(in srgb, var(--js-maillot) 70%, transparent);
+    border-radius: 0.6em;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--js-maillot) 30%, var(--secondary)), color-mix(in srgb, var(--primary) 10%, var(--secondary)));
+    overflow: hidden;
+    box-shadow: 0 0.4em 1.4em rgba(0, 0, 0, 0.35);
+
+    img {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  .fms-js__initiales {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: clamp(30px, 8cqw, 52px);
+    font-weight: 900;
+    color: color-mix(in srgb, var(--primary) 55%, transparent);
+  }
+
+  .fms-js__note {
+    position: absolute;
+    top: 0.4em;
+    right: 0.4em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.2em 0.45em;
+    border-radius: 0.4em;
+    background: linear-gradient(135deg, #fde68a, var(--js-or));
+    color: #3b2503;
+    line-height: 1;
+    box-shadow: 0 0.15em 0.5em rgba(0, 0, 0, 0.35);
+
+    b {
+      font-size: 1.15em;
+      font-weight: 900;
+    }
+
+    small {
+      font-size: 0.55em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .fms-js__poste {
+    position: absolute;
+    left: 0.4em;
+    bottom: 0.4em;
+    padding: 0.05em 0.45em;
+    border-radius: 0.3em;
+    background: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    font-size: 0.75em;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+
+  // dos de maillot
+  .fms-js__dos {
+    display: grid;
+    place-items: center;
+
+    &.--image img {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-width: none;
+      border-radius: 0.5em;
+      filter: drop-shadow(0 0.4em 0.8em rgba(0, 0, 0, 0.4));
+    }
+  }
+
+  .fms-js__maillot-svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0.4em 0.7em rgba(0, 0, 0, 0.4));
+  }
+
+  .fms-js__tissu {
+    fill: var(--js-maillot);
+  }
+
+  .fms-js__col {
+    stroke: color-mix(in srgb, var(--js-maillot) 60%, #000);
+  }
+
+  .fms-js__dos-nom,
+  .fms-js__dos-numero {
+    fill: var(--js-texte);
+    font-family: "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    font-weight: 700;
+  }
+
+  .fms-js__dos-nom {
+    font-size: 19px;
+    letter-spacing: 1.5px;
+  }
+
+  .fms-js__dos-numero {
+    font-size: 104px;
+    letter-spacing: -3px;
+    paint-order: stroke;
+    stroke: color-mix(in srgb, var(--js-maillot) 55%, #000);
+    stroke-width: 3px;
+  }
+
+  // identité et statistiques
+  .fms-js__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    min-width: 0;
+  }
+
+  .fms-js__nom {
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+
+    b {
+      display: block;
+      font-size: clamp(20px, 5.4cqw, 32px);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+  }
+
+  .fms-js__prenom {
+    display: block;
+    font-size: clamp(14px, 3.4cqw, 18px);
+    font-style: italic;
+    color: var(--primary-medium);
+  }
+
+  .fms-js__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 5.6em), 1fr));
+    gap: 0.4em;
+  }
+
+  .fms-js__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15em;
+    padding: 0.45em 0.3em;
+    border: 0.08rem solid var(--fv-ligne);
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--js-maillot) 7%, var(--secondary));
+    text-align: center;
+
+    b {
+      font-size: 1.35em;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    > span {
+      font-size: 0.66em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-medium);
+    }
+
+    &.--emoji b img {
+      width: 1.3em !important;
+      height: 1.3em !important;
+    }
+  }
+
+  .fms-js__texte {
+    margin: 0 clamp(10px, 3cqw, 16px) clamp(12px, 3.5cqw, 16px);
+    padding: 0.6em 0.8em;
+    border-left: 0.25em solid var(--js-maillot);
+    border-radius: 0 0.4em 0.4em 0;
+    background: color-mix(in srgb, var(--primary) 4%, var(--secondary));
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  // --- étroit : photo et maillot côte à côte, statistiques dessous
+  @container fmsjs (max-width: 520px) {
+    .fms-js__corps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fms-js__dos {
+      padding: 0 6%;
+    }
+
+    .fms-js__info {
+      grid-column: 1 / -1;
+    }
+  }
+}

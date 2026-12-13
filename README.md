@@ -47,6 +47,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_chapitre` | `scss/chapitre.scss`, `javascripts/discourse/api-initializers/fms-chapitre.js`, `locales/` | en-tête de chapitre à partir de la balise `[wrap=chapitre]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_stats` | `scss/stats.scss`, `javascripts/discourse/api-initializers/fms-stats.js`, `locales/` | statistiques du récit à partir de la balise `[wrap=stats]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_historique` | `scss/historique.scss`, `javascripts/discourse/api-initializers/fms-historique.js`, `lib/fms-trophees.js`, `locales/` | historique d'une compétition à partir de la balise `[wrap=historique]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_joueursaison` | `scss/joueursaison.scss`, `javascripts/discourse/api-initializers/fms-joueursaison.js`, `locales/` | carte du joueur de la saison à partir de la balise `[wrap=joueursaison]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -641,6 +642,27 @@ Meilleurs buteurs | Buts | Matchs
 - La vraie coupe s'affiche dans l'en-tête si la compétition est reconnue (même liste que le palmarès, `lib/fms-trophees.js`).
 - Tableau d'honneur : titres par club, calculés (`honneur="non"` pour le masquer).
 - Attributs : `competition`, `club` (mis en avant ; plusieurs séparés par des virgules), `titre` (« Historique »).
+
+## Joueur de la saison (`module_joueursaison`)
+```text
+[wrap=joueursaison joueur="Afonso Moreira" numero="98" poste="AD" saison="2023/2024" club="Sporting Portugal B" couleur="#00965e"]
+![photo](upload://…)
+:sporting:
+Âge | 18
+Nationalité | :portugal:
+Apparitions | 15
+Buts | 3
+Passes | 4
+Note moyenne | 7,21
+Révélation de la saison, il a gagné sa place chez les pros.
+[/wrap]
+```
+
+- Première image : photo. Deuxième image (facultative) : ton dos de maillot maison ; sinon un dos est dessiné à la couleur `couleur`, avec le nom de famille (ou `nom`) et le `numero`.
+- Ligne d'emojis seuls : logo du club, dans le bandeau.
+- Lignes `libellé | valeur` : statistiques en tuiles (une valeur emoji, comme un drapeau, s'affiche en grand). Une ligne `Note` ou `Moyenne` devient un badge doré sur la photo.
+- Autres lignes : texte de présentation.
+- Attributs : `joueur`, `numero`, `nom` (nom au dos), `poste`, `saison`, `club`, `titre` (« Joueur de la saison » ; « Révélation de l'année »…), `couleur` (maillot, `#hex`), `texte` (couleur du nom et du numéro ; sinon blanc ou noir selon le maillot).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

@@ -85,3 +85,6 @@ fr:
   historique:
     bouton: "Insérer l'historique d'une compétition"
     exemple: "23/24 | Champion | Vice-champion | Troisième\n24/25 | Champion | Vice-champion | Troisième"
+  joueursaison:
+    bouton: "Insérer le joueur de la saison"
+    exemple: "Âge | 18\nNationalité | :portugal:\nApparitions | 15\nButs | 3\nPasses | 4\nNote moyenne | 7,21\nUne phrase pour présenter le joueur."
