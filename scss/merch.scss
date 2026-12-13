@@ -1,0 +1,280 @@
+// Module « merch » : maillots les plus vendus par saison, construit par
+// javascripts/discourse/api-initializers/fms-merch.js
+@if $module_merch == "true" {
+
+  @font-face {
+    font-family: "FMS La Liga";
+    src: url($police_laliga) format("truetype");
+    font-display: swap;
+  }
+
+  .d-wrap.fms-mc-source > p,
+  .d-wrap.fms-mc-source > ul,
+  .d-wrap.fms-mc-source > ol,
+  .d-wrap.fms-mc-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-mc-source {
+    container: fmsmc / inline-size;
+  }
+
+  .fms-mc {
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  .fms-mc__tete {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+    padding: clamp(12px, 3.5cqw, 18px);
+    background: linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-mc__surtitre {
+    font-size: 0.72em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--fv-accent) 55%, #fff);
+  }
+
+  .fms-mc__club {
+    font-size: clamp(19px, 5.2cqw, 28px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .fms-mc__saison {
+    padding: 0.8em clamp(10px, 3cqw, 16px) 0.9em;
+
+    & + & {
+      border-top: 0.1rem solid var(--fv-ligne);
+    }
+  }
+
+  .fms-mc__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em 0.6em;
+    margin-bottom: 0.7em;
+
+    b {
+      padding: 0.15em 0.55em;
+      border-radius: 0.35em;
+      background: var(--fv-accent);
+      color: #fff;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .fms-mc__total {
+    font-size: 0.85em;
+    color: var(--primary-medium);
+
+    strong {
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .fms-mc__grille {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .fms-mc__carte {
+    --medaille: var(--primary-medium);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+    min-width: 0;
+    margin: 0;
+    padding: 0.55em 0.45em 0.6em;
+    border: 0.08rem solid var(--fv-ligne);
+    border-radius: 0.55em;
+    background: color-mix(in srgb, var(--primary) 4%, var(--secondary));
+    text-align: center;
+
+    &.--rang1 {
+      --medaille: #f5b301;
+      border-color: color-mix(in srgb, #f5b301 55%, transparent);
+      background: color-mix(in srgb, #f5b301 8%, var(--secondary));
+    }
+
+    &.--rang2 {
+      --medaille: #c0c6cf;
+    }
+
+    &.--rang3 {
+      --medaille: #cd7f32;
+    }
+  }
+
+  .fms-mc__visuel {
+    position: relative;
+    width: 100%;
+
+    > img,
+    > a.lightbox {
+      display: block;
+      width: 100%;
+    }
+
+    a.lightbox .meta {
+      display: none !important;
+    }
+
+    img {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-width: none;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      border-radius: 0.45em;
+    }
+  }
+
+  // dos généré façon gabarit de flocage
+  .fms-mc__flocage {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2cqw;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    padding: 6% 4%;
+    border: 0.35em solid color-mix(in srgb, var(--primary) 8%, #161616);
+    border-radius: 0.45em;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)),
+      var(--mc1);
+    color: var(--mc2);
+    box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+    overflow: hidden;
+    font-family: "FMS La Liga", "La Liga 23 - 24", "Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+
+  .fms-mc__nom {
+    --l: 6;
+    font-size: min(17cqw, calc(160cqw / var(--l)));
+    letter-spacing: 0.04em;
+  }
+
+  .fms-mc__numero {
+    --c: 2;
+    font-size: min(84cqw, calc(165cqw / var(--c)));
+    letter-spacing: 0.03em;
+  }
+
+  .fms-mc__rang {
+    position: absolute;
+    top: -0.35em;
+    left: -0.35em;
+    display: grid;
+    place-items: center;
+    width: 1.75em;
+    height: 1.75em;
+    border: 0.12em solid var(--secondary);
+    border-radius: 50%;
+    background: var(--medaille);
+    color: #111;
+    font-size: 0.85em;
+    font-weight: 900;
+    box-shadow: 0 0.15em 0.4em rgba(0, 0, 0, 0.4);
+  }
+
+  .fms-mc__joueur {
+    margin-top: 0.2em;
+    font-size: 0.82em;
+    font-weight: 900;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+  }
+
+  .fms-mc__ventes {
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary-medium);
+
+    strong {
+      color: var(--primary);
+      font-size: 1.15em;
+    }
+  }
+
+  .fms-mc__barre {
+    display: block;
+    width: 85%;
+    height: 0.3em;
+    border-radius: 1em;
+    background: var(--fv-ligne);
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--medaille);
+    }
+  }
+
+  @container fmsmc (max-width: 540px) {
+    // le meilleur vendeur seul en haut, les suivants sur une rangée
+    .fms-mc__grille {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4em;
+    }
+
+    .fms-mc__carte.--rang1 {
+      grid-column: 1 / -1;
+
+      .fms-mc__visuel {
+        width: 40%;
+      }
+    }
+
+    .fms-mc__carte:not(.--rang1) {
+      padding: 0.45em 0.25em 0.5em;
+
+      .fms-mc__joueur {
+        font-size: 0.68em;
+      }
+
+      .fms-mc__ventes {
+        font-size: 0.68em;
+
+        small {
+          display: none;
+        }
+      }
+    }
+  }
+}

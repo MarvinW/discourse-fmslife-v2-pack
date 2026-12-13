@@ -97,3 +97,6 @@ fr:
   maillots:
     bouton: "Insérer la galerie des maillots"
     exemple: "2050/51 | adidas | Emirates\nDomicile | #1e3fd0 | #ffffff\nExtérieur | #ffffff | #1e3fd0 | manches"
+  merch:
+    bouton: "Insérer le top des ventes de maillots"
+    exemple: "2050/51\nPrénom Nom | 10 | 12 450\nPrénom Nom | 7 | 9 800"

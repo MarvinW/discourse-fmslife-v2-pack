@@ -51,6 +51,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_rivalite` | `scss/rivalite.scss`, `javascripts/discourse/api-initializers/fms-rivalite.js`, `locales/` | bilan face à un autre entraîneur à partir de la balise `[wrap=rivalite]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_affluence` | `scss/affluence.scss`, `javascripts/discourse/api-initializers/fms-affluence.js`, `locales/` | suivi des spectateurs saison par saison à partir de la balise `[wrap=affluence]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_maillots` | `scss/maillots.scss`, `javascripts/discourse/api-initializers/fms-maillots.js`, `locales/` | galerie des maillots par saison à partir de la balise `[wrap=maillots]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_merch` | `scss/merch.scss`, `javascripts/discourse/api-initializers/fms-merch.js`, `locales/` | maillots les plus vendus par saison à partir de la balise `[wrap=merch]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -750,6 +751,29 @@ Toujours présents sur un maillot généré : cadre, col rond, épaules et emman
 - Un emoji seul sur une ligne : blason (avant la première saison pour toutes, sinon pour cette saison). Sans blason : écusson aux initiales du club.
 - Une ligne de texte seule après un maillot : note sous ce maillot.
 - Attributs : `club`, `titre` (« Maillots »), `ordre="recent"` (dernière saison en premier).
+
+## Merch (`module_merch`)
+```text
+[wrap=merch club="Vianense" couleur="#1e3fd0"]
+2050/51
+Afonso Moreira | 98 | 12 450 | Afonso
+Rui Fernandes | 10 | 9 800
+Javi Corral | 7 | 7 150
+Tiago Rubio | 9 | 5 900
+Diego Imparato | 23 | 4 300
+Total | 52 000
+2051/52 | #ffffff | #1e3fd0
+Rui Fernandes | 10 | 15 200
+Javi Corral | 7 | 11 000 | Corral | ![dos maison](upload://…)
+[/wrap]
+```
+
+- Ligne de saison : `saison | [#couleur du maillot] | [#couleur du flocage]` (sinon les attributs `couleur` et `texte` ; flocage blanc ou noir selon la couleur).
+- Ligne de joueur : `joueur | numéro | ventes | [nom au dos] | [image]`. Classement automatique par ventes, 5 premiers (attribut `max`). Le nom au dos est le nom de famille par défaut.
+- Dos généré façon gabarit de flocage (police La Liga 23 - 24), ou ton dos maison si une image est sur la ligne.
+- `Total | nombre` : total des ventes de la saison, pour la part de chaque joueur (sinon la somme des lignes).
+- Nombres : `12 450`, `12.450`, `12450`, `12,4k`.
+- Attributs : `club`, `couleur`, `texte`, `titre` (« Top ventes maillots »), `ordre="recent"`, `max`.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
