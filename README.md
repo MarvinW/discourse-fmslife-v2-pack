@@ -31,6 +31,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_mercato` | `scss/mercato.scss`, `javascripts/discourse/api-initializers/fms-mercato.js`, `locales/` | arrivées, départs et bilan à partir de la balise `[wrap=mercato]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_match` | `scss/match.scss`, `javascripts/discourse/api-initializers/fms-match.js`, `locales/` | feuille de match détaillée à partir de la balise `[wrap=match]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_social` | `scss/social.scss`, `javascripts/discourse/api-initializers/fms-social.js`, `locales/` | faux posts de réseaux sociaux à partir de la balise `[wrap=social]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_inbox` | `scss/inbox.scss`, `javascripts/discourse/api-initializers/fms-inbox.js`, `locales/` | message de boîte de réception façon FM à partir de la balise `[wrap=inbox]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -250,6 +251,21 @@ Impossible…
 - Attributs : `nom`, `pseudo`, `avatar` (`:emoji:` ou adresse d'image ; sinon initiales colorées), `certifie` (`oui` bleu, `or` doré), `date`, `likes`, `partages`, `reponses`, `vues`, `couleur`.
 - `reseau=insta` : en-tête avec anneau de story, photo(s) carrées en carrousel, `likes` en « J'aime », légende, `reponses` en « Afficher les N commentaires », messages suivants en commentaires ; `lieu` sous le pseudo.
 - Un `---` collé sous une ligne en fait un titre en Markdown : le module le remet en texte suivi d'un séparateur.
+
+## Boîte de réception (`module_inbox`)
+```text
+[wrap=inbox type="board" de="Pedro Proença" role="Président" objet="Objectifs de la saison" date="1er juillet 2045" urgent=oui reponses="Accepter|Négocier|Refuser" choix="Accepter"]
+Bonjour,
+
+Le conseil attend **une qualification en Ligue des champions**.
+[/wrap]
+```
+
+- `type` : `board`, `staff`, `agent`, `joueur`, `medias`, `recrutement`, `medical`, `finances`, `supporters`, `federation` (couleur du liseré, icône, étiquette) ; un autre texte s'affiche tel quel.
+- `de`, `role`, `objet`, `date` ; `urgent=oui` ajoute une étiquette rouge.
+- Avatar : une image envoyée seule tout en haut du message, sinon `avatar=":emoji:"`, sinon les initiales.
+- Corps : Markdown libre.
+- `reponses="A|B|C"` : boutons de réponse façon FM ; `choix="B"` met en avant la réponse retenue (les autres s'estompent).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

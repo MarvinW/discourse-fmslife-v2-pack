@@ -32,3 +32,6 @@ fr:
   social:
     bouton: "Insérer un post de réseau social"
     exemple: "Texte du post avec #hashtag\n\n---\n\nSupporter (@pseudo) · 1 h\nUne réponse"
+  inbox:
+    bouton: "Insérer un message de boîte de réception"
+    exemple: "Bonjour,\n\nVotre message ici, avec **gras** et listes si besoin.\n\nCordialement"

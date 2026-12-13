@@ -114,8 +114,13 @@ module_social:
   default: true
   description: "Réseaux sociaux : balise [wrap=social] (faux tweet, fil, réponses, ou post façon Instagram avec reseau=insta), et bouton dans l'éditeur"
 
+module_inbox:
+  type: bool
+  default: true
+  description: "Boîte de réception : balise [wrap=inbox] (message du board, du staff, d'un agent… façon FM, avec boutons de réponse), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple » ni « hashtag » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match et Réseaux sociaux de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag » ni « envelope » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux et Boîte de réception de l'éditeur)"

@@ -32,3 +32,6 @@ en:
   social:
     bouton: "Insert a social media post"
     exemple: "Texte du post avec #hashtag\n\n---\n\nSupporter (@pseudo) · 1 h\nUne réponse"
+  inbox:
+    bouton: "Insert an inbox message"
+    exemple: "Bonjour,\n\nVotre message ici, avec **gras** et listes si besoin.\n\nCordialement"
