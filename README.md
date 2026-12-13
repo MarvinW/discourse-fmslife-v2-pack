@@ -4,7 +4,7 @@ C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens co
 
 ## Activer ou désactiver un module
 Dans Discourse : Admin → Personnaliser → Composants → **V2 FMSLife_Pack** → **Réglages**, puis cocher ou décocher `module_…`.
-Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique, le score, le classement, le calendrier, l'effectif et les récompenses).
+Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique, le score, le classement, le calendrier, l'effectif, les récompenses, la presse et la fiche joueur).
 
 | Réglage | Fichier(s) | Rôle | Ancien composant |
 |---|---|---|---|
@@ -26,6 +26,8 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_calendrier` | `scss/calendrier.scss`, `javascripts/discourse/api-initializers/fms-calendrier.js`, `locales/` | calendrier et résultats à partir de la balise `[wrap=calendrier]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_effectif` | `scss/effectif.scss`, `javascripts/discourse/api-initializers/fms-effectif.js`, `locales/` | liste d'effectif à partir de la balise `[wrap=effectif]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_recompenses` | `scss/recompenses.scss`, `javascripts/discourse/api-initializers/fms-recompenses.js`, `locales/` | podium et classement de récompenses à partir de la balise `[wrap=recompenses]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_presse` | `scss/presse.scss`, `javascripts/discourse/api-initializers/fms-presse.js`, `locales/` | article façon journal sportif à partir de la balise `[wrap=presse]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_joueur` | `scss/joueur.scss`, `javascripts/discourse/api-initializers/fms-joueur.js`, `locales/` | fiche joueur à partir de la balise `[wrap=joueur]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -149,5 +151,49 @@ BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 - `unite` s'ajoute après chaque valeur (buts, passes, pts…). `titre` accepte les émojis.
 - Les 3 premiers montent sur le podium (2e, 1er, 3e, avec médailles et marches), les suivants sont listés en dessous.
 
+## Presse (`module_presse`)
+```text
+[wrap=presse journal="lequipe" date="Samedi 13 décembre 2045" rubrique="Liga Portugal" auteur="Marc Dubois" legende="S.Mata a encore frappé."]
+![une](upload://…)
+# Mata, le roi du Minho
+**Le chapô, tout en gras, en un seul paragraphe.**
+
+Le texte de l'article, avec toute la mise en forme habituelle (citations, gras, liens…).
+[/wrap]
+```
+
+- `journal` : `lequipe`, `francefootball`, `marca`, `as`, `mundodeportivo`, `sport`, `gazzetta`, `corriere`, `tuttosport`, `bild`, `kicker`, `record`, `abola`, `ojogo`, `thesun` (les noms complets marchent aussi : « Gazzetta dello Sport »…). Un autre nom s'affiche tel quel avec un habillage neutre ; `couleur="#rrggbb"` change la couleur du bandeau.
+- Chaque journal a son habillage (couleur et police du bandeau, police du titre ; papier rose pour la Gazzetta) : couleurs et polices approchées, sans logo officiel.
+- La première image envoyée devient la grande photo (avec la rubrique en étiquette et la légende dessous) ; le premier titre `#` ou `##` devient le titre (ou `titre="…"`) ; un premier paragraphe tout en gras devient le chapô ; le reste forme le corps, avec lettrine, sur deux colonnes quand la place le permet.
+- `date`, `rubrique`, `auteur`, `legende` facultatifs.
+
+## Fiche joueur (`module_joueur`)
+```text
+[wrap=joueur nom="René Matthaei" numero="20"]
+![photo](upload://…) ![maillot](upload://…)
+Âge: 21
+Nationalité: :netherlands: :italy:
+Valeur: 4,6-6,4 M€
+Salaire: 159 000 €/m
+Contrat: 30 juin 2057
+Poste: AD
+Rôle: Ailier physique
+Niveau: 3
+Potentiel: 4
+:italy: 47/48 | | U18 | :bologna_fc: Bologna FC 1909 | 2 | 0 | 0
+:italy: 49/50 | :seriea: | PRO | :bologna_fc: Bologna FC 1909 | 1 | 0 | 0
+:czech_republic: 51/52 | :fortuna_liga: | PRO | FK Jablonec | 32 | 9 | 3 | !pret
+:netherlands: 49/53 | :uefa: | U21 | :netherlands: Pays-Bas | 5 | 1 | 3 | !selection
+[/wrap]
+```
+
+- `nom` : le dernier mot s'affiche en grand (ou `Prénom // Nom composé`) ; `numero` facultatif.
+- Une ou deux images seules sur une ligne : photos en haut de la fiche, recadrées en portrait.
+- Lignes `Clé: valeur` : infos en pastilles, dans l'ordre et avec les libellés de ton choix. `Nationalité` (drapeaux), `Poste` (pastille aux couleurs de l'effectif), `Rôle`, `Niveau` et `Potentiel` (étoiles 0 à 5, demi-étoiles) vont dans la bande profil.
+- Lignes avec `|` : parcours `saison | compétition | catégorie | club | matchs | buts | passes` (drapeau facultatif devant la saison, compétition vide possible). Catégories colorées : U18/U19 rouge, U20-U23 vert, PRO or, sélection bleu. `!pret` ajoute une étiquette « prêt », `!selection` (ou catégorie `A` / `SEL`) marque une ligne en sélection.
+- Totaux calculés en bas (clubs et sélection séparés s'il y a des lignes en sélection).
+
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
+
+Les étoiles de niveau et de potentiel (`.fv-etoiles`, `.fv-note`) sont aussi définies ici, partagées par l'effectif et la fiche joueur.
 Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`, et les couleurs de zone (`--zone`, classes `--zone-…`). Dans un bloc jelly, le cadre du bloc est masqué : seul celui du visuel reste. `--fv-ligne` (contour des lignes ordinaires) vaut la couleur du thème hors jelly et un gris neutre dans un jelly ; `--fv-moi` est le fond de la ligne de l'équipe du joueur. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.

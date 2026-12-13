@@ -17,3 +17,9 @@ fr:
   recompenses:
     bouton: "Insérer un podium / des récompenses"
     exemple: "Premier | :portugal: Club | 32\nDeuxième | Club | 27\nTroisième | Club | 25\nQuatrième | Club | 21"
+  presse:
+    bouton: "Insérer un article de presse"
+    exemple: "![une](upload)\n# Le gros titre\n**Le chapô en gras.**\n\nLe texte de l'article…"
+  joueur:
+    bouton: "Insérer une fiche joueur"
+    exemple: "Âge: 21\nNationalité: :france:\nValeur: 10 M€\nSalaire: 50 k€/m\nContrat: 30/06/2030\nPoste: MC\nRôle: Meneur de jeu\nNiveau: 3\nPotentiel: 4.5\n:france: 44/45 | | PRO | Club | 30 | 5 | 8"

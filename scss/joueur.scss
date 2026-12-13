@@ -1,0 +1,367 @@
+// Module « joueur » : fiche joueur dessinée par
+// javascripts/discourse/api-initializers/fms-joueur.js
+// Haut : photos + nom + infos en pastilles ; bande profil (poste, rôle,
+// étoiles .fv-etoiles de fms-visuels.scss) ; parcours avec totaux.
+@if $module_joueur == "true" {
+
+  .d-wrap.fms-joueur-source > p,
+  .d-wrap.fms-joueur-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-joueur-source {
+    container: fmsjoueur / inline-size;
+  }
+
+  .fms-joueur {
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.7em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  // --- haut
+  .fms-joueur__haut {
+    display: flex;
+    gap: 0.8em;
+    align-items: flex-start;
+  }
+
+  .fms-joueur__photos {
+    display: flex;
+    gap: 0.5em;
+    flex-shrink: 0;
+
+    .lightbox-wrapper,
+    .lightbox {
+      display: block;
+    }
+
+    .meta {
+      display: none;
+    }
+
+    // format portrait fixe, quelle que soit l'image envoyée
+    img {
+      display: block;
+      width: clamp(80px, 20cqw, 160px) !important;
+      height: auto !important;
+      max-width: none;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 0.1rem solid var(--fv-ligne);
+      border-radius: 0.6em;
+    }
+  }
+
+  .fms-joueur__droite {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .fms-joueur__identite {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.3em 0.6em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.6em;
+  }
+
+  .fms-joueur__numero {
+    flex-shrink: 0;
+    min-width: 1.6em;
+    padding: 0 0.2em;
+    border-radius: 0.3em;
+    background: var(--fv-accent);
+    color: var(--secondary);
+    font-weight: 900;
+    font-size: clamp(18px, 4.5cqw, 28px);
+    text-align: center;
+  }
+
+  .fms-joueur__nom {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.05;
+  }
+
+  .fms-joueur__prenom {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--primary-medium);
+  }
+
+  .fms-joueur__nomfamille {
+    font-size: clamp(20px, 5.5cqw, 34px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--fv-accent);
+    overflow-wrap: break-word;
+  }
+
+  // infos : libellé | valeur en pastilles
+  .fms-joueur__infos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3em;
+  }
+
+  .fms-joueur__cle,
+  .fms-joueur__valeur {
+    display: flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: 1.8em;
+    padding: 0.1em 0.6em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.5em;
+    box-sizing: border-box;
+  }
+
+  .fms-joueur__cle {
+    font-size: 0.8em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--fv-accent);
+  }
+
+  .fms-joueur__valeur {
+    justify-content: flex-end;
+    text-align: right;
+    font-weight: 600;
+    color: var(--primary);
+
+    img.emoji {
+      width: 1.4em !important;
+      height: 1.4em !important;
+    }
+
+    &.--large {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+  }
+
+  // --- profil
+  .fms-joueur__profil {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em 0.8em;
+    padding: 0.4em 0.6em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.6em;
+  }
+
+  .fms-joueur__poste {
+    &.--g { --poste: #f5c518; }
+    &.--d { --poste: #3b82f6; }
+    &.--m { --poste: #22c55e; }
+    &.--a { --poste: #ef4444; }
+    &.--b { --poste: #ec4899; }
+
+    padding: 0 0.5em;
+    border: 0.1rem solid var(--poste, var(--fv-ligne));
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--poste, var(--fv-ligne)) 25%, transparent);
+    font-weight: 800;
+    font-size: 0.85em;
+  }
+
+  .fms-joueur__role {
+    flex: 1;
+    min-width: 8em;
+    font-weight: 600;
+  }
+
+  .fms-joueur__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.1em;
+  }
+
+  .fms-joueur__note-libelle {
+    font-size: 0.65em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary-medium);
+  }
+
+  // --- parcours
+  .fms-joueur__parcours {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fms-joueur__ligne {
+    display: grid;
+    grid-template-columns: 1.6em 3.4em 1.8em 3.2em minmax(0, 1fr) 2.6em 2.6em 2.6em;
+    grid-template-areas: "nat saison comp cat club mj b pd";
+    align-items: center;
+    column-gap: 0.4em;
+    min-height: 2.2em;
+    padding: 0.2em 0.5em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.6em;
+    box-sizing: border-box;
+
+    &:not(.--entete):not(.--total):hover {
+      background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    }
+
+    &.--selection {
+      border-left: 0.35em solid #3b82f6;
+    }
+
+    &.--entete {
+      min-height: 0;
+      border-color: transparent;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--primary-medium);
+    }
+
+    &.--total {
+      grid-template-areas: "lib lib lib lib lib mj b pd";
+      border-color: var(--fv-accent);
+      font-weight: 800;
+    }
+  }
+
+  .fms-joueur__nat { grid-area: nat; }
+  .fms-joueur__saison { grid-area: saison; font-weight: 700; text-align: center; }
+  .fms-joueur__comp { grid-area: comp; }
+  .fms-joueur__cat { grid-area: cat; }
+  .fms-joueur__club { grid-area: club; }
+  .fms-joueur__libelle { grid-area: lib; text-transform: uppercase; font-size: 0.85em; }
+  .fms-joueur__stat.--mj { grid-area: mj; }
+  .fms-joueur__stat.--b { grid-area: b; }
+  .fms-joueur__stat.--pd { grid-area: pd; }
+
+  .fms-joueur__nat,
+  .fms-joueur__comp {
+    display: flex;
+    justify-content: center;
+    font-size: 0.75em;
+
+    img,
+    img.emoji {
+      width: 1.6em !important;
+      height: 1.6em !important;
+      object-fit: contain;
+    }
+  }
+
+  .fms-joueur__cat {
+    justify-self: center;
+    padding: 0 0.3em;
+    border-radius: 0.35em;
+    font-size: 0.7em;
+    font-weight: 800;
+    color: var(--cat, var(--primary-medium));
+    border: 0.1rem solid var(--cat, transparent);
+
+    &.--jeune { --cat: #f87171; }
+    &.--espoir { --cat: #22c55e; }
+    &.--pro { --cat: #f5a524; }
+    &.--selection { --cat: #60a5fa; }
+    &.--autre { --cat: var(--fv-ligne); }
+
+    &:empty {
+      border: none;
+    }
+  }
+
+  .fms-joueur__club {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+
+    img,
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.3em !important;
+      height: 1.3em !important;
+      object-fit: contain;
+    }
+
+    > span:not(.fms-joueur__pret) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .fms-joueur__pret {
+    flex-shrink: 0;
+    padding: 0 0.3em;
+    border: 0.1rem dashed var(--primary-medium);
+    border-radius: 0.3em;
+    font-size: 0.7em;
+    color: var(--primary-medium);
+  }
+
+  .fms-joueur__stat {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // mobile : photos au-dessus, parcours sur deux lignes
+  @container fmsjoueur (max-width: 520px) {
+    .fms-joueur__haut {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .fms-joueur__photos {
+      justify-content: center;
+
+      img {
+        width: clamp(90px, 38cqw, 170px) !important;
+      }
+    }
+
+    .fms-joueur__ligne {
+      grid-template-columns: 1.6em 3.4em minmax(0, 1fr) 2.3em 2.3em 2.3em;
+      column-gap: 0.3em;
+      grid-template-areas:
+        "nat saison club mj b pd"
+        "comp cat club mj b pd";
+      row-gap: 0.1em;
+
+      &.--entete {
+        grid-template-areas: "nat saison club mj b pd";
+      }
+
+      &.--total {
+        grid-template-areas: "lib lib lib mj b pd";
+      }
+    }
+
+    .fms-joueur__cat {
+      justify-self: center;
+    }
+
+    // nom du club sur deux lignes plutôt que coupé
+    .fms-joueur__club > span:not(.fms-joueur__pret) {
+      white-space: normal;
+      line-height: 1.15;
+    }
+  }
+}

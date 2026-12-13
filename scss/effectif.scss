@@ -23,15 +23,6 @@
     &.--b { --poste: #ec4899; }
   }
 
-  // couleurs des notes
-  .fms-effectif__etoiles {
-    &.--neutre { --etoile: #8a8f98; }
-    &.--bronze { --etoile: #cd7f32; }
-    &.--argent { --etoile: #c9d1db; }
-    &.--or { --etoile: #f5c542; }
-    &.--diamant { --etoile: #7fe7ff; }
-  }
-
   .fms-effectif {
     max-width: 760px;
     margin: 0.8em auto;
@@ -247,24 +238,6 @@
   .fms-effectif__etoiles {
     justify-self: center;
     white-space: nowrap;
-  }
-
-  // 5 étoiles remplies jusqu'à --pct (demi-étoiles comprises)
-  .fms-effectif__note {
-    font-size: 1em;
-    letter-spacing: -0.04em;
-    background: linear-gradient(
-      90deg,
-      var(--etoile) var(--pct),
-      color-mix(in srgb, var(--primary) 18%, transparent) var(--pct)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    .--diamant & {
-      filter: drop-shadow(0 0 0.25em color-mix(in srgb, #7fe7ff 60%, transparent));
-    }
   }
 
   .fms-effectif__pied {

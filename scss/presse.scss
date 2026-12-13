@@ -1,0 +1,357 @@
+// Module « presse » : article façon journal sportif, dessiné par
+// javascripts/discourse/api-initializers/fms-presse.js
+// Chaque journal a son habillage (variables --pr-*) : couleur et police du
+// bandeau, police du titre, papier. Couleurs du cadre : scss/fms-visuels.scss.
+@if $module_presse == "true" {
+
+  $pr-serif: Georgia, "Times New Roman", Times, serif;
+  $pr-massif: Impact, "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  $pr-sans: "Helvetica Neue", Arial, sans-serif;
+
+  .d-wrap.fms-presse-source {
+    container: fmspresse / inline-size;
+  }
+
+  .fms-presse {
+    // habillage neutre (journal inconnu)
+    --pr-bandeau: var(--fv-accent);
+    --pr-encre: var(--secondary);
+    --pr-police: #{$pr-serif};
+    --pr-style: normal;
+    --pr-casse: none;
+    --pr-titre: #{$pr-serif};
+    --pr-titre-casse: none;
+    --pr-accent: var(--pr-bandeau);
+    --pr-papier: var(--secondary);
+    --pr-texte: var(--primary);
+    --pr-doux: var(--primary-medium);
+
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    overflow: hidden;
+    background: var(--pr-papier);
+    color: var(--pr-texte);
+
+    // habillages des journaux (couleurs et polices approchées)
+    &.--lequipe {
+      --pr-bandeau: #d6001c;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-sans};
+      --pr-style: italic;
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    &.--francefootball {
+      --pr-bandeau: #0d2a5c;
+      --pr-encre: #fff;
+      --pr-accent: #e5ba41;
+      --pr-titre: #{$pr-serif};
+    }
+
+    &.--marca {
+      --pr-bandeau: #e2001a;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-massif};
+      --pr-style: italic;
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    &.--as {
+      --pr-bandeau: #fff;
+      --pr-encre: #d0021b;
+      --pr-accent: #d0021b;
+      --pr-police: #{$pr-massif};
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    &.--mundodeportivo {
+      --pr-bandeau: #00428a;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-sans};
+      --pr-titre: #{$pr-sans};
+    }
+
+    &.--sport {
+      --pr-bandeau: #e30613;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-massif};
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    // la Gazzetta : papier rose, encre noire
+    &.--gazzetta {
+      --pr-bandeau: #f7c9d9;
+      --pr-encre: #111;
+      --pr-accent: #c2185b;
+      --pr-police: #{$pr-serif};
+      --pr-titre: #{$pr-serif};
+      --pr-papier: #fbe3ec;
+      --pr-texte: #1a1a1a;
+      --pr-doux: #5c4650;
+    }
+
+    &.--corriere {
+      --pr-bandeau: #c8102e;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-serif};
+      --pr-style: italic;
+      --pr-titre: #{$pr-serif};
+    }
+
+    &.--tuttosport {
+      --pr-bandeau: #00843d;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-massif};
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    // Bild : tabloïd, logo carré rouge, gros titres
+    &.--bild {
+      --pr-bandeau: #fff;
+      --pr-encre: #fff;
+      --pr-accent: #dd0000;
+      --pr-police: #{$pr-sans};
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    &.--kicker {
+      --pr-bandeau: #fff;
+      --pr-encre: #e3000f;
+      --pr-police: #{$pr-sans};
+      --pr-style: italic;
+      --pr-titre: #{$pr-sans};
+    }
+
+    &.--record {
+      --pr-bandeau: #e2001a;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-massif};
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+
+    &.--abola {
+      --pr-bandeau: #fff;
+      --pr-encre: #c8102e;
+      --pr-police: #{$pr-massif};
+      --pr-titre: #{$pr-massif};
+    }
+
+    &.--ojogo {
+      --pr-bandeau: #004b93;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-massif};
+      --pr-titre: #{$pr-massif};
+    }
+
+    &.--thesun {
+      --pr-bandeau: #e5131d;
+      --pr-encre: #fff;
+      --pr-police: #{$pr-serif};
+      --pr-style: italic;
+      --pr-titre: #{$pr-massif};
+      --pr-titre-casse: uppercase;
+    }
+  }
+
+  .fms-presse__tete {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2em 1em;
+    padding: 0.35em 0.8em;
+    background: var(--pr-bandeau);
+    border-bottom: 0.2em solid var(--pr-accent);
+  }
+
+  .fms-presse__journal {
+    font-family: var(--pr-police);
+    font-style: var(--pr-style);
+    font-weight: 900;
+    font-size: clamp(22px, 6cqw, 40px);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--pr-encre);
+
+    // Bild : le logo est un carré rouge
+    .--bild & {
+      padding: 0.05em 0.25em;
+      background: #dd0000;
+    }
+  }
+
+  .fms-presse__date {
+    font-family: $pr-sans;
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pr-encre);
+    opacity: 0.85;
+
+    .--bild & {
+      color: #111;
+    }
+  }
+
+  .fms-presse__image {
+    position: relative;
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-height: 460px;
+      object-fit: cover;
+    }
+
+    .lightbox-wrapper,
+    .lightbox {
+      display: block;
+    }
+
+    .meta {
+      display: none;
+    }
+
+    figcaption {
+      padding: 0.3em 0.8em;
+      font-family: $pr-sans;
+      font-size: 0.78em;
+      font-style: italic;
+      color: var(--pr-doux);
+    }
+  }
+
+  // rubrique : étiquette sur la photo
+  .fms-presse__rubrique {
+    position: absolute;
+    top: 0.7em;
+    left: 0.7em;
+    padding: 0.1em 0.6em;
+    background: var(--pr-accent);
+    color: #fff;
+    font-family: $pr-sans;
+    font-size: 0.8em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    .--as &,
+    .--kicker &,
+    .--abola & {
+      background: var(--pr-encre);
+    }
+
+    &.--seule {
+      position: static;
+      display: inline-block;
+      margin: 0.8em 0.8em 0;
+    }
+  }
+
+  .fms-presse__titre {
+    margin: 0.4em 0.6em 0.2em;
+    font-family: var(--pr-titre);
+    text-transform: var(--pr-titre-casse);
+    font-weight: 900;
+    font-size: clamp(22px, 6.5cqw, 42px);
+    line-height: 1.08;
+    color: var(--pr-texte);
+
+    img.emoji {
+      width: 1em !important;
+      height: 1em !important;
+    }
+
+    // ancre de titre ajoutée par Discourse
+    .anchor {
+      display: none;
+    }
+  }
+
+  .fms-presse__chapo {
+    margin: 0.3em 0.8em 0.5em;
+    font-family: $pr-sans;
+    font-weight: 700;
+    font-size: 1.05em;
+    line-height: 1.4;
+    color: var(--pr-texte);
+  }
+
+  .fms-presse__auteur {
+    margin: 0 0.8em 0.6em;
+    font-family: $pr-sans;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pr-accent);
+
+    .--as &,
+    .--kicker &,
+    .--abola & {
+      color: var(--pr-encre);
+    }
+  }
+
+  .fms-presse__corps {
+    margin: 0 0.8em 0.8em;
+    padding-top: 0.6em;
+    border-top: 0.1rem solid color-mix(in srgb, var(--pr-texte) 20%, transparent);
+    font-family: $pr-serif;
+    line-height: 1.55;
+    color: var(--pr-texte);
+
+    > p:first-child::first-letter {
+      float: left;
+      margin: 0.05em 0.1em 0 0;
+      font-size: 3.1em;
+      font-weight: 900;
+      line-height: 0.85;
+      color: var(--pr-accent);
+
+      .--as &,
+      .--kicker &,
+      .--abola & {
+        color: var(--pr-encre);
+      }
+    }
+
+    a {
+      color: var(--pr-accent);
+    }
+
+    blockquote {
+      border-left-color: var(--pr-accent);
+      background: color-mix(in srgb, var(--pr-texte) 6%, transparent);
+    }
+  }
+
+  // assez large : corps sur deux colonnes
+  @container fmspresse (min-width: 600px) {
+    .fms-presse__corps {
+      column-count: 2;
+      column-gap: 1.6em;
+      column-rule: 0.1rem solid color-mix(in srgb, var(--pr-texte) 15%, transparent);
+
+      > * {
+        break-inside: avoid;
+      }
+
+      > :first-child {
+        margin-top: 0;
+      }
+    }
+  }
+}

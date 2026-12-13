@@ -89,8 +89,18 @@ module_recompenses:
   default: true
   description: "Récompenses : balise [wrap=recompenses] (podium or/argent/bronze avec photos, puis classement), et bouton dans l'éditeur"
 
+module_presse:
+  type: bool
+  default: true
+  description: "Presse : balise [wrap=presse] (article façon L'Équipe, Marca, Gazzetta, Bild, Record… avec grande photo), et bouton dans l'éditeur"
+
+module_joueur:
+  type: bool
+  default: true
+  description: "Fiche joueur : balise [wrap=joueur] (photos, infos, poste, étoiles, parcours avec totaux), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users » ni « medal » : boutons Compo tactique, Score, Classement, Calendrier, Effectif et Récompenses de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper » ni « id-card » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse et Fiche joueur de l'éditeur)"

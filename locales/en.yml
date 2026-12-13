@@ -17,3 +17,9 @@ en:
   recompenses:
     bouton: "Insert a podium / awards"
     exemple: "First | Club | 32\nSecond | Club | 27\nThird | Club | 25\nFourth | Club | 21"
+  presse:
+    bouton: "Insert a press article"
+    exemple: "![front](upload)\n# The headline\n**The standfirst in bold.**\n\nThe article text…"
+  joueur:
+    bouton: "Insert a player profile"
+    exemple: "Âge: 21\nNationalité: :england:\nValeur: €10M\nSalaire: €50k/m\nContrat: 30/06/2030\nPoste: MC\nRôle: Playmaker\nNiveau: 3\nPotentiel: 4.5\n:england: 44/45 | | PRO | Club | 30 | 5 | 8"

@@ -1,4 +1,4 @@
-// Couleurs communes aux visuels du pack (compo tactique, score, classement, calendrier, effectif, récompenses) : élément racine
+// Couleurs communes aux visuels du pack (compo tactique, score, classement, calendrier, effectif, récompenses, presse, fiche joueur) : élément racine
 // de classe .fms-visuel. Trois variables :
 //  --fv-accent : pastilles, contours vifs, numéros (2e couleur du thème)
 //  --fv-fond   : remplissages (couleur principale du thème)
@@ -15,7 +15,7 @@
   --fv-moi: color-mix(in srgb, #{$c} 28%, transparent);
 }
 
-@if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" or $module_effectif == "true" or $module_recompenses == "true" {
+@if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" or $module_effectif == "true" or $module_recompenses == "true" or $module_presse == "true" or $module_joueur == "true" {
   // couleurs des zones / enjeux (classement, calendrier) : variable --zone
   .fms-visuel {
     .--zone-champion { --zone: var(--grootOr, #e5ba41); }
@@ -101,5 +101,33 @@
   .jelly_noir .fms-visuel {
     --fv-accent: #d0d0d0;
     --fv-bord: #d0d0d0;
+  }
+
+  // étoiles de 0 à 5 (demi-étoiles) partagées par l'effectif et la fiche joueur :
+  // <span class="fv-etoiles --or"><span class="fv-note" style="--pct: 80%">★★★★★</span></span>
+  .fv-etoiles {
+    white-space: nowrap;
+
+    &.--neutre { --etoile: #8a8f98; }
+    &.--bronze { --etoile: #cd7f32; }
+    &.--argent { --etoile: #c9d1db; }
+    &.--or { --etoile: #f5c542; }
+    &.--diamant { --etoile: #7fe7ff; }
+  }
+
+  .fv-note {
+    letter-spacing: -0.04em;
+    background: linear-gradient(
+      90deg,
+      var(--etoile) var(--pct),
+      color-mix(in srgb, var(--primary) 18%, transparent) var(--pct)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    .--diamant > & {
+      filter: drop-shadow(0 0 0.25em color-mix(in srgb, #7fe7ff 60%, transparent));
+    }
   }
 }

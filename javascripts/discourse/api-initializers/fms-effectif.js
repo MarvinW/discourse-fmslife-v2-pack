@@ -144,13 +144,13 @@ function rang(v) {
 }
 
 function etoiles(v, classe) {
-  const el = creer("span", `fms-effectif__etoiles ${classe}`);
+  const el = creer("span", `fms-effectif__etoiles fv-etoiles ${classe}`);
   if (v === null) {
     return el;
   }
   el.classList.add(`--${rang(v)}`);
   el.title = `${String(v).replace(".", ",")} / 5`;
-  const s = creer("span", "fms-effectif__note", "★★★★★");
+  const s = creer("span", "fv-note", "★★★★★");
   s.style.setProperty("--pct", `${(v / 5) * 100}%`);
   el.appendChild(s);
   return el;
