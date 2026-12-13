@@ -321,6 +321,21 @@ export function rendreJoueur(bloc) {
   haut.appendChild(droite);
   racine.appendChild(haut);
 
+  // photos à la hauteur du bloc de droite (nom + infos), dans leurs propres
+  // proportions : le tableau prend la largeur restante. Seuil de 2 px pour
+  // éviter les allers-retours si le tableau change de hauteur en rétrécissant.
+  const cadrePhotos = haut.querySelector(".fms-joueur__photos");
+  if (cadrePhotos && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => {
+      const h = Math.round(droite.getBoundingClientRect().height);
+      const avant = Number(cadrePhotos.dataset.h || 0);
+      if (h > 0 && Math.abs(h - avant) > 2) {
+        cadrePhotos.dataset.h = h;
+        cadrePhotos.style.setProperty("--fj-h", `${h}px`);
+      }
+    }).observe(droite);
+  }
+
   // --- profil : poste, rôle, niveau, potentiel
   if (Object.keys(profil).length) {
     const bande = creer("div", "fms-joueur__profil");
