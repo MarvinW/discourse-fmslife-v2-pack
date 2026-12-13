@@ -86,8 +86,12 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 
 - Une ligne par équipe, dans l'ordre : `logo nom | J G N P Bm Be`. Différence de buts et points (3/1/0) calculés ; un 7e nombre remplace les points (pénalité…).
 - `*` devant le nom : équipe mise en avant (couleurs du thème ou du jelly).
-- `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. Championnats connus (formats 2025-2026) : ligue1, ligue2, premierleague, championship, leagueone, leaguetwo, liga, liga2, seriea, serieb, bundesliga, bundesliga2, ligaportugal, ligaportugal2, eredivisie, superlig, jupilerproleague, premiership (Écosse). Majuscules, accents et espaces ignorés ; quelques alias (l1, pl, primeira liga…). Liste `CHAMPIONNATS` dans `fms-classement.js`.
-- `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
+- `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, Copa Libertadores, Copa Sudamericana, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. 56 championnats (formats 2025-2026, phase régulière ; approximatif pour les ligues à play-offs) :
+  - Europe D1 : ligue1, premierleague, liga, seriea, bundesliga, ligaportugal, eredivisie, jupilerproleague, premiership (Écosse), superlig, superleaguesuisse, bundesligaautriche, superligadanemark, eliteserien, allsvenskan, ekstraklasa, chanceliga, superleaguegrece, hnl, superligaserbie, superligaroumanie, upl, rpl ;
+  - Europe D2 : ligue2, championship, leagueone, leaguetwo, liga2, serieb, bundesliga2, ligaportugal2, eerstedivisie, challengerproleague, scottishchampionship, tff1lig, challengeleague, 2ligaautriche, 1divisiondanemark, obosligaen, superettan, 1ligapologne ;
+  - Amérique du Sud : brasileirao, brasileiraob, ligaprofesional (tableau annuel), primeranacional (par groupe), primerachili, primerabchili, ligabetplay, torneobetplay, primerauruguay, segundauruguay, ligapro, ligaprob, liga1perou, liga2perou, primeraparaguay.
+  Majuscules, accents et espaces ignorés ; alias par pays (bresil, argentine, suisse, chili2…). Liste `CHAMPIONNATS` dans `fms-classement.js`.
+- `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, lib, sud, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
 - `debut=15` : rang de la première ligne, pour un extrait (bas de tableau).
 - Les lignes d'une zone ont leur contour et leur liseré à la couleur de la zone.
 - Sur mobile, seules les colonnes J, Diff et Pts restent.
@@ -106,7 +110,8 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - `@` devant l'adversaire : match à l'extérieur (EXT), sinon à domicile (DOM).
 - Score de ton point de vue (tes buts d'abord) : victoire en vert, nul en jaune (#FFB600), défaite en rouge. `tab 4-3` départage un nul ; `ap` affiche « a.p. ».
 - Score non numérique (`21h00`, `reporté`) ou absent : match à venir (pointillés).
-- Enjeu : contour de la ligne à la couleur de la zone (mêmes couleurs que le classement). Coupes d'Europe reconnues seules (nom ou émoji contenant champions / europa / conférence) ; sinon un marqueur n'importe où dans la ligne : `!titre` (trophée à la place du logo), `!montee`, `!barrage`, `!descente`, `!ldc`, `!europa`, `!conference`.
+- Enjeu : contour de la ligne à la couleur de la zone (mêmes couleurs que le classement). Coupes d'Europe reconnues seules (nom ou émoji contenant champions / europa / conférence) ; sinon un marqueur n'importe où dans la ligne : `!titre` (trophée à la place du logo), `!montee`, `!barrage`, `!descente`, `!ldc`, `!europa`, `!conference`, `!libertadores`, `!sudamericana` (Libertadores et Sudamericana aussi reconnues seules).
+- Le score est centré verticalement sur toute la hauteur de la ligne.
 - Bilan en bas (V, N, D, buts) dès qu'un match est joué ; `bilan=non` pour le masquer. `titre` et `equipe` facultatifs.
 - Sur mobile, chaque match devient une petite carte.
 

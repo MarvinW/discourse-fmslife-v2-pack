@@ -10,100 +10,120 @@
 //    un 7e nombre remplace les points calculés (pénalité, bonus…)
 //  - « * » devant le nom met l'équipe en surbrillance
 // Paramètres facultatifs :
-//  - championnat : colore seul les places (titre, Europe, montée, barrages, relégation)
+//  - championnat : colore seul les places (titre, Europe, Libertadores, Sudamericana,
+//    montée, barrages, relégation) ; liste CHAMPIONNATS ci-dessous
 //  - zones="1:champion, 2-4:ldc, 18-20:relegation" : remplace ou complète les zones
 //  - debut=8 : rang de la première ligne (extrait de classement)
 //  - titre : texte de la pastille
 
 import { apiInitializer } from "discourse/lib/api";
 
-// Types de zones : libellé de la légende (couleurs dans scss/classement.scss)
+// Types de zones : libellé de la légende (couleurs dans scss/fms-visuels.scss)
 const ZONES = {
   champion: "Champion",
   ldc: "Ligue des champions",
   le: "Ligue Europa",
   lec: "Ligue Conférence",
+  lib: "Copa Libertadores",
+  sud: "Copa Sudamericana",
   montee: "Montée",
   "barrage-montee": "Barrages d'accession",
   barrage: "Barrage de relégation",
   relegation: "Relégation",
 };
 
-// Formats des championnats (saison 2025-2026). Une sauvegarde FM peut différer
-// (coefficient UEFA, coupes nationales) : le paramètre zones= permet d'ajuster.
+// Formats des championnats (saison 2025-2026, phase régulière). Une sauvegarde FM
+// peut différer (coefficient UEFA, vainqueur de coupe, play-offs) : le paramètre
+// zones= permet d'ajuster. Clé = nom simplifié (minuscules, sans accent ni espace).
 const CHAMPIONNATS = {
-  ligue1: {
-    nom: "Ligue 1",
-    zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 16:barrage, 17-18:relegation",
-  },
-  ligue2: {
-    nom: "Ligue 2",
-    zones: "1-2:montee, 3-5:barrage-montee, 16:barrage, 17-18:relegation",
-  },
-  premierleague: {
-    nom: "Premier League",
-    zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 18-20:relegation",
-  },
-  championship: {
-    nom: "Championship",
-    zones: "1-2:montee, 3-6:barrage-montee, 22-24:relegation",
-  },
-  leagueone: {
-    nom: "League One",
-    zones: "1-2:montee, 3-6:barrage-montee, 21-24:relegation",
-  },
-  leaguetwo: {
-    nom: "League Two",
-    zones: "1-3:montee, 4-7:barrage-montee, 23-24:relegation",
-  },
-  liga: {
-    nom: "LaLiga",
-    zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 18-20:relegation",
-  },
-  liga2: {
-    nom: "LaLiga 2",
-    zones: "1-2:montee, 3-6:barrage-montee, 19-22:relegation",
-  },
-  seriea: {
-    nom: "Serie A",
-    zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 18-20:relegation",
-  },
-  serieb: {
-    nom: "Serie B",
-    zones: "1-2:montee, 3-8:barrage-montee, 16-17:barrage, 18-20:relegation",
-  },
-  bundesliga: {
-    nom: "Bundesliga",
-    zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 16:barrage, 17-18:relegation",
-  },
-  bundesliga2: {
-    nom: "2. Bundesliga",
-    zones: "1-2:montee, 3:barrage-montee, 16:barrage, 17-18:relegation",
-  },
-  ligaportugal: {
-    nom: "Liga Portugal",
-    zones: "1:champion, 2:ldc, 3-4:le, 5:lec, 16:barrage, 17-18:relegation",
-  },
-  ligaportugal2: {
-    nom: "Liga Portugal 2",
-    zones: "1-2:montee, 3:barrage-montee, 16:barrage, 17-18:relegation",
-  },
-  eredivisie: {
-    nom: "Eredivisie",
-    zones: "1:champion, 2:ldc, 3:le, 4:lec, 16:barrage, 17-18:relegation",
-  },
-  superlig: {
-    nom: "Süper Lig",
-    zones: "1:champion, 2:ldc, 3:le, 4:lec, 16-18:relegation",
-  },
-  jupilerproleague: {
-    nom: "Jupiler Pro League",
-    zones: "1:champion, 2:ldc, 3:le, 4:lec, 15-16:relegation",
-  },
-  premiership: {
-    nom: "Scottish Premiership",
-    zones: "1:champion, 2:ldc, 3:le, 4:lec, 11:barrage, 12:relegation",
-  },
+  // France
+  ligue1: { nom: "Ligue 1", zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 16:barrage, 17-18:relegation" },
+  ligue2: { nom: "Ligue 2", zones: "1-2:montee, 3-5:barrage-montee, 16:barrage, 17-18:relegation" },
+  // Angleterre
+  premierleague: { nom: "Premier League", zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 18-20:relegation" },
+  championship: { nom: "Championship", zones: "1-2:montee, 3-6:barrage-montee, 22-24:relegation" },
+  leagueone: { nom: "League One", zones: "1-2:montee, 3-6:barrage-montee, 21-24:relegation" },
+  leaguetwo: { nom: "League Two", zones: "1-3:montee, 4-7:barrage-montee, 23-24:relegation" },
+  // Espagne
+  liga: { nom: "LaLiga", zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 18-20:relegation" },
+  liga2: { nom: "LaLiga 2", zones: "1-2:montee, 3-6:barrage-montee, 19-22:relegation" },
+  // Italie
+  seriea: { nom: "Serie A", zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 18-20:relegation" },
+  serieb: { nom: "Serie B", zones: "1-2:montee, 3-8:barrage-montee, 16-17:barrage, 18-20:relegation" },
+  // Allemagne
+  bundesliga: { nom: "Bundesliga", zones: "1:champion, 2-4:ldc, 5:le, 6:lec, 16:barrage, 17-18:relegation" },
+  bundesliga2: { nom: "2. Bundesliga", zones: "1-2:montee, 3:barrage-montee, 16:barrage, 17-18:relegation" },
+  // Portugal
+  ligaportugal: { nom: "Liga Portugal", zones: "1:champion, 2:ldc, 3-4:le, 5:lec, 16:barrage, 17-18:relegation" },
+  ligaportugal2: { nom: "Liga Portugal 2", zones: "1-2:montee, 3:barrage-montee, 16:barrage, 17-18:relegation" },
+  // Pays-Bas
+  eredivisie: { nom: "Eredivisie", zones: "1:champion, 2:ldc, 3:le, 4:lec, 16:barrage, 17-18:relegation" },
+  eerstedivisie: { nom: "Eerste Divisie", zones: "1-2:montee, 3-8:barrage-montee" },
+  // Belgique
+  jupilerproleague: { nom: "Jupiler Pro League", zones: "1:champion, 2:ldc, 3:le, 4:lec, 15-16:relegation" },
+  challengerproleague: { nom: "Challenger Pro League", zones: "1:montee, 2:barrage-montee, 15-16:relegation" },
+  // Écosse
+  premiership: { nom: "Scottish Premiership", zones: "1:champion, 2:ldc, 3:le, 4:lec, 11:barrage, 12:relegation" },
+  scottishchampionship: { nom: "Scottish Championship", zones: "1:montee, 2-4:barrage-montee, 9:barrage, 10:relegation" },
+  // Turquie
+  superlig: { nom: "Süper Lig", zones: "1:champion, 2:ldc, 3:le, 4:lec, 16-18:relegation" },
+  tff1lig: { nom: "TFF 1. Lig", zones: "1-2:montee, 3-6:barrage-montee, 17-20:relegation" },
+  // Suisse
+  superleaguesuisse: { nom: "Super League (Suisse)", zones: "1:champion, 2:ldc, 3:le, 4:lec, 11:barrage, 12:relegation" },
+  challengeleague: { nom: "Challenge League", zones: "1:montee, 2:barrage-montee, 10:relegation" },
+  // Autriche
+  bundesligaautriche: { nom: "Bundesliga (Autriche)", zones: "1:champion, 2:ldc, 3:le, 4:lec, 12:relegation" },
+  "2ligaautriche": { nom: "2. Liga (Autriche)", zones: "1:montee, 16:relegation" },
+  // Danemark
+  superligadanemark: { nom: "Superliga (Danemark)", zones: "1:champion, 2:ldc, 3:le, 4:lec, 11-12:relegation" },
+  "1divisiondanemark": { nom: "1. Division (Danemark)", zones: "1-2:montee, 11-12:relegation" },
+  // Norvège
+  eliteserien: { nom: "Eliteserien", zones: "1:champion, 2:ldc, 3:lec, 14:barrage, 15-16:relegation" },
+  obosligaen: { nom: "OBOS-ligaen", zones: "1-2:montee, 3-6:barrage-montee, 14:barrage, 15-16:relegation" },
+  // Suède
+  allsvenskan: { nom: "Allsvenskan", zones: "1:champion, 2-3:lec, 14:barrage, 15-16:relegation" },
+  superettan: { nom: "Superettan", zones: "1-2:montee, 3:barrage-montee, 13-14:barrage, 15-16:relegation" },
+  // Pologne
+  ekstraklasa: { nom: "Ekstraklasa", zones: "1:champion, 2-3:lec, 16-18:relegation" },
+  "1ligapologne": { nom: "I liga (Pologne)", zones: "1-2:montee, 3-6:barrage-montee, 16-18:relegation" },
+  // Tchéquie
+  chanceliga: { nom: "Chance Liga", zones: "1:champion, 2:ldc, 3:le, 4:lec, 14-15:barrage, 16:relegation" },
+  // Grèce
+  superleaguegrece: { nom: "Super League (Grèce)", zones: "1:champion, 2:ldc, 3:le, 4:lec, 13-14:relegation" },
+  // Croatie
+  hnl: { nom: "HNL", zones: "1:champion, 2:ldc, 3:lec, 9:barrage, 10:relegation" },
+  // Serbie
+  superligaserbie: { nom: "SuperLiga (Serbie)", zones: "1:champion, 2:ldc, 3:lec, 15-16:relegation" },
+  // Roumanie
+  superligaroumanie: { nom: "SuperLiga (Roumanie)", zones: "1:champion, 2:lec, 15-16:relegation" },
+  // Ukraine
+  upl: { nom: "Premier League (Ukraine)", zones: "1:champion, 2:ldc, 3:lec, 13-14:barrage, 15-16:relegation" },
+  // Russie (pas de coupes d'Europe)
+  rpl: { nom: "Premier League (Russie)", zones: "1:champion, 13-14:barrage, 15-16:relegation" },
+
+  // Brésil
+  brasileirao: { nom: "Brasileirão Série A", zones: "1:champion, 2-6:lib, 7-12:sud, 17-20:relegation" },
+  brasileiraob: { nom: "Brasileirão Série B", zones: "1-4:montee, 17-20:relegation" },
+  // Argentine (tableau annuel ; relégation réelle au promedio)
+  ligaprofesional: { nom: "Liga Profesional (Argentine)", zones: "1-3:lib, 4-9:sud, 30:relegation" },
+  primeranacional: { nom: "Primera Nacional (Argentine, par groupe)", zones: "1:montee, 2-8:barrage-montee, 18:relegation" },
+  // Chili
+  primerachili: { nom: "Primera División (Chili)", zones: "1:champion, 2-3:lib, 4-7:sud, 15-16:relegation" },
+  primerabchili: { nom: "Primera B (Chili)", zones: "1:montee, 2-8:barrage-montee, 16:relegation" },
+  // Colombie (tableau de reclassement)
+  ligabetplay: { nom: "Liga BetPlay (Colombie)", zones: "1-4:lib, 5-8:sud, 19-20:relegation" },
+  torneobetplay: { nom: "Torneo BetPlay (Colombie)", zones: "1-2:montee" },
+  // Uruguay
+  primerauruguay: { nom: "Primera División (Uruguay)", zones: "1:champion, 2-4:lib, 5-8:sud, 14-16:relegation" },
+  segundauruguay: { nom: "Segunda División (Uruguay)", zones: "1-2:montee, 3-6:barrage-montee" },
+  // Équateur
+  ligapro: { nom: "LigaPro (Équateur)", zones: "1:champion, 2-4:lib, 5-8:sud, 15-16:relegation" },
+  ligaprob: { nom: "LigaPro Serie B (Équateur)", zones: "1-2:montee, 9-10:relegation" },
+  // Pérou
+  liga1perou: { nom: "Liga 1 (Pérou)", zones: "1:champion, 2-4:lib, 5-8:sud, 17-18:relegation" },
+  liga2perou: { nom: "Liga 2 (Pérou)", zones: "1:montee, 2-4:barrage-montee" },
+  // Paraguay
+  primeraparaguay: { nom: "Primera División (Paraguay)", zones: "1:champion, 2-4:lib, 5-8:sud, 11-12:relegation" },
 };
 
 // noms acceptés en plus de la clé (après simplification)
@@ -127,10 +147,49 @@ const ALIAS = {
   primeiraliga: "ligaportugal",
   ligasabseg: "ligaportugal2",
   segundaliga: "ligaportugal2",
+  keukenkampioendivisie: "eerstedivisie",
   trendyollig: "superlig",
+  "1lig": "tff1lig",
   proleague: "jupilerproleague",
   jpl: "jupilerproleague",
+  cpl: "challengerproleague",
   spfl: "premiership",
+  championshipecosse: "scottishchampionship",
+  suisse: "superleaguesuisse",
+  autriche: "bundesligaautriche",
+  danemark: "superligadanemark",
+  norvege: "eliteserien",
+  "1divisjon": "obosligaen",
+  suede: "allsvenskan",
+  pologne: "ekstraklasa",
+  "1liga": "1ligapologne",
+  fortunaliga: "chanceliga",
+  tchequie: "chanceliga",
+  grece: "superleaguegrece",
+  croatie: "hnl",
+  serbie: "superligaserbie",
+  roumanie: "superligaroumanie",
+  liga1roumanie: "superligaroumanie",
+  ukraine: "upl",
+  russie: "rpl",
+  bresil: "brasileirao",
+  brasil: "brasileirao",
+  serieabresil: "brasileirao",
+  seriebbresil: "brasileiraob",
+  argentine: "ligaprofesional",
+  lpf: "ligaprofesional",
+  argentine2: "primeranacional",
+  chili: "primerachili",
+  chili2: "primerabchili",
+  colombie: "ligabetplay",
+  colombie2: "torneobetplay",
+  uruguay: "primerauruguay",
+  uruguay2: "segundauruguay",
+  equateur: "ligapro",
+  equateur2: "ligaprob",
+  perou: "liga1perou",
+  perou2: "liga2perou",
+  paraguay: "primeraparaguay",
 };
 
 const simplifier = (s) =>
@@ -314,11 +373,9 @@ export function rendreClassement(bloc) {
       creer(
         "div",
         "fms-classement__erreur",
-        `Championnat « ${championnat} » inconnu. Connus : ${Object.values(
+        `Championnat « ${championnat} » inconnu. Connus : ${Object.keys(
           CHAMPIONNATS
-        )
-          .map((c) => c.nom)
-          .join(", ")}. Les zones peuvent être données avec zones="…".`
+        ).join(", ")}. Les zones peuvent être données avec zones="…".`
       )
     );
   }

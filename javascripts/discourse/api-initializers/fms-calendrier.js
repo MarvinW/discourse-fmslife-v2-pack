@@ -16,7 +16,8 @@
 //  - la note (buteurs…) est facultative
 //  - enjeu : contour de la ligne coloré. Coupes d'Europe reconnues seules par la
 //    compétition ; sinon un marqueur n'importe où dans la ligne : !titre (trophée
-//    à gauche), !montee, !barrage, !descente, !ldc, !europa, !conference
+//    à gauche), !montee, !barrage, !descente, !ldc, !europa, !conference,
+//    !libertadores, !sudamericana (Libertadores et Sudamericana reconnues seules aussi)
 // Bilan (V N D, buts) en bas si au moins un match est joué ; bilan=non pour le masquer.
 
 import { apiInitializer } from "discourse/lib/api";
@@ -118,6 +119,10 @@ const ENJEUX = {
   conference: "lec",
   "conférence": "lec",
   lec: "lec",
+  libertadores: "lib",
+  lib: "lib",
+  sudamericana: "sud",
+  sud: "sud",
 };
 const LIBELLES = {
   champion: "Titre",
@@ -127,10 +132,12 @@ const LIBELLES = {
   ldc: "Ligue des champions",
   le: "Ligue Europa",
   lec: "Ligue Conférence",
+  lib: "Copa Libertadores",
+  sud: "Copa Sudamericana",
 };
 const MARQUEUR = /(^|\s)!([a-zàâçéèêëîïôûù-]+)(?=\s|$)/giu;
 
-// coupe d'Europe reconnue au nom ou au code de l'émoji de la compétition
+// coupe d'Europe ou d'Amérique du Sud reconnue au nom ou au code de l'émoji de la compétition
 function zoneEurope(champ) {
   const texte = `${champ?.texte || ""} ${champ?.img?.alt || ""} ${
     champ?.img?.title || ""
@@ -143,6 +150,12 @@ function zoneEurope(champ) {
   }
   if (/conf[ée]rence|\buecl\b|\blec\b/.test(texte)) {
     return "lec";
+  }
+  if (/libertadores/.test(texte)) {
+    return "lib";
+  }
+  if (/sudamericana|sul-americana/.test(texte)) {
+    return "sud";
   }
   return null;
 }
