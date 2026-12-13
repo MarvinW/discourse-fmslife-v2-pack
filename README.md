@@ -32,6 +32,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_match` | `scss/match.scss`, `javascripts/discourse/api-initializers/fms-match.js`, `locales/` | feuille de match détaillée à partir de la balise `[wrap=match]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_social` | `scss/social.scss`, `javascripts/discourse/api-initializers/fms-social.js`, `locales/` | faux posts de réseaux sociaux à partir de la balise `[wrap=social]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_inbox` | `scss/inbox.scss`, `javascripts/discourse/api-initializers/fms-inbox.js`, `locales/` | message de boîte de réception façon FM à partir de la balise `[wrap=inbox]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_coupe` | `scss/coupe.scss`, `javascripts/discourse/api-initializers/fms-coupe.js`, `locales/` | tableau de coupe à élimination directe à partir de la balise `[wrap=coupe]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -266,6 +267,24 @@ Le conseil attend **une qualification en Ligue des champions**.
 - Avatar : une image envoyée seule tout en haut du message, sinon `avatar=":emoji:"`, sinon les initiales.
 - Corps : Markdown libre.
 - `reponses="A|B|C"` : boutons de réponse façon FM ; `choix="B"` met en avant la réponse retenue (les autres s'estompent).
+
+## Tableau de coupe (`module_coupe`)
+```text
+[wrap=coupe titre="Taça de Portugal 2045/46" equipe="Vianense"]
+Demies
+:vianense: Vianense | 2-1 ap | :braga: SC Braga
+:sporting: Sporting CP | 1-1 tab 4-2 | :benfica: Benfica
+Finale
+:vianense: Vianense | 21/05 | :sporting: Sporting CP
+[/wrap]
+```
+
+- Une ligne sans `|` ouvre un tour (8es, Quarts, Demies, Finale…), une ligne par match : `équipe A | score | équipe B`.
+- Score : `3-1`, `1-1 tab 4-2` (tirs au but), `2-1 ap` (prolongation) ; texte ou vide (`21/05`) : match à venir (pointillés). `*` devant un nom force le vainqueur (aller-retour, forfait…).
+- Vainqueur en gras, perdant estompé ; colonne « Vainqueur » avec trophée quand la finale est jouée.
+- Matchs reliés par paires au tour suivant si chaque tour a deux fois moins de matchs (dans l'ordre du tableau) ; sinon colonnes sans liaisons.
+- `equipe="…"` : matchs de ce club entourés et sa ligne surlignée.
+- Défilement horizontal si le tableau est trop large (mobile).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

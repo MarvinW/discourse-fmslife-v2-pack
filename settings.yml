@@ -119,8 +119,13 @@ module_inbox:
   default: true
   description: "Boîte de réception : balise [wrap=inbox] (message du board, du staff, d'un agent… façon FM, avec boutons de réponse), et bouton dans l'éditeur"
 
+module_coupe:
+  type: bool
+  default: true
+  description: "Tableau de coupe : balise [wrap=coupe] (tours à élimination directe reliés, vainqueur, parcours de son club), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag » ni « envelope » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux et Boîte de réception de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope » ni « sitemap » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception et Tableau de coupe de l'éditeur)"

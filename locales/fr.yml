@@ -35,3 +35,6 @@ fr:
   inbox:
     bouton: "Insérer un message de boîte de réception"
     exemple: "Bonjour,\n\nVotre message ici, avec **gras** et listes si besoin.\n\nCordialement"
+  coupe:
+    bouton: "Insérer un tableau de coupe"
+    exemple: "Demies\n:flag: Équipe A | 2-1 | :flag: Équipe B\n:flag: Équipe C | 1-1 tab 4-3 | :flag: Équipe D\nFinale\n:flag: Équipe A | 21/05 | :flag: Équipe C"

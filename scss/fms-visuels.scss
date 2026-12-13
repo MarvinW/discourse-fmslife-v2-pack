@@ -1,4 +1,4 @@
-// Couleurs communes aux visuels du pack (compo tactique, score, classement, calendrier, effectif, récompenses, presse, fiche joueur, mercato, feuille de match, réseaux sociaux, boîte de réception) : élément racine
+// Couleurs communes aux visuels du pack (compo tactique, score, classement, calendrier, effectif, récompenses, presse, fiche joueur, mercato, feuille de match, réseaux sociaux, boîte de réception, tableau de coupe) : élément racine
 // de classe .fms-visuel. Trois variables :
 //  --fv-accent : pastilles, contours vifs, numéros (2e couleur du thème)
 //  --fv-fond   : remplissages (couleur principale du thème)
@@ -15,7 +15,7 @@
   --fv-moi: color-mix(in srgb, #{$c} 28%, transparent);
 }
 
-@if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" or $module_effectif == "true" or $module_recompenses == "true" or $module_presse == "true" or $module_joueur == "true" or $module_mercato == "true" or $module_match == "true" or $module_social == "true" or $module_inbox == "true" {
+@if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" or $module_effectif == "true" or $module_recompenses == "true" or $module_presse == "true" or $module_joueur == "true" or $module_mercato == "true" or $module_match == "true" or $module_social == "true" or $module_inbox == "true" or $module_coupe == "true" {
   // couleurs des zones / enjeux (classement, calendrier) : variable --zone
   .fms-visuel {
     .--zone-champion { --zone: var(--grootOr, #e5ba41); }

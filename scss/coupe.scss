@@ -1,0 +1,267 @@
+// Module « coupe » : tableau à élimination directe, dessiné par
+// javascripts/discourse/api-initializers/fms-coupe.js
+// Une colonne par tour ; chaque match occupe une case de même hauteur, si bien
+// que deux matchs d'un tour encadrent exactement le match du tour suivant.
+// Les liaisons (pseudo-éléments des cases) ne sont tracées que si chaque tour
+// a deux fois moins de matchs que le précédent (classe --relie).
+@if $module_coupe == "true" {
+
+  .d-wrap.fms-coupe-source > p,
+  .d-wrap.fms-coupe-source > ul,
+  .d-wrap.fms-coupe-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-coupe-source {
+    container: fmscoupe / inline-size;
+  }
+
+  .fms-coupe {
+    --ecart: 1.2em;
+    --trait: var(--fv-ligne);
+
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.6em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-coupe__tete {
+    display: flex;
+    margin-bottom: 0.6em;
+  }
+
+  .fms-coupe__titre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.1em 0.7em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.7em;
+    color: var(--fv-accent);
+    font-weight: 700;
+    font-size: 0.9em;
+
+    img.emoji {
+      width: 1.2em !important;
+      height: 1.2em !important;
+    }
+  }
+
+  // défilement horizontal si le tableau est plus large que le message
+  .fms-coupe__defile {
+    overflow-x: auto;
+    padding-bottom: 0.2em;
+  }
+
+  .fms-coupe__tableau {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(8.6em, 1fr);
+    column-gap: var(--ecart);
+    font-size: 0.88em;
+  }
+
+  .fms-coupe__tour {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .fms-coupe__nomtour {
+    margin-bottom: 0.4em;
+    padding: 0.15em 0.4em;
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    color: var(--fv-accent);
+    font-size: 0.78em;
+    font-weight: 800;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .fms-coupe__matchs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fms-coupe__case {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    padding: 0.25em 0;
+  }
+
+  // --- liaisons entre tours
+  .fms-coupe__tableau.--relie {
+    // sortie vers la droite : demi-crochet vers le centre de la paire
+    .fms-coupe__tour:not(:last-child) .fms-coupe__case::after {
+      content: "";
+      position: absolute;
+      left: 100%;
+      width: calc(var(--ecart) / 2);
+      border: 0 solid var(--trait);
+      box-sizing: border-box;
+    }
+
+    .fms-coupe__tour:not(:last-child) .fms-coupe__case:nth-child(odd)::after {
+      top: 50%;
+      height: 50%;
+      border-top-width: 0.12rem;
+      border-right-width: 0.12rem;
+      border-top-right-radius: 0.4em;
+    }
+
+    .fms-coupe__tour:not(:last-child) .fms-coupe__case:nth-child(even)::after {
+      top: 0;
+      height: 50%;
+      border-bottom-width: 0.12rem;
+      border-right-width: 0.12rem;
+      border-bottom-right-radius: 0.4em;
+    }
+
+    // un seul match (finale → vainqueur) : trait droit
+    .fms-coupe__tour:not(:last-child) .fms-coupe__case:only-child::after {
+      top: 50%;
+      height: 0;
+      width: var(--ecart);
+      border-right-width: 0;
+      border-radius: 0;
+    }
+
+    // entrée par la gauche
+    .fms-coupe__tour:not(:first-child) .fms-coupe__case::before {
+      content: "";
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      width: calc(var(--ecart) / 2);
+      border-top: 0.12rem solid var(--trait);
+    }
+
+    .fms-coupe__tour.--vainqueur .fms-coupe__case::before {
+      display: none;
+    }
+  }
+
+  // --- carte d'un match
+  .fms-coupe__match {
+    position: relative;
+    width: 100%;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.5em;
+    background: var(--secondary);
+    overflow: hidden;
+
+    &.--moi {
+      border-color: var(--fv-accent);
+      box-shadow: 0 0 0 0.1rem color-mix(in srgb, var(--fv-accent) 35%, transparent);
+    }
+
+    &.--avenir {
+      border-style: dashed;
+    }
+  }
+
+  .fms-coupe__equipe {
+    display: grid;
+    grid-template-columns: 1.3em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.2em 0.45em;
+
+    & + & {
+      border-top: 0.1rem solid var(--fv-ligne);
+    }
+
+    &.--gagne {
+      font-weight: 800;
+    }
+
+    &.--perdu {
+      opacity: 0.5;
+    }
+
+    &.--moi {
+      background: color-mix(in srgb, var(--fv-accent) 16%, transparent);
+    }
+  }
+
+  .fms-coupe__logo {
+    display: flex;
+    justify-content: center;
+
+    img {
+      width: 1.2em !important;
+      height: 1.2em !important;
+      object-fit: contain;
+    }
+  }
+
+  .fms-coupe__nom {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fms-coupe__buts {
+    min-width: 1.1em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+
+    small {
+      font-size: 0.75em;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+  }
+
+  .fms-coupe__note {
+    display: block;
+    padding: 0.05em 0.4em;
+    border-top: 0.1rem dashed var(--fv-ligne);
+    color: var(--primary-medium);
+    font-size: 0.72em;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  // --- vainqueur
+  .fms-coupe__champion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25em;
+    width: 100%;
+    padding: 0.5em 0.4em;
+    border: 0.12rem solid #e8b33a;
+    border-radius: 0.6em;
+    background: radial-gradient(circle at 50% 0%, rgba(232, 179, 58, 0.28), transparent 70%);
+    font-weight: 900;
+    text-align: center;
+
+    img {
+      width: 1.8em !important;
+      height: 1.8em !important;
+      object-fit: contain;
+    }
+
+    .fms-coupe__trophee {
+      width: 2.2em !important;
+      height: 2.2em !important;
+      filter: drop-shadow(0 0 0.4em rgba(232, 179, 58, 0.7));
+    }
+
+    .fms-coupe__nom {
+      max-width: 100%;
+    }
+  }
+}

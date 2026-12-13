@@ -148,13 +148,17 @@
     > :first-child { margin-top: 0; }
     > :last-child { margin-bottom: 0; }
 
+    // citation : comme une ligne du classement (contour fin à la couleur du
+    // type, liseré gauche épais, coins arrondis) ; on écrase le style du forum
     blockquote {
       margin: 0.6em 0;
       padding: 0.45em 0.8em;
-      border-left: 0.25em solid var(--ib-type);
-      border-radius: 0 0.4em 0.4em 0;
+      border: 0.1rem solid var(--ib-type) !important;
+      border-left: 0.35em solid var(--ib-type) !important;
+      border-radius: 0.6em !important;
       font-style: italic;
-      background: color-mix(in srgb, var(--ib-type) 8%, transparent);
+      background: color-mix(in srgb, var(--ib-type) 8%, transparent) !important;
+      box-shadow: none !important;
     }
 
     .lightbox-wrapper,
