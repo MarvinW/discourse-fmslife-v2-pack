@@ -64,3 +64,6 @@ fr:
   palmares:
     bouton: "Insérer un palmarès"
     exemple: "Trophées collectifs\n:trophy: !Championnat | 2047, 2049\n:medal_sports: Coupe nationale | 2046 | 2048\nDistinctions individuelles\n:star: Entraîneur de l'année | 2047"
+  carriere:
+    bouton: "Insérer une carrière"
+    exemple: "2041 – 2043 | :flag: Premier club #c8102e | D2 | 76 matchs · 41 V · Montée\nPremier poste, montée dès la deuxième saison.\n2043 – | :flag: Club actuel #2563eb | D1 | 120 matchs · 70 V · 2 titres"

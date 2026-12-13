@@ -1,0 +1,334 @@
+// Module « carrière » : frise du parcours, construite par
+// javascripts/discourse/api-initializers/fms-carriere.js
+@if $module_carriere == "true" {
+
+  .d-wrap.fms-carriere-source > p,
+  .d-wrap.fms-carriere-source > ul,
+  .d-wrap.fms-carriere-source > ol,
+  .d-wrap.fms-carriere-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-carriere-source {
+    container: fmscarriere / inline-size;
+  }
+
+  .fms-carriere {
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  // --- en-tête
+  .fms-carriere__tete {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 3cqw, 16px);
+    padding: clamp(10px, 3cqw, 16px);
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--fv-accent) 30%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-carriere__portrait {
+    flex: none;
+
+    img {
+      display: block;
+      width: clamp(64px, 15cqw, 96px) !important;
+      height: clamp(64px, 15cqw, 96px) !important;
+      object-fit: cover;
+      object-position: top;
+      border: 0.15rem solid var(--fv-accent);
+      border-radius: 50%;
+      box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  .fms-carriere__textes {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fms-carriere__titre {
+    font-size: 0.72em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--fv-accent);
+  }
+
+  .fms-carriere__nom {
+    font-size: clamp(18px, 4.8cqw, 26px);
+    font-weight: 900;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .fms-carriere__role {
+    font-size: 0.85em;
+    opacity: 0.8;
+  }
+
+  .fms-carriere__resume {
+    flex: none;
+    display: flex;
+    gap: clamp(10px, 3cqw, 20px);
+    text-align: center;
+
+    div {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    b {
+      font-size: clamp(16px, 4cqw, 24px);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    span {
+      font-size: 0.68em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
+    }
+  }
+
+  .fms-carriere__intro {
+    padding: 0.8em clamp(10px, 3cqw, 16px) 0;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  // --- frise
+  .fms-carriere__frise {
+    margin: 0;
+    padding: 0.9em clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 16px);
+    list-style: none;
+  }
+
+  .fms-carriere__etape {
+    --cr-club: var(--fv-accent);
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.6em 1.6em minmax(0, 1fr);
+    column-gap: 0.5em;
+    margin: 0;
+    padding-bottom: 0.7em;
+
+    // trait vertical qui relie les étapes
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.2em;
+      bottom: -0.2em;
+      left: calc(4.6em + 0.5em + 0.8em - 0.1rem);
+      width: 0.2rem;
+      background: linear-gradient(var(--cr-club), color-mix(in srgb, var(--cr-club) 25%, var(--fv-ligne)));
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+  }
+
+  .fms-carriere__periode {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: 0.35em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+
+    b {
+      font-size: 1.15em;
+      font-weight: 900;
+    }
+
+    span {
+      font-size: 0.8em;
+      color: var(--primary-medium);
+    }
+  }
+
+  .fms-carriere__enposte {
+    margin-top: 0.25em;
+    padding: 0.1em 0.45em;
+    border-radius: 0.3em;
+    background: var(--cr-club);
+    color: #fff !important;
+    font-size: 0.62em !important;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .fms-carriere__point {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.5em;
+    border: 0.2rem solid var(--cr-club);
+    border-radius: 50%;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-carriere__carte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 0.55em 0.75em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.3em solid var(--cr-club);
+    border-radius: 0.55em;
+    background: color-mix(in srgb, var(--cr-club) 7%, var(--secondary));
+  }
+
+  .fms-carriere__club {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: 1.05em;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .fms-carriere__logo img {
+    display: block;
+    width: 1.6em !important;
+    height: 1.6em !important;
+    object-fit: contain;
+  }
+
+  .fms-carriere__club-nom {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .fms-carriere__contexte {
+    color: var(--primary-medium);
+    font-size: 0.85em;
+    font-weight: 700;
+
+    img.emoji {
+      width: 1.1em;
+      height: 1.1em;
+      vertical-align: -0.15em;
+    }
+  }
+
+  .fms-carriere__bilan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+
+    span {
+      padding: 0.1em 0.5em;
+      border: 0.08rem solid var(--fv-ligne);
+      border-radius: 1em;
+      background: color-mix(in srgb, var(--primary) 6%, var(--secondary));
+      font-size: 0.78em;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .--or {
+      border-color: rgba(245, 197, 66, 0.6);
+      background: rgba(245, 197, 66, 0.16);
+      color: color-mix(in srgb, #f5c542 70%, var(--primary));
+    }
+
+    .--vert {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.14);
+      color: color-mix(in srgb, #22c55e 70%, var(--primary));
+    }
+
+    .--rouge {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.14);
+      color: color-mix(in srgb, #ef4444 70%, var(--primary));
+    }
+  }
+
+  .fms-carriere__note {
+    font-size: 0.88em;
+    font-style: italic;
+    line-height: 1.4;
+    opacity: 0.9;
+  }
+
+  // --- poste actuel : point qui pulse, carte en relief
+  .fms-carriere__etape.--actuel {
+    .fms-carriere__point {
+      background: var(--cr-club);
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--cr-club) 60%, transparent);
+      animation: fms-carriere-pouls 2s ease-out infinite;
+    }
+
+    .fms-carriere__carte {
+      border-color: color-mix(in srgb, var(--cr-club) 60%, transparent);
+      background: color-mix(in srgb, var(--cr-club) 14%, var(--secondary));
+      box-shadow: 0 0.3em 1.2em color-mix(in srgb, var(--cr-club) 20%, transparent);
+    }
+  }
+
+  @keyframes fms-carriere-pouls {
+    70% {
+      box-shadow: 0 0 0 0.55em color-mix(in srgb, var(--cr-club) 0%, transparent);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--cr-club) 0%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-carriere__etape.--actuel .fms-carriere__point {
+      animation: none;
+    }
+  }
+
+  // --- étroit : période plus compacte, résumé sous le nom
+  @container fmscarriere (max-width: 460px) {
+    .fms-carriere__tete {
+      flex-wrap: wrap;
+    }
+
+    .fms-carriere__resume {
+      order: 3;
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .fms-carriere__etape {
+      grid-template-columns: 3.4em 1.2em minmax(0, 1fr);
+      column-gap: 0.35em;
+
+      &::before {
+        left: calc(3.4em + 0.35em + 0.6em - 0.1rem);
+      }
+    }
+
+    .fms-carriere__periode b {
+      font-size: 1em;
+    }
+  }
+}

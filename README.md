@@ -41,6 +41,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_scout` | `scss/scout.scss`, `javascripts/discourse/api-initializers/fms-scout.js`, `locales/` | rapport de recrutement à partir de la balise `[wrap=scout]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_interview` | `scss/interview.scss`, `javascripts/discourse/api-initializers/fms-interview.js`, `locales/` | interview question-réponse à partir de la balise `[wrap=interview]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_palmares` | `scss/palmares.scss`, `javascripts/discourse/api-initializers/fms-palmares.js`, `locales/` | vitrine de trophées à partir de la balise `[wrap=palmares]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_carriere` | `scss/carriere.scss`, `javascripts/discourse/api-initializers/fms-carriere.js`, `locales/` | frise de carrière à partir de la balise `[wrap=carriere]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -503,6 +504,24 @@ Distinctions individuelles
 - Années séparées par des virgules, en or ; finales perdues en argent (pointillés). Un simple nombre (`| 3`) donne le nombre de titres sans les années.
 - Ligne sans `|` : titre de section, avec son total. `!` devant le nom : trophée majeur, bordé d'or.
 - Attributs : `titre` (« Palmarès »), `nom`, `periode`. Le total de titres s'affiche dans l'en-tête.
+
+## Carrière (`module_carriere`)
+```text
+[wrap=carriere nom="Marvin W." role="Entraîneur"]
+![portrait](upload://…)
+Formé au Portugal, passé par trois clubs en dix ans.
+2041 – 2043 | :braga: SC Braga B #c8102e | Liga Portugal 2 | 76 matchs · 41 V · Montée
+Premier poste, montée dès la deuxième saison.
+2043 – 2045 | :braga: SC Braga #c8102e | Liga Portugal | 98 matchs · 55 V · 1 titre
+2045 – | :vianense: Vianense #a78bfa | Liga Portugal | 210 matchs · 132 V · 6 titres
+[/wrap]
+```
+
+- Ligne `période | club #couleur | contexte | bilan` : une étape de la frise. L'emoji avant le club devient son logo, la couleur `#hex` colore son point, son trait et sa carte. Contexte et bilan sont facultatifs ; le bilan est découpé en pastilles sur `·` ou `,`.
+- Pastilles : titres, trophées, coupes en or ; montée, promotion, qualification en vert ; relégation, limogeage en rouge.
+- Période ouverte (`2045 –`, `2045 – aujourd'hui`, `en cours`) ou `!` devant : poste actuel, avec « En poste » et un point qui pulse.
+- Ligne sans `|` : note de l'étape précédente ; avant la première étape, introduction. Image seule en haut : portrait rond.
+- Attributs : `nom`, `role`, `titre` (« Carrière »). L'en-tête compte les clubs et les années.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
