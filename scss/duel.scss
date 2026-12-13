@@ -1,0 +1,217 @@
+// Module « duel » : deux joueurs (ou clubs) face à face, construit par
+// javascripts/discourse/api-initializers/fms-duel.js
+// Couleur de gauche --duel-a (accent du thème ou du jelly par défaut), de
+// droite --duel-b (gris clair par défaut) ; « #hex » après un nom les remplace.
+@if $module_duel == "true" {
+
+  .d-wrap.fms-duel-source > p,
+  .d-wrap.fms-duel-source > ul,
+  .d-wrap.fms-duel-source > ol,
+  .d-wrap.fms-duel-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-duel-source {
+    container: fmsduel / inline-size;
+  }
+
+  .fms-duel {
+    --duel-a: var(--fv-accent);
+    --duel-b: #94a3b8;
+
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.8em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background:
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--duel-a) 12%, transparent),
+        transparent 35%,
+        transparent 65%,
+        color-mix(in srgb, var(--duel-b) 12%, transparent)
+      ),
+      var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-duel__titre {
+    margin-bottom: 0.6em;
+    font-weight: 800;
+    font-size: 0.95em;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  // --- face-à-face
+  .fms-duel__tete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6em;
+    margin-bottom: 0.8em;
+  }
+
+  .fms-duel__joueur {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    min-width: 0;
+
+    &.--b {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+  }
+
+  .fms-duel__photo {
+    flex: none;
+
+    img {
+      display: block;
+      width: clamp(56px, 15cqw, 96px) !important;
+      height: clamp(56px, 15cqw, 96px) !important;
+      object-fit: cover;
+      object-position: top;
+      border: 0.15rem solid var(--c);
+      border-radius: 0.6em;
+    }
+  }
+
+  .fms-duel__joueur.--a { --c: var(--duel-a); }
+  .fms-duel__joueur.--b { --c: var(--duel-b); }
+
+  .fms-duel__id {
+    min-width: 0;
+  }
+
+  .fms-duel__nom {
+    color: var(--c);
+    font-size: clamp(14px, 3.6cqw, 22px);
+    font-weight: 900;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+
+    img.emoji {
+      width: 1.1em;
+      height: 1.1em;
+      vertical-align: -0.15em;
+    }
+  }
+
+  .fms-duel__sous {
+    color: var(--primary-medium);
+    font-size: 0.8em;
+
+    img.emoji {
+      width: 1.2em;
+      height: 1.2em;
+    }
+  }
+
+  .fms-duel__score {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: clamp(20px, 6cqw, 34px);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+
+    .--a { color: var(--duel-a); }
+    .--b { color: var(--duel-b); }
+  }
+
+  .fms-duel__vs {
+    padding: 0.1em 0.35em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.3em;
+    color: var(--primary-medium);
+    font-size: 0.45em;
+    font-style: italic;
+  }
+
+  // --- statistiques
+  .fms-duel__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45em;
+  }
+
+  .fms-duel__stat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 0.6em;
+  }
+
+  .fms-duel__lib {
+    color: var(--primary-medium);
+    font-size: 0.82em;
+    text-align: center;
+  }
+
+  .fms-duel__val {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+
+    &.--b {
+      text-align: right;
+    }
+  }
+
+  .fms-duel__stat.--a .fms-duel__val.--a,
+  .fms-duel__stat.--b .fms-duel__val.--b {
+    font-weight: 900;
+  }
+
+  .fms-duel__stat.--a .fms-duel__val.--a { color: var(--duel-a); }
+  .fms-duel__stat.--b .fms-duel__val.--b { color: var(--duel-b); }
+
+  .fms-duel__stat.--a .fms-duel__val.--b,
+  .fms-duel__stat.--b .fms-duel__val.--a {
+    opacity: 0.65;
+  }
+
+  .fms-duel__barre {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.2em;
+    height: 0.45em;
+    margin-top: 0.2em;
+
+    span {
+      border-radius: 1em;
+      background: color-mix(in srgb, var(--c) 40%, transparent);
+    }
+
+    .--a { --c: var(--duel-a); }
+    .--b { --c: var(--duel-b); }
+  }
+
+  .fms-duel__stat.--a .fms-duel__barre .--a,
+  .fms-duel__stat.--b .fms-duel__barre .--b {
+    background: var(--c);
+  }
+
+  .fms-duel__verdict {
+    margin-top: 0.8em;
+    padding: 0.5em 0.8em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.35em solid var(--fv-accent);
+    border-radius: 0.6em;
+    background: color-mix(in srgb, var(--fv-accent) 8%, transparent);
+    font-style: italic;
+  }
+
+  // --- étroit : photo au-dessus du nom
+  @container fmsduel (max-width: 460px) {
+    .fms-duel__joueur,
+    .fms-duel__joueur.--b {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+}

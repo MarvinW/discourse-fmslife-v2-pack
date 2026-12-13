@@ -37,6 +37,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_pizza` | `scss/pizza.scss`, `javascripts/discourse/api-initializers/fms-pizza.js`, `locales/` | pizza chart façon Electric Panther à partir de la balise `[wrap=pizza]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
 | `module_affiche` | `scss/affiche.scss`, `javascripts/discourse/api-initializers/fms-affiche.js`, `locales/` | affiche d'avant-match façon « Matchday » à partir de la balise `[wrap=affiche]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_objectifs` | `scss/objectifs.scss`, `javascripts/discourse/api-initializers/fms-objectifs.js`, `locales/` | objectifs de la direction (statut, importance, confiance) à partir de la balise `[wrap=objectifs]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_duel` | `scss/duel.scss`, `javascripts/discourse/api-initializers/fms-duel.js`, `locales/` | duel de deux joueurs ou clubs à partir de la balise `[wrap=duel]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -356,6 +357,26 @@ Le président salue une saison ambitieuse, mais attend désormais un trophée.
 - Importance : `essentiel`, `important`, `souhaité`.
 - `confiance` : 0 à 100 ou une note de A à F → jauge et mention (Excellente, Bonne, Moyenne, Fragile, Critique).
 - Lignes sans `|` : commentaire de la direction. Bilan « Objectifs atteints » calculé.
+
+## Duel (`module_duel`)
+```text
+[wrap=duel titre="Le duel de la finale"]
+:vianense: Sérgio Mata #a78bfa | :sporting: Rui Pereira #22c55e
+Vianense · BT · 21 ans | Sporting CP · BT · 24 ans
+Matchs | 41 | 38
+Buts | 34 | 28
+Passes décisives | 9 | 12
+Note moyenne | 7,62 | 7,41
+Cartons jaunes | 3 | 7 | -
+Valeur | 38 M€ | 45 M€
+Avantage Mata, plus décisif dans les grands matchs.
+[/wrap]
+```
+
+- Photos : images seules sur une ligne (la 1re à gauche, la 2e à droite).
+- 1re ligne à deux colonnes : les noms (émoji/logo, couleur `#hex` facultative) ; 2e ligne à deux colonnes : sous-titres.
+- Lignes `statistique | gauche | droite` : barre partagée, meilleure valeur en couleur ; 4e colonne `-` si la plus petite valeur l'emporte.
+- Score des statistiques remportées en haut ; lignes sans `|` : verdict.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

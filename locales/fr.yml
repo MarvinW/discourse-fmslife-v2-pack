@@ -50,3 +50,6 @@ fr:
   objectifs:
     bouton: "Insérer les objectifs de la direction"
     exemple: "Championnat | Terminer dans le top 4 | en cours | essentiel\nCoupe | Atteindre les quarts | atteint | important\nJeunes | Lancer des joueurs formés au club | en cours | souhaité\nLa direction attend une qualification européenne."
+  duel:
+    bouton: "Insérer un duel"
+    exemple: "Joueur A | Joueur B\nClub A · BT | Club B · BT\nButs | 20 | 15\nPasses décisives | 5 | 9\nNote moyenne | 7,40 | 7,25\nCartons jaunes | 3 | 6 | -"
