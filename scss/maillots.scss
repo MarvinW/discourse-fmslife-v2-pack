@@ -128,7 +128,7 @@
         font-weight: 900;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
       }
 
       small {
@@ -164,14 +164,314 @@
       filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.3));
     }
 
-    &.--vide {
-      opacity: 0.35;
+  }
+
+  // --- maillot plat généré, vu de face
+  .fms-ml__plat {
+    --encre: #fff;
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border: 0.3em solid color-mix(in srgb, var(--primary) 8%, #161616);
+    border-radius: 0.45em;
+    background: var(--c1);
+    box-shadow: 0 0.4em 1em rgba(0, 0, 0, 0.4);
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--encre);
+
+    // ombrage du tissu, par-dessus le motif
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.22), transparent 16%, transparent 84%, rgba(0, 0, 0, 0.22)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 30%, rgba(0, 0, 0, 0.08));
+      pointer-events: none;
+    }
+
+    &.--rayures {
+      background: repeating-linear-gradient(90deg, var(--c1) 0 6cqw, var(--c2) 6cqw 12cqw);
+      background-position: 50% 0;
+    }
+
+    &.--bandes {
+      background: repeating-linear-gradient(180deg, var(--c1) 0 8cqw, var(--c2) 8cqw 16cqw);
+    }
+
+    &.--moitie {
+      background: linear-gradient(90deg, var(--c1) 50%, var(--c2) 50%);
+    }
+
+    &.--diagonale {
+      background: linear-gradient(135deg, var(--c1) 46%, var(--c2) 46% 62%, var(--c1) 62%);
+    }
+
+    &.--manches {
+      background: linear-gradient(90deg, var(--c2) 0 13%, var(--c1) 13% 87%, var(--c2) 87%);
+    }
+
+    &.--cerceau {
+      background: linear-gradient(180deg, var(--c1) 0 36%, var(--c2) 36% 58%, var(--c1) 58%);
+    }
+
+    // marquages lisibles sur les motifs à deux couleurs
+    &:is(.--rayures, .--bandes, .--moitie, .--diagonale) {
+      .fms-ml__sponsor,
+      .fms-ml__marque {
+        text-shadow: 0 0.06em 0.2em rgba(0, 0, 0, 0.7);
+      }
     }
   }
 
-  .fms-ml__svg {
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 0.3em 0.5em rgba(0, 0, 0, 0.3));
+  // col rond, à la deuxième couleur
+  .fms-ml__col {
+    position: absolute;
+    top: -1cqw;
+    left: 50%;
+    width: 30cqw;
+    height: 11cqw;
+    transform: translateX(-50%);
+    border: 2.4cqw solid var(--c2);
+    border-top: 0;
+    border-radius: 0 0 16cqw 16cqw;
+    background: color-mix(in srgb, var(--c1) 55%, #000);
+    box-sizing: border-box;
+    z-index: 1;
+  }
+
+  // liserés latéraux
+  .fms-ml__liseres {
+    position: absolute;
+    top: 22%;
+    bottom: -1%;
+    left: 4cqw;
+    right: 4cqw;
+    border-inline: 1.2cqw solid var(--c2);
+    opacity: 0.9;
+  }
+
+  .--manches .fms-ml__liseres,
+  .--rayures .fms-ml__liseres {
+    display: none;
+  }
+
+  // équipementier à gauche, blason à droite
+  .fms-ml__poitrine {
+    position: absolute;
+    top: 17%;
+    left: 17%;
+    right: 17%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+  }
+
+  .fms-ml__blason {
+    display: grid;
+    place-items: center;
+    width: 13cqw;
+    height: 13cqw;
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.35));
+    }
+
+    &.--initiales {
+      width: 11cqw;
+      height: 13cqw;
+      border: 0.9cqw solid var(--encre);
+      border-radius: 1cqw 1cqw 50% 50% / 1cqw 1cqw 60% 60%;
+      background: color-mix(in srgb, var(--c1) 70%, #000);
+      color: var(--encre);
+      font-size: 3.6cqw;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .fms-ml__marque {
+    max-width: 40cqw;
+    overflow: hidden;
+    font-size: 5.5cqw;
+    font-weight: 900;
+    line-height: 1;
+    white-space: nowrap;
+    text-overflow: clip;
+
+    &.--image img {
+      width: 11cqw !important;
+      height: 11cqw !important;
+      object-fit: contain;
+    }
+
+    // préréglages : mots-symboles stylisés, pas les logos déposés
+    &.--adidas {
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -0.04em;
+      text-transform: lowercase;
+    }
+
+    &.--nike {
+      font-style: italic;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    &.--puma {
+      font-family: "Arial Black", Impact, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    &.--kappa,
+    &.--joma,
+    &.--lotto,
+    &.--errea {
+      font-size: 4.8cqw;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    &.--macron,
+    &.--umbro,
+    &.--castore,
+    &.--mizuno {
+      font-size: 4.8cqw;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    &.--hummel {
+      font-style: italic;
+      font-weight: 800;
+      text-transform: lowercase;
+    }
+
+    &.--new-balance,
+    &.--le-coq-sportif {
+      font-size: 3.4cqw;
+      font-style: italic;
+      text-transform: uppercase;
+      white-space: normal;
+      max-width: 22cqw;
+    }
+
+    &.--autre {
+      font-size: 4.4cqw;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  .fms-ml__sponsor {
+    --l: 8;
+    position: absolute;
+    top: 40%;
+    left: 8%;
+    right: 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6cqw;
+    z-index: 1;
+    line-height: 0.95;
+    text-align: center;
+
+    b {
+      font-size: min(15cqw, calc(130cqw / var(--l)));
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    small {
+      font-size: 5.2cqw;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    &.--image {
+      top: 36%;
+
+      img {
+        width: auto !important;
+        max-width: 64cqw;
+        height: 20cqw !important;
+        object-fit: contain;
+      }
+    }
+
+    &.--emirates b {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    &.--fly-emirates b,
+    &.--fly-emirates small {
+      font-family: Georgia, "Times New Roman", serif;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    &.--fly-emirates small {
+      font-size: 10cqw;
+    }
+
+    &.--betano b,
+    &.--bwin b {
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+
+    &:is(.--etihad, .--etihad-airways, .--qatar-airways) {
+      b {
+        font-family: Georgia, "Times New Roman", serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+    }
+
+    &.--spotify b,
+    &.--rakuten b {
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    &.--tim b,
+    &.--jeep b {
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    &.--autre b {
+      font-size: min(13cqw, calc(100cqw / var(--l)));
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  .fms-ml__visuel.--vide .fms-ml__plat {
+    opacity: 0.45;
+  }
+
+  .fms-ml__visuel:has(.fms-ml__plat) {
+    padding: 7% 9%;
+  }
+
+  @container fmsml (max-width: 540px) {
+    .fms-ml__carte figcaption b {
+      font-size: 0.75em;
+      letter-spacing: 0;
+    }
   }
 }

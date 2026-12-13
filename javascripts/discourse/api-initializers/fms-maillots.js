@@ -1,20 +1,26 @@
 // Module « maillots » du FMSLife Pack : galerie des maillots du club, saison par saison
 //
 //   [wrap=maillots club="Vianense"]
+//   :vianense:
 //   2050/51 | Puma | Câmara Municipal
 //   Domicile | ![](upload://…)
 //   Extérieur | ![](upload://…)
 //   2051/52 | Kappa | Betano
 //   Domicile | #00965e | #ffffff | rayures
-//   Extérieur | #111111 | #00965e
-//   Third | #f5b301 | #111111 | moitie
+//   Extérieur | #111111 | #00965e | uni | Nike | Spotify
 //   [/wrap]
 //
-//  - ligne de saison : « saison | [équipementier] | [sponsor] »
+//  - ligne de saison : « saison | [équipementier] | [sponsor] », valables pour
+//    tous les maillots de la saison. Texte (préréglages pour les marques et
+//    sponsors courants) ou emoji / image (ton propre logo)
 //  - ligne de maillot : « nom | image » (ou une image seule : son texte
-//    alternatif sert de nom), ou « nom | #couleur | [#couleur 2] | [motif] »
-//    pour un maillot dessiné. Motifs : uni, rayures, bandes (horizontales),
-//    moitie, diagonale, manches
+//    alternatif sert de nom), ou « nom | #couleur | [#couleur 2] | [motif]
+//    | [équipementier] | [sponsor] » pour un maillot plat généré.
+//    Motifs : uni, rayures, bandes, moitie, diagonale, manches, cerceau
+//  - sponsor sur deux lignes : « Emirates / Fly Better »
+//  - un emoji seul sur une ligne : blason du club (avant la première saison :
+//    pour toutes ; sinon pour cette saison). Sans blason : écusson aux
+//    initiales du club
 //  - une ligne de texte seule après un maillot : note sous ce maillot
 //  - attributs : club, titre (« Maillots »), ordre="recent" (dernière saison
 //    en premier)
@@ -22,8 +28,6 @@
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
 import { normaliser } from "../lib/fms-normaliser";
-
-const SVG = "http://www.w3.org/2000/svg";
 
 function creer(tag, classe, texte) {
   const el = document.createElement(tag);
@@ -117,77 +121,126 @@ const hex = (t) => {
   return `#${h.toLowerCase()}`;
 };
 const SAISON = /^(\d{4}\s*[/-]\s*\d{2,4}|\d{4})$/;
-const MOTIFS = ["uni", "rayures", "bandes", "moitie", "diagonale", "manches"];
-const sansAccent = (t) => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const MOTIFS = ["uni", "rayures", "bandes", "moitie", "diagonale", "manches", "cerceau"];
+const sansAccent = (t) => (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const cle = (t) => sansAccent(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // nom de fichier plutôt qu'un vrai texte alternatif
 const altUtile = (alt) => alt && !/^(image|img|photo|dsc|screenshot|capture)?[\w-]*\d{3,}[\w-]*$|[_.]|^image$/i.test(alt);
 
-const el = (tag, attrs) => {
-  const e = document.createElementNS(SVG, tag);
-  Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-  return e;
+// luminance relative, pour choisir une couleur lisible
+function lum(h) {
+  const v = [1, 3, 5].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+}
+const contraste = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+// couleur des marquages : la deuxième couleur si elle se lit, sinon blanc ou noir
+const encre = (c1, c2) => (contraste(c1, c2) >= 2.2 ? c2 : lum(c1) > 0.45 ? "#111111" : "#ffffff");
+
+// préréglages typographiques (mots-symboles, pas de logos déposés)
+const MARQUES = ["adidas", "nike", "puma", "kappa", "macron", "umbro", "joma", "hummel", "new-balance", "castore", "le-coq-sportif", "errea", "lotto", "mizuno"];
+const SPONSORS = {
+  emirates: ["Emirates", "Fly Better"],
+  "fly-emirates": ["Fly", "Emirates"],
+  betano: ["betano"],
+  etihad: ["Etihad", "Airways"],
+  "etihad-airways": ["Etihad", "Airways"],
+  "qatar-airways": ["Qatar", "Airways"],
+  spotify: ["Spotify"],
+  "visit-rwanda": ["Visit", "Rwanda"],
+  rakuten: ["Rakuten"],
+  "bwin": ["bwin"],
+  "tim": ["TIM"],
+  "jeep": ["Jeep"],
 };
 
-let uid = 0;
-// maillot dessiné : face avant, deux couleurs, un motif
-function dessin(c1, c2, motif) {
-  const id = `fms-ml-${++uid}`;
-  const s = el("svg", { viewBox: "0 0 200 210", class: "fms-ml__svg", "aria-hidden": "true" });
-  const forme =
-    "M62 14 L84 8 Q100 22 116 8 L138 14 L188 44 L170 88 L148 76 L150 200 Q100 208 50 200 L52 76 L30 88 L12 44 Z";
-  const defs = el("defs", {});
-  const clip = el("clipPath", { id });
-  clip.appendChild(el("path", { d: forme }));
-  defs.appendChild(clip);
-  s.appendChild(defs);
-  const g = el("g", { "clip-path": `url(#${id})` });
-  g.appendChild(el("rect", { x: 0, y: 0, width: 200, height: 210, fill: c1 }));
-  if (motif === "rayures") {
-    for (let x = 58; x < 150; x += 26) {
-      g.appendChild(el("rect", { x, y: 0, width: 13, height: 210, fill: c2 }));
-    }
-  } else if (motif === "bandes") {
-    for (let y = 40; y < 210; y += 34) {
-      g.appendChild(el("rect", { x: 0, y, width: 200, height: 17, fill: c2 }));
-    }
-  } else if (motif === "moitie") {
-    g.appendChild(el("rect", { x: 100, y: 0, width: 100, height: 210, fill: c2 }));
-  } else if (motif === "diagonale") {
-    g.appendChild(el("path", { d: "M10 170 L170 10 L200 30 L40 210 Z", fill: c2 }));
+// logo d'équipementier ou de sponsor : emoji / image fournie, sinon texte
+function marquage(champ, type) {
+  const span = creer("span", `fms-ml__${type}`);
+  const imgs = champ.noeuds.filter((n) => n.nodeName === "IMG").concat(champ.photos.map((p) => (p.nodeName === "IMG" ? p : p.querySelector("img"))).filter(Boolean));
+  if (imgs.length) {
+    span.classList.add("--image");
+    imgs.forEach((i) => {
+      const c = i.cloneNode(true);
+      ["width", "height", "style", "srcset"].forEach((a) => c.removeAttribute(a));
+      span.appendChild(c);
+    });
+    return span;
   }
-  if (motif === "manches" || motif === "uni" || !motif) {
-    g.appendChild(el("path", { d: "M138 14 L188 44 L170 88 L148 76 Z M62 14 L12 44 L30 88 L52 76 Z", fill: motif === "manches" ? c2 : c1 }));
+  const t = champ.texte;
+  if (!t) {
+    return null;
   }
-  // ombre latérale et col
-  g.appendChild(el("rect", { x: 0, y: 0, width: 200, height: 210, fill: "url(#fms-ml-ombre)" }));
-  s.appendChild(g);
-  s.appendChild(el("path", { d: "M84 8 Q100 22 116 8 Q100 32 84 8 Z", fill: c2 }));
-  s.appendChild(
-    el("path", { d: forme, fill: "none", stroke: "rgba(0,0,0,.35)", "stroke-width": 2, "stroke-linejoin": "round" })
-  );
-  // plis
-  s.appendChild(el("path", { d: "M52 76 L54 120 M148 76 L146 120", stroke: "rgba(0,0,0,.18)", "stroke-width": 2, fill: "none" }));
-  return s;
+  const k = cle(t);
+  if (type === "marque") {
+    span.classList.add(MARQUES.includes(k) ? `--${k}` : "--autre");
+    span.textContent = k === "adidas" ? "adidas" : t;
+    return span;
+  }
+  const lignes = SPONSORS[k] || t.split(/\s+\/\s+/);
+  span.classList.add(SPONSORS[k] ? `--${k}` : "--autre");
+  lignes.forEach((l, i) => span.appendChild(creer(i ? "small" : "b", "", l)));
+  span.style.setProperty("--l", Math.max(lignes[0].length, 5));
+  return span;
 }
 
-// dégradé partagé (une seule fois par page)
-function degradeCommun() {
-  if (document.getElementById("fms-ml-ombre")) {
-    return;
+const initiales = (nom) =>
+  (nom || "FC")
+    .split(/\s+/)
+    .map((m) => m[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
+
+// maillot plat, vu de face, dans l'esprit d'un rendu importé
+function maillotPlat({ couleurs: [c1, c2, motif], marque, sponsor }, blason, club) {
+  const m = creer("div", `fms-ml__plat --${motif}`);
+  m.setAttribute("role", "img");
+  m.style.setProperty("--c1", c1);
+  m.style.setProperty("--c2", c2);
+  // motif à deux couleurs : blanc ou noir, le plus lisible sur les deux ;
+  // cerceau : le sponsor est posé sur la bande
+  let ink = encre(c1, c2);
+  if (motif === "cerceau") {
+    ink = encre(c2, c1);
+  } else if (motif !== "uni" && motif !== "manches") {
+    const min = (x) => Math.min(contraste(x, c1), contraste(x, c2));
+    ink = min("#ffffff") >= min("#111111") ? "#ffffff" : "#111111";
   }
-  const s = el("svg", { width: 0, height: 0, style: "position:absolute", "aria-hidden": "true" });
-  const lg = el("linearGradient", { id: "fms-ml-ombre", x1: 0, x2: 1, y1: 0, y2: 0 });
-  [
-    [0, "rgba(0,0,0,.28)"],
-    [0.3, "rgba(0,0,0,0)"],
-    [0.7, "rgba(255,255,255,.06)"],
-    [1, "rgba(0,0,0,.28)"],
-  ].forEach(([o, c]) => lg.appendChild(el("stop", { offset: o, "stop-color": c })));
-  const defs = el("defs", {});
-  defs.appendChild(lg);
-  s.appendChild(defs);
-  document.body.appendChild(s);
+  m.style.setProperty("--encre", ink);
+  if (lum(c1) > 0.6) {
+    m.classList.add("--clair");
+  }
+  m.appendChild(creer("span", "fms-ml__col"));
+  m.appendChild(creer("span", "fms-ml__liseres"));
+  const haut = creer("span", "fms-ml__poitrine");
+  const mq = marque && marquage(marque, "marque");
+  haut.appendChild(mq || creer("span"));
+  const bl = creer("span", "fms-ml__blason");
+  if (blason?.length) {
+    blason.forEach((i) => {
+      const c = i.cloneNode(true);
+      ["width", "height", "style"].forEach((a) => c.removeAttribute(a));
+      bl.appendChild(c);
+    });
+  } else {
+    bl.classList.add("--initiales");
+    bl.appendChild(creer("span", "", initiales(club)));
+  }
+  haut.appendChild(bl);
+  m.appendChild(haut);
+  const sp = sponsor && marquage(sponsor, "sponsor");
+  if (sp) {
+    m.appendChild(sp);
+  }
+  m.setAttribute("aria-label", [sponsor?.texte, marque?.texte].filter(Boolean).join(" · ") || "maillot");
+  return m;
 }
 
 function preparerPhoto(n) {
@@ -206,43 +259,63 @@ export function rendreMaillots(bloc) {
   const d = bloc.dataset;
   const saisons = [];
   let saison = null;
-  const nouvelleSaison = (nom, extra) => {
-    saison = { nom, extra, maillots: [] };
+  let blasonGlobal = null;
+  const nouvelleSaison = (nom, marque, sponsor) => {
+    saison = { nom, marque, sponsor, maillots: [], blason: null };
     saisons.push(saison);
   };
+  const vide = (c) => !c || (!c.texte && !c.photos.length && !c.noeuds.some((n) => n.nodeName === "IMG"));
 
   lireLignes(bloc).forEach((champs) => {
-    const c = champs.filter((x) => x.texte || x.photos.length || x.noeuds.length);
+    const c = champs.filter((x) => !vide(x));
     if (!c.length) {
       return;
     }
     const photos = c.flatMap((x) => x.photos);
+    const emojis = c.flatMap((x) => x.noeuds.filter((n) => n.nodeName === "IMG" && n.classList.contains("emoji")));
+
+    // un emoji seul : blason
+    if (c.length === 1 && !c[0].texte && emojis.length && !photos.length) {
+      if (saison) {
+        saison.blason = emojis;
+      } else {
+        blasonGlobal = emojis;
+      }
+      return;
+    }
     if (!photos.length && SAISON.test(c[0].texte)) {
-      nouvelleSaison(
-        c[0].texte,
-        c.slice(1).map((x) => x.texte).filter(Boolean)
-      );
+      nouvelleSaison(c[0].texte, champs[1] && !vide(champs[1]) ? champs[1] : null, champs[2] && !vide(champs[2]) ? champs[2] : null);
       return;
     }
     if (!saison) {
-      nouvelleSaison("", []);
+      nouvelleSaison("", null, null);
     }
     const libelle = c[0].photos.length ? "" : c[0].texte;
-    if (photos.length) {
-      photos.forEach((p, i) => {
-        const { noeud, alt } = preparerPhoto(p);
-        saison.maillots.push({
-          nom: (i === 0 && libelle) || (altUtile(alt) ? alt : ""),
-          photo: noeud,
-        });
+    const c1 = hex(c[1]?.texte);
+    if (c1 && !c[1].photos.length) {
+      const c2 = hex(c[2]?.texte);
+      let i = c2 ? 3 : 2;
+      let motif = "uni";
+      if (c[i] && MOTIFS.includes(sansAccent(c[i].texte).replace("moitié", "moitie"))) {
+        motif = sansAccent(c[i].texte);
+        i++;
+      }
+      saison.maillots.push({
+        nom: libelle,
+        couleurs: [c1, c2 || (lum(c1) > 0.45 ? "#111111" : "#ffffff"), motif],
+        marque: c[i] || null,
+        sponsor: c[i + 1] || null,
       });
       return;
     }
-    const c1 = hex(c[1]?.texte);
-    if (c1) {
-      const c2 = hex(c[2]?.texte) || "#ffffff";
-      const motif = MOTIFS.find((m) => m === sansAccent(c.at(-1).texte)) || "uni";
-      saison.maillots.push({ nom: libelle, couleurs: [c1, c2, motif] });
+    if (photos.length) {
+      photos.forEach((p, k) => {
+        const { noeud, alt } = preparerPhoto(p);
+        saison.maillots.push({
+          nom: (k === 0 && libelle) || (altUtile(alt) ? alt : ""),
+          photo: noeud,
+        });
+      });
       return;
     }
     // note sous le dernier maillot
@@ -262,9 +335,6 @@ export function rendreMaillots(bloc) {
   if (d.ordre === "recent") {
     pleines.reverse();
   }
-  if (pleines.some((s) => s.maillots.some((m) => m.couleurs))) {
-    degradeCommun();
-  }
 
   const racine = creer("div", "fms-ml fms-visuel");
   const tete = creer("div", "fms-ml__tete");
@@ -282,12 +352,16 @@ export function rendreMaillots(bloc) {
 
   pleines.forEach((s) => {
     const sec = creer("section", "fms-ml__saison");
-    if (s.nom || s.extra.length) {
+    if (s.nom || s.marque || s.sponsor) {
       const h = creer("div", "fms-ml__entete");
       if (s.nom) {
         h.appendChild(creer("b", "", s.nom));
       }
-      s.extra.forEach((x) => h.appendChild(creer("span", "", x)));
+      [s.marque, s.sponsor].filter(Boolean).forEach((x) => {
+        const e = creer("span");
+        x.noeuds.forEach((n) => e.appendChild(n.cloneNode(true)));
+        h.appendChild(e);
+      });
       sec.appendChild(h);
     }
     const grille = creer("div", "fms-ml__grille");
@@ -296,11 +370,18 @@ export function rendreMaillots(bloc) {
       const visuel = creer("div", "fms-ml__visuel");
       if (m.photo) {
         visuel.appendChild(m.photo);
-      } else if (m.couleurs) {
-        visuel.appendChild(dessin(...m.couleurs));
       } else {
-        visuel.appendChild(dessin("#9ca3af", "#e5e7eb", "uni"));
-        visuel.classList.add("--vide");
+        const kit = m.couleurs ? m : { couleurs: ["#6b7280", "#d1d5db", "uni"] };
+        visuel.appendChild(
+          maillotPlat(
+            { couleurs: kit.couleurs, marque: m.marque || s.marque, sponsor: m.sponsor || s.sponsor },
+            s.blason || blasonGlobal,
+            d.club
+          )
+        );
+        if (!m.couleurs) {
+          visuel.classList.add("--vide");
+        }
       }
       carte.appendChild(visuel);
       if (m.nom || m.note) {

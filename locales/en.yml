@@ -96,4 +96,4 @@ en:
     exemple: "2050/51 | 4 120 | 7 850\n2051/52 | 6 540 | 10 200\nRecord | 10 200 | Adversaire, 2051/52"
   maillots:
     bouton: "Insert kit gallery"
-    exemple: "2050/51 | Équipementier | Sponsor\nDomicile | #00965e | #ffffff | rayures\nExtérieur | #111111 | #00965e"
+    exemple: "2050/51 | adidas | Emirates\nDomicile | #1e3fd0 | #ffffff\nExtérieur | #ffffff | #1e3fd0 | manches"
