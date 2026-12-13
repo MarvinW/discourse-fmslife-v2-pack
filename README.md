@@ -746,7 +746,7 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 
 Tout autre nom fonctionne aussi, dans un style neutre en capitales. `Texte / Sous-texte` met un sponsor sur deux lignes (`Banco Minho / Seguros`).
 
-Toujours présents sur un maillot généré : cadre, col rond, épaules et emmanchures, texture discrète du tissu ; couleur des marquages choisie automatiquement pour rester lisible.
+Toujours présents sur un maillot généré : cadre sombre avec ombre, col rond, texture discrète du tissu ; couleur des marquages choisie automatiquement pour rester lisible.
 
 - Un emoji seul sur une ligne : blason (avant la première saison pour toutes, sinon pour cette saison). Sans blason : écusson aux initiales du club.
 - Une ligne de texte seule après un maillot : note sous ce maillot.
