@@ -56,3 +56,6 @@ en:
   scout:
     bouton: "Insert a scout report"
     exemple: "Club: :flag: Club actuel\nPoste: MC\nÂge: 20 ans\nValeur: 12 M€\nNiveau: 3\nPotentiel: 4,5\nConnaissance: 70\nRecommandation: B\nPoints forts\nVision du jeu\nEndurance\nPoints faibles\nJeu de tête\nAvis\nUn joueur à suivre de près."
+  interview:
+    bouton: "Insert an interview"
+    exemple: "Le chapô : le contexte de l'interview.\n\nQ: Votre première question ?\nR: La réponse.\n\nQ: Une deuxième question ?\nR: Une autre réponse.\n\n> La phrase forte à mettre en avant."

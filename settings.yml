@@ -154,8 +154,13 @@ module_scout:
   default: true
   description: "Rapport de scout : balise [wrap=scout] (fiche du joueur supervisé, étoiles, connaissance, note de recommandation A+ à E, points forts et faibles, avis du recruteur), et bouton dans l'éditeur"
 
+module_interview:
+  type: bool
+  default: true
+  description: "Interview : balise [wrap=interview] (portrait, logo du média, titre, chapô, questions et réponses, citations en exergue), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced » ni « binoculars » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel et Rapport de scout de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced », « binoculars » ni « microphone » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel, Rapport de scout et Interview de l'éditeur)"

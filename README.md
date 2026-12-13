@@ -39,6 +39,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_objectifs` | `scss/objectifs.scss`, `javascripts/discourse/api-initializers/fms-objectifs.js`, `locales/` | objectifs de la direction (statut, importance, confiance) à partir de la balise `[wrap=objectifs]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_duel` | `scss/duel.scss`, `javascripts/discourse/api-initializers/fms-duel.js`, `locales/` | duel de deux joueurs ou clubs à partir de la balise `[wrap=duel]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_scout` | `scss/scout.scss`, `javascripts/discourse/api-initializers/fms-scout.js`, `locales/` | rapport de recrutement à partir de la balise `[wrap=scout]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_interview` | `scss/interview.scss`, `javascripts/discourse/api-initializers/fms-interview.js`, `locales/` | interview question-réponse à partir de la balise `[wrap=interview]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -437,6 +438,27 @@ Un buteur prêt pour un grand club. Le prix est élevé, mais justifié.
 - `[wrap=radar]…[/wrap]` dans le rapport : radar à droite de la carte (sous la fiche sur mobile). Avec une 2e colonne (joueur actuel au même poste), le joueur supervisé est en surbrillance ; sans `legende`, la légende devient « nom | Joueur actuel ». Libellés courts (DÉF, PHY…) et radar à la hauteur de la fiche, comme la photo.
 - `Points forts`, `Points faibles`, `Avis` : titres de section, chaque ligne suivante (ou puce) en est un élément.
 - Attributs : `nom`, `recruteur`, `date` (signature), `titre` (« Rapport de recrutement »), `tampon` (« Confidentiel »).
+
+## Interview (`module_interview`)
+```text
+[wrap=interview media="abola" nom="Sérgio Mata" role="Attaquant · Vianense" date="3 février 2046" auteur="J. Silva" titre="« Je veux gagner un titre ici »"]
+![portrait](upload://…)
+Auteur d'un triplé face à Benfica, l'attaquant revient sur sa saison record.
+
+Q: Sérgio, trois buts ce soir : votre plus beau match ?
+R: Sans doute. Mais le plus important, c'est la victoire.
+
+Q: On parle de vous à Manchester…
+R: Je suis heureux ici. **Je veux gagner un titre avec Vianense.**
+
+> Je veux gagner un titre ici.
+[/wrap]
+```
+
+- Image seule en haut : portrait de l'interviewé ; texte avant la première question : chapô.
+- `Q:` (ou `Question :`) : question, en couleur ; `R:` (ou `Réponse :`) : réponse, marquée des initiales de `nom`. Les lignes suivantes sans préfixe prolongent la réponse.
+- `> citation` : grande citation en exergue, signée `nom`. Un titre `##` dans le corps devient un intertitre.
+- Attributs : `media` (mêmes journaux et logos que l'article de presse, ou un nom libre), `nom`, `role`, `date`, `auteur` (« Propos recueillis par… »), `titre` (sinon le premier `#`), `genre` (« Interview »).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

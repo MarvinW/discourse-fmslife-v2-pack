@@ -1,0 +1,269 @@
+// Module « interview » : entretien question-réponse, construit par
+// javascripts/discourse/api-initializers/fms-interview.js
+// Logo du média : mêmes images que l'article de presse (logo_<journal>).
+@if $module_interview == "true" {
+
+  .d-wrap.fms-interview-source > p,
+  .d-wrap.fms-interview-source > ul,
+  .d-wrap.fms-interview-source > ol,
+  .d-wrap.fms-interview-source > blockquote,
+  .d-wrap.fms-interview-source > h1,
+  .d-wrap.fms-interview-source > h2,
+  .d-wrap.fms-interview-source > h3,
+  .d-wrap.fms-interview-source > h4,
+  .d-wrap.fms-interview-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-interview-source {
+    container: fmsinterview / inline-size;
+  }
+
+  .fms-interview {
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  // --- en-tête
+  .fms-interview__tete {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(10px, 3cqw, 20px);
+    padding: clamp(10px, 3cqw, 18px);
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--fv-accent) 30%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-interview__portrait {
+    flex: none;
+
+    img {
+      display: block;
+      width: clamp(84px, 22cqw, 160px) !important;
+      height: 100% !important;
+      min-height: clamp(110px, 28cqw, 200px);
+      object-fit: cover;
+      object-position: top;
+      border: 0.15rem solid var(--fv-accent);
+      border-radius: 0.6em;
+      box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  .fms-interview__textes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4em;
+    min-width: 0;
+  }
+
+  .fms-interview__surtitre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  // logo du média sur pastille claire (comme l'article de presse)
+  .fms-interview__media {
+    display: inline-flex;
+    align-items: center;
+    height: clamp(24px, 5.5cqw, 32px);
+    padding: 0.25em 0.6em;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0.5em;
+    background: rgba(255, 255, 255, 0.88);
+    box-sizing: border-box;
+
+    img {
+      display: block;
+      width: auto !important;
+      height: 100% !important;
+      max-width: 9em;
+      object-fit: contain;
+    }
+
+    &.--texte {
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85em;
+      white-space: nowrap;
+    }
+  }
+
+  .fms-interview__genre {
+    padding: 0.1em 0.55em;
+    border-radius: 0.3em;
+    background: var(--fv-accent);
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .fms-interview__titre {
+    font-size: clamp(18px, 5cqw, 30px);
+    font-weight: 900;
+    line-height: 1.12;
+    text-shadow: 0 0.06em 0.3em rgba(0, 0, 0, 0.5);
+    overflow-wrap: anywhere;
+  }
+
+  .fms-interview__qui {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 0.6em;
+    font-size: 0.95em;
+
+    b {
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    span {
+      opacity: 0.8;
+      font-size: 0.9em;
+    }
+  }
+
+  .fms-interview__date {
+    font-size: 0.78em;
+    opacity: 0.7;
+  }
+
+  // --- chapô
+  .fms-interview__chapo {
+    padding: 0.8em clamp(10px, 3cqw, 18px) 0;
+    font-size: 1.05em;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  // --- corps
+  .fms-interview__corps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55em;
+    padding: 0.8em clamp(10px, 3cqw, 18px) clamp(10px, 3cqw, 18px);
+  }
+
+  .fms-interview__q,
+  .fms-interview__r {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
+    gap: 0.6em;
+    align-items: start;
+  }
+
+  .fms-interview__marque {
+    display: grid;
+    place-items: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 50%;
+    font-size: 0.8em;
+    font-weight: 900;
+    line-height: 1;
+    margin-top: 0.05em;
+  }
+
+  .fms-interview__q {
+    margin-top: 0.35em;
+
+    .fms-interview__marque {
+      background: var(--fv-accent);
+      color: #fff;
+    }
+
+    .fms-interview__texte {
+      color: var(--fv-accent);
+      font-weight: 800;
+    }
+  }
+
+  .fms-interview__r .fms-interview__marque {
+    border: 0.12rem solid var(--fv-ligne);
+    color: var(--primary-medium);
+  }
+
+  .fms-interview__texte {
+    line-height: 1.5;
+
+    img:not(.emoji) {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.4em;
+    }
+  }
+
+  .fms-interview__intertitre {
+    margin-top: 0.5em;
+    padding-bottom: 0.2em;
+    border-bottom: 0.1rem solid var(--fv-ligne);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  // --- citation en exergue
+  .fms-interview__exergue {
+    position: relative;
+    margin: 0.5em 0;
+    padding: 0.6em 1em 0.6em 2.6em;
+    border-top: 0.15rem solid var(--fv-accent);
+    border-bottom: 0.15rem solid var(--fv-accent);
+
+    &::before {
+      content: "«";
+      position: absolute;
+      left: 0.1em;
+      top: 0.05em;
+      color: var(--fv-accent);
+      font-size: 3em;
+      font-weight: 900;
+      line-height: 1;
+    }
+  }
+
+  .fms-interview__citation {
+    font-size: clamp(16px, 4cqw, 22px);
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.3;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .fms-interview__auteur {
+    margin-top: 0.3em;
+    color: var(--fv-accent);
+    font-size: 0.8em;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    &::before {
+      content: "— ";
+    }
+  }
+
+  // --- étroit : portrait plus petit
+  @container fmsinterview (max-width: 420px) {
+    .fms-interview__portrait img {
+      width: 78px !important;
+      min-height: 100px;
+    }
+  }
+}
