@@ -118,11 +118,42 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 
 - Une ligne par équipe, dans l'ordre : `logo nom | J G N P Bm Be`. Différence de buts et points (3/1/0) calculés ; un 7e nombre remplace les points (pénalité…).
 - `*` devant le nom, ou nom en gras (`**Vianense**`) : équipe du joueur, surlignée (couleur du thème ou du jelly). Survol d'une ligne : teinte de la couleur d'accent.
-- `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, Copa Libertadores, Copa Sudamericana, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. 56 championnats (formats 2025-2026, phase régulière ; approximatif pour les ligues à play-offs) :
-  - Europe D1 : ligue1, premierleague, liga, seriea, bundesliga, ligaportugal, eredivisie, jupilerproleague, premiership (Écosse), superlig, superleaguesuisse, bundesligaautriche, superligadanemark, eliteserien, allsvenskan, ekstraklasa, chanceliga, superleaguegrece, hnl, superligaserbie, superligaroumanie, upl, rpl ;
-  - Europe D2 : ligue2, championship, leagueone, leaguetwo, liga2, serieb, bundesliga2, ligaportugal2, eerstedivisie, challengerproleague, scottishchampionship, tff1lig, challengeleague, 2ligaautriche, 1divisiondanemark, obosligaen, superettan, 1ligapologne ;
-  - Amérique du Sud : brasileirao, brasileiraob, ligaprofesional (tableau annuel), primeranacional (par groupe), primerachili, primerabchili, ligabetplay, torneobetplay, primerauruguay, segundauruguay, ligapro, ligaprob, liga1perou, liga2perou, primeraparaguay.
-  Majuscules, accents et espaces ignorés ; alias par pays (bresil, argentine, suisse, chili2…). Liste `CHAMPIONNATS` dans `fms-classement.js`.
+- `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, Copa Libertadores, Copa Sudamericana, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. 56 championnats couverts nativement (formats 2025-2026, phase régulière ; approximatif pour les ligues à play-offs). Majuscules, accents et espaces ignorés (`Liga Portugal` = `ligaportugal`). Liste `CHAMPIONNATS` et `ALIAS` dans `fms-classement.js` :
+
+| Pays | 1re division (code) | Divisions inférieures (code) | Autres noms acceptés |
+|---|---|---|---|
+| France | Ligue 1 (`ligue1`) | Ligue 2 (`ligue2`) | `l1`, `l2` |
+| Angleterre | Premier League (`premierleague`) | Championship (`championship`), League One (`leagueone`), League Two (`leaguetwo`) | `pl`, `epl`, `efl` |
+| Espagne | LaLiga (`liga`) | LaLiga 2 (`liga2`) | `laliga`, `ligaea`, `segunda`, `laliga2`, `ligahypermotion` |
+| Italie | Serie A (`seriea`) | Serie B (`serieb`) | `calcio` |
+| Allemagne | Bundesliga (`bundesliga`) | 2. Bundesliga (`bundesliga2`) | `bl`, `2bundesliga`, `zweitebundesliga` |
+| Portugal | Liga Portugal (`ligaportugal`) | Liga Portugal 2 (`ligaportugal2`) | `ligabetclic`, `ligaportugalbetclic`, `primeiraliga`, `ligasabseg`, `segundaliga` |
+| Pays-Bas | Eredivisie (`eredivisie`) | Eerste Divisie (`eerstedivisie`) | `keukenkampioendivisie` |
+| Belgique | Jupiler Pro League (`jupilerproleague`) | Challenger Pro League (`challengerproleague`) | `proleague`, `jpl`, `cpl` |
+| Écosse | Scottish Premiership (`premiership`) | Scottish Championship (`scottishchampionship`) | `spfl`, `championshipecosse` |
+| Turquie | Süper Lig (`superlig`) | TFF 1. Lig (`tff1lig`) | `trendyollig`, `1lig` |
+| Suisse | Super League (`superleaguesuisse`) | Challenge League (`challengeleague`) | `suisse` |
+| Autriche | Bundesliga (`bundesligaautriche`) | 2. Liga (`2ligaautriche`) | `autriche` |
+| Danemark | Superliga (`superligadanemark`) | 1. Division (`1divisiondanemark`) | `danemark` |
+| Norvège | Eliteserien (`eliteserien`) | OBOS-ligaen (`obosligaen`) | `norvege`, `1divisjon` |
+| Suède | Allsvenskan (`allsvenskan`) | Superettan (`superettan`) | `suede` |
+| Pologne | Ekstraklasa (`ekstraklasa`) | I liga (`1ligapologne`) | `pologne`, `1liga` |
+| Tchéquie | Chance Liga (`chanceliga`) | | `tchequie`, `fortunaliga` |
+| Grèce | Super League (`superleaguegrece`) | | `grece` |
+| Croatie | HNL (`hnl`) | | `croatie` |
+| Serbie | SuperLiga (`superligaserbie`) | | `serbie` |
+| Roumanie | SuperLiga (`superligaroumanie`) | | `roumanie`, `liga1roumanie` |
+| Ukraine | Premier League (`upl`) | | `ukraine` |
+| Russie | Premier League (`rpl`), sans places européennes | | `russie` |
+| Brésil | Brasileirão Série A (`brasileirao`) | Brasileirão Série B (`brasileiraob`) | `bresil`, `brasil`, `serieabresil`, `seriebbresil` |
+| Argentine | Liga Profesional (`ligaprofesional`), tableau annuel | Primera Nacional (`primeranacional`), par groupe | `argentine`, `lpf`, `argentine2` |
+| Chili | Primera División (`primerachili`) | Primera B (`primerabchili`) | `chili`, `chili2` |
+| Colombie | Liga BetPlay (`ligabetplay`), reclassement | Torneo BetPlay (`torneobetplay`) | `colombie`, `colombie2` |
+| Uruguay | Primera División (`primerauruguay`) | Segunda División (`segundauruguay`) | `uruguay`, `uruguay2` |
+| Équateur | LigaPro (`ligapro`) | LigaPro Serie B (`ligaprob`) | `equateur`, `equateur2` |
+| Pérou | Liga 1 (`liga1perou`) | Liga 2 (`liga2perou`) | `perou`, `perou2` |
+| Paraguay | Primera División (`primeraparaguay`) | | `paraguay` |
+
 - `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, lib, sud, afc, caf, concacaf, ofc, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
 - `debut=15` : rang de la première ligne, pour un extrait (bas de tableau).
 - Les lignes d'une zone ont leur contour et leur liseré à la couleur de la zone.
@@ -683,6 +714,7 @@ Compétitions | Liga Portugal | Liga 2 | Taça de Portugal | Ligue Europa
 - Saisons en colonnes (la dernière visible, défilement horizontal au-delà), compétitions en lignes.
 - `saison | compétition : résultat | …` ; la compétition peut aussi être un emoji (`:taca: 1/4`). `Compétitions | A | B…` (facultatif) fixe l'ordre des lignes et leurs logos.
 - Un pion par résultat, avec le résultat en bref (`7e`, `1/4`, `★` pour un titre, `F` pour une finale perdue ; le détail au survol). Couleur devinée d'après le résultat : neutre par défaut, pour une qualification continentale bleu (Ligue des champions), orange (Europa League) ou vert fluo (Conference League), bleu par défaut pour une autre, vert sapin pour une montée, rouge pour une descente, argent pour une finale perdue ou une place de vice-champion, doré avec un éclat qui passe pour un titre. Forcer : `!!` (titre), `!` (couleur du thème) ou `.` (neutre) en début de résultat.
+- Mots reconnus pour une qualification continentale : `qualif` avec une coupe, ou directement `Ligue des champions`, `Champions`, `LdC`, `C1` (bleu), `Europa`, `C3` (orange), `Conference`, `C4` (vert fluo), `Europe`, `Libertadores`, `Sudamericana`, `continental`, `AFC`, `CAF`, `CONCACAF` (bleu). Montée : `montée`, `promu`, `promotion`, `accession`. Descente : `descente`, `relégué`, `relégation`. Titre : un résultat qui commence par `Champion`, `Vainqueur`, `Titre`, `Sacre`, `Gagnant`, `1er`, `1re` ou 🏆. Finale perdue : `Finale`, `Finaliste`, `Vice`, `2e` (pas `1/2`, `demi`, `quart`…).
 - Un titre (Champion, Vainqueur…) dans l'élite (la première compétition de la ligne `Compétitions`, ou l'attribut `division="Liga Portugal"`) compte aussi comme qualification en Ligue des champions : pion doré avec une pastille bleue, compté dans le bilan. Un titre suivi d'une précision (« Vainqueur, Champions », « Champion, qualif Europa », « …, Conference ») prend une pastille orange ou verte.
 - Logo en tête de ligne : un emoji avant le nom dans la ligne `Compétitions` (`:laliga: Liga EA Sport`) ; le logo remplace alors le nom (affiché au survol).
 - Bilan en haut (titres, montées, qualifications, finales, descentes) ; apparition de gauche à droite quand la frise arrive à l'écran.
