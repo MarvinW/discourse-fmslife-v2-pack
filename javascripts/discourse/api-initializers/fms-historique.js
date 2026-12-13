@@ -328,10 +328,11 @@ function rendreFrise(bloc) {
       if (ev.type !== "titre") {
         return;
       }
-      const t = sansAccent(ev.resultat);
-      if (/qualif/.test(t)) {
-        ev.qualif = /(conference|\bc4\b)/.test(t) ? "c4" : /(europa|\bc3\b)/.test(t) ? "c3" : "c1";
-      } else if (cle === elite && /^(champion|1er|1re|titre|sacre)/.test(t)) {
+      // ce qui suit le titre : « Vainqueur, Champions », « Champion, qualif Europa »
+      const suite = sansAccent(ev.resultat).split(",").slice(1).join(",");
+      if (/(qualif|europe|\bldc\b|champions|europa|conference|\bc[134]\b)/.test(suite)) {
+        ev.qualif = /(conference|\bc4\b)/.test(suite) ? "c4" : /(europa|\bc3\b)/.test(suite) ? "c3" : "c1";
+      } else if (cle === elite) {
         ev.qualif = "c1";
       }
     })
