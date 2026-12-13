@@ -377,6 +377,21 @@ Avantage Mata, plus décisif dans les grands matchs.
 - 1re ligne à deux colonnes : les noms (émoji/logo, couleur `#hex` facultative) ; 2e ligne à deux colonnes : sous-titres.
 - Lignes `statistique | gauche | droite` : barre partagée, meilleure valeur en couleur ; 4e colonne `-` si la plus petite valeur l'emporte.
 - Score des statistiques remportées en haut ; lignes sans `|` : verdict.
+- Sans photo, le logo (émoji ou image) placé devant le nom s'affiche en grand : idéal pour un duel de clubs.
+- `style="derby"` : ambiance guerrière (« DERBY » en lettres de feu, camps séparés par une fracture, épées croisées, braises, verdict façon tampon) ; animations coupées si l'utilisateur réduit les animations.
+
+```text
+[wrap=duel style="derby" titre="Derby du Minho · J23"]
+:vianense: Vianense #7c3aed | :braga: SC Braga #dc2626
+3e · 52 pts | 4e · 49 pts
+Victoires | 4 | 3
+Buts marqués | 41 | 38
+Buts encaissés | 18 | 22 | -
+Possession moyenne | 54 % | 51 %
+Cartons rouges | 1 | 3 | -
+Il n'en restera qu'un.
+[/wrap]
+```
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

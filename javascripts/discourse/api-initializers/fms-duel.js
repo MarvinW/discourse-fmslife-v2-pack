@@ -19,6 +19,10 @@
 //    « - » (ou « inv ») indique que la plus petite valeur l'emporte
 //  - lignes sans « | » : verdict, en bas
 //  - le nombre de statistiques remportées par chacun est calculé
+//  - sans photo, le logo (émoji ou image) placé devant le nom s'affiche en
+//    grand : pratique pour un duel de clubs
+//  - style="derby" : ambiance guerrière (feu, épées croisées, braises) ;
+//    le titre s'affiche sous « DERBY »
 
 import { apiInitializer } from "discourse/lib/api";
 import { normaliser } from "../lib/fms-normaliser";
@@ -87,6 +91,10 @@ function lireLignes(bloc) {
     .filter((c) => c.length > 1 || c[0].texte || c[0].imgs.length);
 }
 
+// épées croisées (ambiance derby)
+const EPEES =
+  '<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l17 17M4 4h5M4 4v5"/><path d="M28 4L11 21M28 4h-5M28 4v5"/><path d="M18.5 23.5l5-5M8.5 18.5l5 5"/><path d="M22 23l4 4M10 23l-4 4"/></g></svg>';
+
 // « 38 M€ » → 38 ; « 7,62 » → 7.62 ; « 1 200 » → 1200
 function nombre(t) {
   const m = (t || "").replace(/[\s  ]/g, "").match(/-?\d+(?:[.,]\d+)?/);
@@ -132,7 +140,8 @@ export function rendreDuel(bloc) {
     }
   });
 
-  const racine = creer("div", "fms-duel fms-visuel");
+  const derby = /^derby$/i.test(bloc.dataset.style || "");
+  const racine = creer("div", `fms-duel fms-visuel${derby ? " --derby" : ""}`);
   const noms = identites[0] ? identites[0].map(lireNom) : [];
   noms.forEach((n, i) => {
     if (n.couleur) {
@@ -140,7 +149,15 @@ export function rendreDuel(bloc) {
     }
   });
 
-  if (bloc.dataset.titre) {
+  if (derby) {
+    racine.appendChild(creer("div", "fms-duel__braises"));
+    const t = creer("div", "fms-duel__derby");
+    t.appendChild(creer("span", "fms-duel__derby-mot", "Derby"));
+    if (bloc.dataset.titre) {
+      t.appendChild(creer("span", "fms-duel__titre", bloc.dataset.titre));
+    }
+    racine.appendChild(t);
+  } else if (bloc.dataset.titre) {
     racine.appendChild(creer("div", "fms-duel__titre", bloc.dataset.titre));
   }
 
@@ -168,9 +185,23 @@ export function rendreDuel(bloc) {
     if (score[cote] > score[cote === "a" ? "b" : "a"]) {
       bloc_.classList.add("--devant");
     }
-    if (photos[i]) {
-      const ph = creer("div", "fms-duel__photo");
-      ph.appendChild(photos[i]);
+    // photo, sinon logo placé devant le nom (affiché en grand)
+    let visuel = photos[i];
+    let logo = false;
+    if (!visuel && noms[i]) {
+      const premier = noms[i].noeuds.find(
+        (n) => n.nodeName === "IMG" || (n.nodeType === Node.TEXT_NODE && n.textContent.trim())
+      );
+      if (premier?.nodeName === "IMG") {
+        visuel = premier;
+        logo = true;
+        noms[i].noeuds = noms[i].noeuds.filter((n) => n !== premier);
+        ["width", "height", "style", "loading"].forEach((a) => visuel.removeAttribute(a));
+      }
+    }
+    if (visuel) {
+      const ph = creer("div", `fms-duel__photo${logo ? " --logo" : ""}`);
+      ph.appendChild(visuel);
       bloc_.appendChild(ph);
     }
     const id = creer("div", "fms-duel__id");
@@ -190,7 +221,11 @@ export function rendreDuel(bloc) {
     if (i === 0) {
       const sc = creer("div", "fms-duel__score");
       sc.appendChild(creer("span", "--a", String(score.a)));
-      sc.appendChild(creer("span", "fms-duel__vs", "VS"));
+      const vs = creer("span", "fms-duel__vs", derby ? "" : "VS");
+      if (derby) {
+        vs.innerHTML = EPEES;
+      }
+      sc.appendChild(vs);
       sc.appendChild(creer("span", "--b", String(score.b)));
       tete.appendChild(sc);
     }

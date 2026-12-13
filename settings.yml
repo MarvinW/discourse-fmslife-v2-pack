@@ -147,7 +147,7 @@ module_objectifs:
 module_duel:
   type: bool
   default: true
-  description: "Duel : balise [wrap=duel] (deux joueurs ou clubs face à face, statistique par statistique, avec score et verdict), et bouton dans l'éditeur"
+  description: "Duel : balise [wrap=duel] (deux joueurs ou clubs face à face, statistique par statistique, avec score et verdict ; ambiance guerrière avec style=derby), et bouton dans l'éditeur"
 
 svg_icons:
   type: list

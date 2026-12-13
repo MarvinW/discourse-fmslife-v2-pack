@@ -80,6 +80,14 @@
     }
   }
 
+  // logo de club en grand (pas de photo)
+  .fms-duel__photo.--logo img {
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    filter: drop-shadow(0 0.2em 0.5em rgba(0, 0, 0, 0.5));
+  }
+
   .fms-duel__joueur.--a { --c: var(--duel-a); }
   .fms-duel__joueur.--b { --c: var(--duel-b); }
 
@@ -203,6 +211,208 @@
     border-radius: 0.6em;
     background: color-mix(in srgb, var(--fv-accent) 8%, transparent);
     font-style: italic;
+  }
+
+  // ================= ambiance derby =================
+  .fms-duel.--derby {
+    --feu: #ff5a1f;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 0.12rem solid color-mix(in srgb, var(--feu) 60%, #000);
+    border-radius: 0.3em;
+    color: #fff;
+    background: #0a0808;
+    box-shadow: inset 0 0 3em rgba(0, 0, 0, 0.9);
+
+    // les deux camps, séparés par une fracture en éclair
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+
+    &::before {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--duel-a) 55%, #000), transparent 75%);
+      clip-path: polygon(0 0, 54% 0, 47% 38%, 53% 40%, 45% 72%, 50% 74%, 44% 100%, 0 100%);
+    }
+
+    &::after {
+      background:
+        linear-gradient(270deg, color-mix(in srgb, var(--duel-b) 55%, #000), transparent 75%),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 9px);
+      clip-path: polygon(55% 0, 100% 0, 100% 100%, 45% 100%, 51% 74%, 46% 72%, 54% 40%, 48% 38%);
+    }
+
+    .fms-duel__photo img {
+      border-radius: 0.2em;
+      box-shadow: 0 0 1.2em color-mix(in srgb, var(--c) 70%, transparent);
+    }
+
+    .fms-duel__photo.--logo img {
+      box-shadow: none;
+      filter: drop-shadow(0 0 0.6em color-mix(in srgb, var(--c) 80%, transparent))
+        drop-shadow(0 0.2em 0.4em #000);
+    }
+
+    .fms-duel__nom {
+      color: #fff;
+      font-style: italic;
+      text-transform: uppercase;
+      text-shadow: 0 0 0.6em var(--c), 0 0.1em 0.2em #000;
+    }
+
+    .fms-duel__sous {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .fms-duel__score {
+      font-size: clamp(26px, 8cqw, 46px);
+      font-style: italic;
+      text-shadow: 0 0 0.4em currentColor;
+    }
+
+    .fms-duel__vs {
+      display: grid;
+      place-items: center;
+      width: 1.1em;
+      height: 1.1em;
+      padding: 0;
+      border: 0;
+      color: var(--feu);
+      font-size: 1em;
+      filter: drop-shadow(0 0 0.25em var(--feu));
+      animation: fms-duel-pulse 1.8s ease-in-out infinite;
+
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    // valeurs gagnantes : blanc lumineux (la couleur du camp se perdrait sur son fond)
+    .fms-duel__stat.--a .fms-duel__val.--a,
+    .fms-duel__stat.--b .fms-duel__val.--b {
+      color: #fff;
+      text-shadow: 0 0 0.5em var(--feu);
+    }
+
+    .fms-duel__score .--a,
+    .fms-duel__score .--b {
+      color: #fff;
+    }
+
+    .fms-duel__lib {
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.72em;
+    }
+
+    .fms-duel__barre {
+      gap: 0.35em;
+      height: 0.55em;
+      // marge pour la pointe des barres inclinées
+      padding: 0 0.25em;
+      box-sizing: border-box;
+
+      span {
+        border-radius: 0;
+        transform: skewX(-20deg);
+      }
+    }
+
+    .fms-duel__stat.--a .fms-duel__barre .--a,
+    .fms-duel__stat.--b .fms-duel__barre .--b {
+      box-shadow: 0 0 0.6em var(--c);
+    }
+
+    .fms-duel__verdict {
+      position: relative;
+      width: fit-content;
+      max-width: 90%;
+      margin: 1em auto 0.2em;
+      padding: 0.3em 1em;
+      border: 0.15rem solid var(--feu);
+      border-radius: 0.2em;
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--feu);
+      font-style: normal;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transform: rotate(-2deg);
+      box-shadow: 0 0 1em color-mix(in srgb, var(--feu) 40%, transparent);
+    }
+  }
+
+  .fms-duel__derby {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0.6em;
+
+    .fms-duel__titre {
+      margin: 0.2em 0 0;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+
+  .fms-duel__derby-mot {
+    font-size: clamp(34px, 12cqw, 72px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(0deg, #ff2a00 10%, #ff8a00 50%, #ffe08a 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 0.25em rgba(255, 90, 31, 0.7));
+    transform: skewX(-8deg);
+  }
+
+  // braises qui montent
+  .fms-duel__braises {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, #ffb347 0 1.5px, transparent 2.5px),
+      radial-gradient(circle, #ff5a1f 0 1px, transparent 2px),
+      radial-gradient(circle, #ffd27a 0 1px, transparent 2px);
+    background-size: 90px 140px, 130px 170px, 70px 110px;
+    background-position: 10px 0, 50px 30px, 30px 60px;
+    opacity: 0.55;
+    mask-image: linear-gradient(to top, #000, transparent 85%);
+    animation: fms-duel-braises 9s linear infinite;
+  }
+
+  @keyframes fms-duel-braises {
+    to {
+      background-position: 10px -420px, 50px -480px, 30px -380px;
+    }
+  }
+
+  @keyframes fms-duel-pulse {
+    50% {
+      transform: scale(1.15);
+      filter: drop-shadow(0 0 0.5em #ff5a1f);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-duel__braises,
+    .fms-duel.--derby .fms-duel__vs {
+      animation: none;
+    }
   }
 
   // --- étroit : photo au-dessus du nom
