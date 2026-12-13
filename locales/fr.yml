@@ -91,3 +91,6 @@ fr:
   rivalite:
     bouton: "Insérer une rivalité avec un entraîneur"
     exemple: "2050/51 | :spain: | Club adverse | Liga | 2-1 | Buteur (55)\n2050/51 | :spain: | Club adverse | Coupe | 0-1 | Buteur (45)"
+  affluence:
+    bouton: "Insérer le suivi d'affluence"
+    exemple: "2050/51 | 4 120 | 7 850\n2051/52 | 6 540 | 10 200\nRecord | 10 200 | Adversaire, 2051/52"

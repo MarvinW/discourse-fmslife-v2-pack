@@ -1,0 +1,347 @@
+// Module « affluence » : spectateurs saison par saison, construit par
+// javascripts/discourse/api-initializers/fms-affluence.js
+@if $module_affluence == "true" {
+
+  .d-wrap.fms-af-source > p,
+  .d-wrap.fms-af-source > ul,
+  .d-wrap.fms-af-source > ol,
+  .d-wrap.fms-af-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-af-source {
+    container: fmsaf / inline-size;
+  }
+
+  .fms-af {
+    --af-moy: var(--fv-accent);
+    --af-max: #f5b301;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // --- bandeau
+  .fms-af__tete {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 5em;
+    padding: clamp(12px, 3.5cqw, 20px) clamp(12px, 3.5cqw, 18px);
+    background: linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+    overflow: hidden;
+
+    &.--photo {
+      min-height: clamp(130px, 30cqw, 210px);
+    }
+  }
+
+  .fms-af__photo {
+    position: absolute;
+    inset: 0;
+
+    img {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none;
+      object-fit: cover;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 20%, rgba(0, 0, 0, 0.82));
+    }
+  }
+
+  .fms-af__textes {
+    position: relative;
+    min-width: 0;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  }
+
+  .fms-af__surtitre {
+    font-size: 0.72em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: color-mix(in srgb, var(--fv-accent) 55%, #fff);
+  }
+
+  .fms-af__stade {
+    font-size: clamp(19px, 5.2cqw, 30px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+
+  .fms-af__sous {
+    margin-top: 0.2em;
+    font-size: 0.85em;
+    opacity: 0.85;
+  }
+
+  // --- chiffres clés
+  .fms-af__kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 0.45em;
+    padding: 0.8em clamp(10px, 3cqw, 16px);
+    border-bottom: 0.1rem solid var(--fv-ligne);
+  }
+
+  .fms-af__kpi {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15em;
+    min-width: 0;
+    padding: 0.5em 0.35em;
+    border: 0.08rem solid var(--fv-ligne);
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--primary) 4%, var(--secondary));
+    text-align: center;
+
+    > b {
+      font-size: 1.45em;
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    > span {
+      font-size: 0.66em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary-medium);
+    }
+
+    &.--principal > b {
+      color: color-mix(in srgb, var(--af-moy) 75%, var(--primary));
+    }
+
+    &.--record > b {
+      color: color-mix(in srgb, var(--af-max) 80%, var(--primary));
+    }
+  }
+
+  .fms-af__evo {
+    font-size: 0.72em;
+    font-weight: 800;
+    color: var(--primary-medium);
+
+    &.--hausse {
+      color: #16a34a;
+    }
+
+    &.--baisse {
+      color: #dc2626;
+    }
+  }
+
+  .fms-af__contexte {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    font-size: 0.72em;
+    color: var(--primary-medium);
+
+    img {
+      width: 1.3em !important;
+      height: 1.3em !important;
+      vertical-align: middle;
+    }
+  }
+
+  .fms-af__jauge {
+    display: block;
+    width: 80%;
+    height: 0.4em;
+    margin-top: 0.2em;
+    border-radius: 1em;
+    background: var(--fv-ligne);
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--af-moy);
+    }
+  }
+
+  // --- graphique
+  .fms-af__graph {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: clamp(4px, 1.6cqw, 12px);
+    height: clamp(160px, 36cqw, 240px);
+    padding: 1.4em clamp(10px, 3cqw, 16px) 0.4em;
+  }
+
+  .fms-af__col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .fms-af__zone {
+    position: relative;
+    flex: 1;
+    border-bottom: 0.1rem solid var(--fv-bord);
+  }
+
+  .fms-af__cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 0.1rem dashed color-mix(in srgb, var(--primary) 30%, transparent);
+    border-bottom: 0;
+    border-radius: 0.3em 0.3em 0 0;
+    background: color-mix(in srgb, var(--primary) 4%, transparent);
+  }
+
+  .fms-af__barre {
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: 0;
+    border-radius: 0.3em 0.3em 0 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--af-moy) 85%, #fff), var(--af-moy));
+    opacity: 0.75;
+
+    b {
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      transform: translateX(-50%);
+      margin-bottom: 0.15em;
+      font-size: clamp(9px, 2.2cqw, 12px);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+  }
+
+  .--actuelle .fms-af__barre {
+    opacity: 1;
+    box-shadow: 0 0 0.8em color-mix(in srgb, var(--af-moy) 45%, transparent);
+  }
+
+  .fms-af__max {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    height: 0;
+    border-top: 0.18rem solid var(--af-max);
+    z-index: 1;
+  }
+
+  .fms-af__saison {
+    margin-top: 0.3em;
+    font-size: clamp(9px, 2.3cqw, 12px);
+    font-weight: 800;
+    text-align: center;
+    color: var(--primary-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .fms-af__saison .--court {
+    display: none;
+  }
+
+  .--actuelle .fms-af__saison {
+    color: var(--primary);
+  }
+
+  .fms-af__legende {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em 1.1em;
+    padding: 0.4em clamp(10px, 3cqw, 16px) 0.8em;
+    font-size: 0.75em;
+    color: var(--primary-medium);
+
+    span::before {
+      content: "";
+      display: inline-block;
+      width: 0.9em;
+      height: 0.9em;
+      margin-right: 0.35em;
+      border-radius: 0.2em;
+      vertical-align: -0.1em;
+    }
+
+    .--moyenne::before {
+      background: var(--af-moy);
+    }
+
+    .--max::before {
+      height: 0;
+      border-top: 0.18rem solid var(--af-max);
+      vertical-align: 0.25em;
+    }
+
+    .--cap::before {
+      border: 0.1rem dashed color-mix(in srgb, var(--primary) 40%, transparent);
+      box-sizing: border-box;
+    }
+  }
+
+  .fms-af__texte {
+    padding: 0.7em clamp(10px, 3cqw, 16px);
+    border-top: 0.1rem solid var(--fv-ligne);
+    font-style: italic;
+    color: var(--primary-high);
+
+    p {
+      margin: 0.2em 0;
+    }
+  }
+
+  // --- étroit
+  @container fmsaf (max-width: 540px) {
+    .fms-af__kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row;
+    }
+
+    .fms-af__kpi:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .fms-af__barre b {
+      font-size: 8px;
+    }
+
+    .fms-af__graph[style*="--n: 5"],
+    .fms-af__graph[style*="--n: 6"],
+    .fms-af__graph[style*="--n: 7"],
+    .fms-af__graph[style*="--n: 8"],
+    .fms-af__graph[style*="--n: 9"],
+    .fms-af__graph[style*="--n: 1"]:not([style*="--n: 1;"]) {
+      .fms-af__saison .--long {
+        display: none;
+      }
+
+      .fms-af__saison .--court {
+        display: inline;
+      }
+    }
+  }
+}

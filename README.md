@@ -49,6 +49,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_historique` | `scss/historique.scss`, `javascripts/discourse/api-initializers/fms-historique.js`, `lib/fms-trophees.js`, `locales/` | historique d'une compétition à partir de la balise `[wrap=historique]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_joueursaison` | `scss/joueursaison.scss`, `javascripts/discourse/api-initializers/fms-joueursaison.js`, `locales/` | carte du joueur de la saison à partir de la balise `[wrap=joueursaison]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_rivalite` | `scss/rivalite.scss`, `javascripts/discourse/api-initializers/fms-rivalite.js`, `locales/` | bilan face à un autre entraîneur à partir de la balise `[wrap=rivalite]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_affluence` | `scss/affluence.scss`, `javascripts/discourse/api-initializers/fms-affluence.js`, `locales/` | suivi des spectateurs saison par saison à partir de la balise `[wrap=affluence]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -680,6 +681,26 @@ Révélation de la saison, il a gagné sa place chez les pros.
 - Bilan calculé : victoires, nuls, défaites, barre tricolore, buts marqués et encaissés, différence, pourcentage de victoires.
 - Première image : photo de l'adversaire ; deuxième image : ta photo, pour un face-à-face.
 - Attributs : `coach` (adversaire), `moi`, `club` (ton club), `titre` (« Rivalité »).
+
+## Affluence (`module_affluence`)
+```text
+[wrap=affluence club="Vianense" stade="Estádio Dr. José de Matos" capacite="12000"]
+![photo du stade](upload://…)
+2050/51 | 4 120 | 7 850
+2051/52 | 6 540 | 10 200
+2052/53 | 9 870 | 12 000
+2053/54 | 13 450 | 15 000 | 15000
+Record | 15 000 | :porto: FC Porto, 2053/54
+Le stade a été agrandi à 15 000 places à l'été 2053.
+[/wrap]
+```
+
+- Une ligne par saison : `saison | moyenne | [meilleure affluence] | [capacité]`. La capacité d'une ligne remplace l'attribut `capacite` (agrandissement du stade).
+- `Record | nombre | contexte` : record historique (sinon la meilleure affluence des saisons).
+- Nombres acceptés : `6 540`, `6.540`, `6540`, `6,5k`.
+- Calculé : moyenne de la dernière saison et évolution, taux de remplissage, progression depuis la première saison, graphique (barres de moyenne, trait doré de meilleure affluence, capacité en pointillés).
+- Première image : photo du stade en bandeau. Les autres lignes : texte sous le graphique.
+- Attributs : `club`, `stade`, `capacite`, `titre` (« Affluence »).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
