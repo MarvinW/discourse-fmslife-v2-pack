@@ -175,7 +175,18 @@ function typeResultat(t) {
     return { niveau: 1, type: type || "" };
   }
   if (type || force === 2) {
-    return { niveau: 2, type: type || "fort" };
+    // couleur de la coupe d'Europe visée : C1 bleu, C3 orange, C4 vert
+    const sous =
+      type !== "europe"
+        ? ""
+        : /(conference|\bc4\b)/.test(s)
+          ? "c4"
+          : /(europa|\bc3\b)/.test(s)
+            ? "c3"
+            : /(champion|\bldc\b|\bc1\b)/.test(s)
+              ? "c1"
+              : "";
+    return { niveau: 2, type: type || "fort", sous };
   }
   return { niveau: 1, type: "" };
 }
@@ -365,7 +376,7 @@ function rendreFrise(bloc) {
       if (ev) {
         cel.classList.add("--present");
         // pion : le résultat en bref, coloré selon l'événement ; le détail au survol
-        const m = creer("span", `fms-frise__pion --n${ev.niveau}${ev.type ? ` --${ev.type}` : ""}`, pionCourt(ev));
+        const m = creer("span", `fms-frise__pion --n${ev.niveau}${ev.type ? ` --${ev.type}` : ""}${ev.sous ? ` --${ev.sous}` : ""}`, pionCourt(ev));
         m.title = `${s.nom} · ${c.nom} : ${ev.resultat}`;
         cel.appendChild(m);
       }
@@ -389,7 +400,9 @@ function rendreFrise(bloc) {
   const legende = creer("div", "fms-frise__legende");
   [
     ["", "Résultat"],
-    ["--europe", "Qualif. continentale"],
+    ["--c1", "Qualif. Ligue des champions"],
+    ["--c3", "Qualif. Europa League"],
+    ["--c4", "Qualif. Conference League"],
     ["--montee", "Montée"],
     ["--descente", "Descente"],
     ["--finale", "Finale perdue"],

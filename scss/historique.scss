@@ -335,6 +335,9 @@
     --fr-montee: #22c55e;
     --fr-descente: #ef4444;
     --fr-europe: #3b82f6;
+    --fr-c1: #2563eb;
+    --fr-c3: #f97316;
+    --fr-c4: #16a34a;
     --fr-finale: #a8b3c2;
     --fr-lab: clamp(84px, 18cqw, 130px);
     --fr-col: 44px;
@@ -533,6 +536,9 @@
     &.--montee { --fr-c: var(--fr-montee); }
     &.--descente { --fr-c: var(--fr-descente); }
     &.--europe { --fr-c: var(--fr-europe); }
+    &.--c1 { --fr-c: var(--fr-c1); }
+    &.--c3 { --fr-c: var(--fr-c3); }
+    &.--c4 { --fr-c: var(--fr-c4); }
     &.--finale { --fr-c: var(--fr-finale); color: #1b2230; }
     &.--fort { --fr-c: var(--fv-accent); }
 
@@ -591,6 +597,9 @@
     }
 
     .--europe::before { background: var(--fr-europe); }
+    .--c1::before { background: var(--fr-c1); }
+    .--c3::before { background: var(--fr-c3); }
+    .--c4::before { background: var(--fr-c4); }
     .--montee::before { background: var(--fr-montee); }
     .--descente::before { background: var(--fr-descente); }
     .--finale::before { background: var(--fr-finale); }
