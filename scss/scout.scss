@@ -30,6 +30,7 @@
   // --- bandeau
   .fms-scout__bandeau {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.8em;
@@ -186,20 +187,20 @@
     }
   }
 
-  // --- recommandation
+  // --- recommandation : cartouche dans le bandeau
   .fms-scout__reco {
     --r: #eab308;
 
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
     align-items: center;
-    gap: 0.2em;
-    width: 7.5em;
-    padding: 0.5em 0.4em;
+    gap: 0.45em;
+    margin-left: auto;
+    padding: 0.15em 0.6em 0.15em 0.2em;
     border: 0.12rem solid var(--r);
-    border-radius: 0.6em;
-    background: color-mix(in srgb, var(--r) 12%, transparent);
-    text-align: center;
+    border-radius: 0.5em;
+    background: rgba(0, 0, 0, 0.35);
+    color: #fff;
+    min-width: 0;
 
     &.--aplus { --r: #3b82f6; }
     &.--a { --r: #22c55e; }
@@ -210,24 +211,71 @@
   }
 
   .fms-scout__reco-lib {
-    color: var(--primary-medium);
-    font-size: 0.65em;
+    order: 2;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.62em;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
 
   .fms-scout__reco-note {
-    color: var(--r);
-    font-size: 2.4em;
+    order: 1;
+    display: grid;
+    place-items: center;
+    min-width: 1.5em;
+    padding: 0 0.2em;
+    border-radius: 0.3em;
+    background: var(--r);
+    color: #111;
+    font-size: 1.35em;
     font-weight: 900;
-    line-height: 1;
+    line-height: 1.2;
   }
 
   .fms-scout__reco-avis {
-    font-size: 0.72em;
+    order: 3;
+    font-size: 0.8em;
     font-weight: 700;
-    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  // --- radar comparatif à droite
+  .fms-scout__haut.--radar {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.9fr);
+
+    &:not(:has(.fms-scout__photo)) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    }
+  }
+
+  .fms-scout__radar {
+    align-self: center;
+    min-width: 0;
+
+    > .d-wrap {
+      margin: 0;
+    }
+
+    .fms-radar {
+      margin: 0;
+      padding: 0.4em 0.3em 0.3em;
+      border: 0.1rem solid var(--fv-ligne);
+      border-radius: 0.6em;
+      background: color-mix(in srgb, var(--primary) 3%, transparent);
+    }
+
+    .fms-radar__titre {
+      font-size: 0.75em;
+    }
+
+    .fms-radar__legende {
+      flex-wrap: wrap;
+      gap: 0.2em 0.9em;
+      font-size: 0.72em;
+    }
   }
 
   // --- points forts / faibles
@@ -300,27 +348,24 @@
     text-align: right;
   }
 
-  // --- étroit : note sous l'identité, photo plus petite
-  @container fmsscout (max-width: 500px) {
+  // --- étroit : radar sous la fiche, cartouche sur sa propre ligne
+  @container fmsscout (max-width: 560px) {
     .fms-scout__haut,
-    .fms-scout__haut:not(:has(.fms-scout__photo)) {
+    .fms-scout__haut.--radar,
+    .fms-scout__haut:not(:has(.fms-scout__photo)),
+    .fms-scout__haut.--radar:not(:has(.fms-scout__photo)) {
       grid-template-columns: auto minmax(0, 1fr);
     }
 
-    .fms-scout__haut:not(:has(.fms-scout__photo)) .fms-scout__centre {
+    .fms-scout__haut:not(:has(.fms-scout__photo)) .fms-scout__centre,
+    .fms-scout__radar {
       grid-column: 1 / -1;
     }
 
     .fms-scout__reco {
-      grid-column: 1 / -1;
-      flex-direction: row;
-      width: auto;
-      gap: 0.6em;
-      text-align: left;
-    }
-
-    .fms-scout__reco-note {
-      font-size: 1.8em;
+      order: 3;
+      flex-basis: 100%;
+      margin-left: 0;
     }
   }
 }

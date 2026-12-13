@@ -27,6 +27,11 @@
 //  - « Points forts », « Points faibles », « Avis » ouvrent une section ;
 //    chaque ligne (ou puce) qui suit en est un élément
 //  - recruteur / date : signature du rapport
+//  - recommandation : cartouche dans le bandeau du rapport
+//  - un [wrap=radar]…[/wrap] placé dans le rapport s'affiche à droite de la
+//    carte ; avec une 2e colonne (joueur actuel au même poste), le joueur
+//    supervisé est en surbrillance. Sans legende="…", la légende devient
+//    « nom du joueur | Joueur actuel ».
 
 import { apiInitializer } from "discourse/lib/api";
 import { normaliser } from "../lib/fms-normaliser";
@@ -48,6 +53,15 @@ const simplifier = (t) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .trim();
+
+// texte d'un nœud, sans la légende des grandes images : une fois publiée,
+// une grande image est enveloppée (div.lightbox-wrapper) avec son nom de
+// fichier et ses dimensions dans un .meta caché, à ne pas lire comme du texte
+const texteDe = (n) =>
+  n.nodeType === Node.ELEMENT_NODE &&
+  (n.classList.contains("lightbox-wrapper") || n.querySelector("img:not(.emoji):not(.avatar)"))
+    ? ""
+    : n.textContent || "";
 
 const estEmoji = (img) => img.classList.contains("emoji");
 
@@ -79,7 +93,7 @@ function lireLignes(bloc) {
       return {
         noeuds,
         imgs,
-        texte: noeuds.map((n) => n.textContent).join("").replace(/\s+/g, " ").trim(),
+        texte: noeuds.map(texteDe).join("").replace(/\s+/g, " ").trim(),
       };
     })
     .filter((l) => l.texte || l.imgs.length);
@@ -205,6 +219,14 @@ export function rendreScout(bloc) {
   // --- bandeau
   const bandeau = creer("div", "fms-scout__bandeau");
   bandeau.appendChild(creer("span", "fms-scout__type", d.titre || "Rapport de recrutement"));
+  const note = lireNote(profil.recommandation?.texte);
+  if (note) {
+    const r = creer("span", `fms-scout__reco --${note.cle}`);
+    r.appendChild(creer("span", "fms-scout__reco-lib", "Recommandation"));
+    r.appendChild(creer("span", "fms-scout__reco-note", note.code));
+    r.appendChild(creer("span", "fms-scout__reco-avis", note.avis));
+    bandeau.appendChild(r);
+  }
   bandeau.appendChild(creer("span", "fms-scout__tampon", d.tampon || "Confidentiel"));
   racine.appendChild(bandeau);
 
@@ -266,13 +288,23 @@ export function rendreScout(bloc) {
   }
   haut.appendChild(centre);
 
-  const note = lireNote(profil.recommandation?.texte);
-  if (note) {
-    const r = creer("div", `fms-scout__reco --${note.cle}`);
-    r.appendChild(creer("span", "fms-scout__reco-lib", "Recommandation"));
-    r.appendChild(creer("span", "fms-scout__reco-note", note.code));
-    r.appendChild(creer("span", "fms-scout__reco-avis", note.avis));
-    haut.appendChild(r);
+  // radar imbriqué : dessiné par son module, déplacé à droite de la carte
+  const radar = bloc.querySelector(':scope > div.d-wrap[data-wrap="radar"]');
+  if (radar) {
+    const nomJoueur = d.nom || "Joueur supervisé";
+    if (!radar.dataset.legende) {
+      radar.dataset.legende = `${nomJoueur}|Joueur actuel`;
+      // radar déjà dessiné avec la légende par défaut : on la corrige
+      const leg = radar.querySelector(".fms-radar__legende");
+      if (leg) {
+        leg.querySelector(".--a").textContent = nomJoueur;
+        leg.querySelector(".--b").textContent = "Joueur actuel";
+      }
+    }
+    const col = creer("div", "fms-scout__radar");
+    col.appendChild(radar);
+    haut.appendChild(col);
+    haut.classList.add("--radar");
   }
   racine.appendChild(haut);
 

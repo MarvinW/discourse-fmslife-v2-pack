@@ -38,6 +38,15 @@ function creer(tag, classe, texte) {
   return el;
 }
 
+// texte d'un nœud, sans la légende des grandes images : une fois publiée,
+// une grande image est enveloppée (div.lightbox-wrapper) avec son nom de
+// fichier et ses dimensions dans un .meta caché, à ne pas lire comme du texte
+const texteDe = (n) =>
+  n.nodeType === Node.ELEMENT_NODE &&
+  (n.classList.contains("lightbox-wrapper") || n.querySelector("img:not(.emoji):not(.avatar)"))
+    ? ""
+    : n.textContent || "";
+
 const estEmoji = (img) => img.classList.contains("emoji");
 
 // lignes du bloc : chaque champ garde ses nœuds (émojis, gras…)
@@ -84,7 +93,7 @@ function lireLignes(bloc) {
         return {
           noeuds: c,
           imgs,
-          texte: c.map((n) => n.textContent).join("").replace(/\s+/g, " ").trim(),
+          texte: c.map(texteDe).join("").replace(/\s+/g, " ").trim(),
         };
       });
     })

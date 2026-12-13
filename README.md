@@ -407,6 +407,17 @@ Niveau: 4
 Potentiel: 4,5
 Connaissance: 85
 Recommandation: A
+[wrap=radar titre="Comparaison au poste"]
+Défense | 6 | 7
+Physique | 16 | 15
+Vitesse | 15 | 17
+Vision du jeu | 12 | 13
+Attaque | 18 | 15
+Technique | 15 | 14
+Jeu aérien | 17 | 11
+Mental | 16 | 14
+[/wrap]
+
 Points forts
 Finition clinique
 Excellent jeu de tête
@@ -419,8 +430,10 @@ Un buteur prêt pour un grand club. Le prix est élevé, mais justifié.
 [/wrap]
 ```
 
-- Image seule sur une ligne : photo du joueur.
-- Lignes `Clé: valeur` : fiche ; `Poste` en pastille, `Niveau` et `Potentiel` en étoiles (0 à 5, demi-étoiles), `Connaissance` en jauge (%), `Recommandation` en note A+ à E (texte libre après la note pour remplacer l'avis par défaut : `B+ : à surveiller`).
+- Image seule sur une ligne : photo du joueur, à gauche de la fiche.
+- Lignes `Clé: valeur` : fiche ; `Poste` en pastille, `Niveau` et `Potentiel` en étoiles (0 à 5, demi-étoiles), `Connaissance` en jauge (%).
+- `Recommandation` : note A+ à E en cartouche dans le bandeau (texte libre après la note pour remplacer l'avis par défaut : `B+ : à surveiller`).
+- `[wrap=radar]…[/wrap]` dans le rapport : radar à droite de la carte (sous la fiche sur mobile). Avec une 2e colonne (joueur actuel au même poste), le joueur supervisé est en surbrillance ; sans `legende`, la légende devient « nom | Joueur actuel ».
 - `Points forts`, `Points faibles`, `Avis` : titres de section, chaque ligne suivante (ou puce) en est un élément.
 - Attributs : `nom`, `recruteur`, `date` (signature), `titre` (« Rapport de recrutement »), `tampon` (« Confidentiel »).
 
