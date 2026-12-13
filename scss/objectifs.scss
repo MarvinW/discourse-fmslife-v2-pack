@@ -1,0 +1,242 @@
+// Module « objectifs » : attentes de la direction, construit par
+// javascripts/discourse/api-initializers/fms-objectifs.js
+// Lignes façon classement : coins arrondis, liseré gauche à la couleur du statut.
+@if $module_objectifs == "true" {
+
+  .d-wrap.fms-objectifs-source > p,
+  .d-wrap.fms-objectifs-source > ul,
+  .d-wrap.fms-objectifs-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-objectifs-source {
+    container: fmsobjectifs / inline-size;
+  }
+
+  .fms-objectifs {
+    --ob-ok: #22c55e;
+    --ob-plus: #3b82f6;
+    --ob-cours: #eab308;
+    --ob-danger: #f97316;
+    --ob-rate: #ef4444;
+
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.8em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  // --- en-tête
+  .fms-objectifs__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em 1.2em;
+    margin-bottom: 0.7em;
+  }
+
+  .fms-objectifs__titre {
+    font-size: 1.05em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .fms-objectifs__saison {
+    color: var(--fv-accent);
+    font-size: 0.85em;
+    font-weight: 700;
+  }
+
+  .fms-objectifs__confiance {
+    --c: var(--ob-cours);
+
+    flex: 0 1 18em;
+    min-width: 12em;
+
+    &.--excellente { --c: var(--ob-plus); }
+    &.--bonne { --c: var(--ob-ok); }
+    &.--moyenne { --c: var(--ob-cours); }
+    &.--fragile { --c: var(--ob-danger); }
+    &.--critique { --c: var(--ob-rate); }
+  }
+
+  .fms-objectifs__confiance-haut {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6em;
+    font-size: 0.8em;
+
+    b {
+      color: var(--c);
+      white-space: nowrap;
+    }
+  }
+
+  .fms-objectifs__confiance-lib {
+    color: var(--primary-medium);
+  }
+
+  .fms-objectifs__jauge {
+    height: 0.5em;
+    margin-top: 0.25em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), var(--c));
+    }
+  }
+
+  // --- lignes
+  .fms-objectifs__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+  }
+
+  .fms-objectifs__ligne {
+    --st: var(--ob-cours);
+
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr) auto;
+    grid-template-areas: "dom texte statut";
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.4em 0.6em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.35em solid var(--st);
+    border-radius: 0.6em;
+
+    &.--ok { --st: var(--ob-ok); }
+    &.--plus { --st: var(--ob-plus); }
+    &.--danger { --st: var(--ob-danger); }
+
+    &.--rate {
+      --st: var(--ob-rate);
+
+      .fms-objectifs__texte {
+        opacity: 0.7;
+      }
+    }
+
+    // pas de domaine : l'objectif prend la place
+    &:not(:has(.fms-objectifs__domaine)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "texte statut";
+    }
+  }
+
+  .fms-objectifs__domaine {
+    grid-area: dom;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--fv-accent);
+    font-size: 0.78em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+
+    img.emoji {
+      width: 1.3em;
+      height: 1.3em;
+    }
+  }
+
+  .fms-objectifs__texte {
+    grid-area: texte;
+    min-width: 0;
+  }
+
+  .fms-objectifs__importance {
+    display: inline-block;
+    margin-left: 0.5em;
+    padding: 0 0.45em;
+    border: 0.1rem solid currentColor;
+    border-radius: 0.4em;
+    font-size: 0.68em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    vertical-align: 0.15em;
+    white-space: nowrap;
+
+    &.--haute { color: var(--ob-rate); }
+    &.--moyenne { color: var(--ob-danger); }
+    &.--basse { color: var(--primary-medium); }
+  }
+
+  .fms-objectifs__statut {
+    grid-area: statut;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.1em 0.55em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--st) 18%, transparent);
+    color: var(--st);
+    font-size: 0.8em;
+    font-weight: 800;
+    white-space: nowrap;
+
+    svg {
+      width: 1.1em;
+      height: 1.1em;
+    }
+  }
+
+  // --- bilan et commentaire
+  .fms-objectifs__bilan {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.5em;
+    margin-top: 0.5em;
+    font-size: 0.85em;
+    color: var(--primary-medium);
+
+    b {
+      color: var(--primary);
+      font-size: 1.2em;
+    }
+  }
+
+  .fms-objectifs__commentaire {
+    margin-top: 0.6em;
+    padding: 0.5em 0.8em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.35em solid var(--fv-accent);
+    border-radius: 0.6em;
+    background: color-mix(in srgb, var(--fv-accent) 8%, transparent);
+    font-style: italic;
+  }
+
+  // --- étroit : domaine au-dessus de l'objectif
+  @container fmsobjectifs (max-width: 480px) {
+    .fms-objectifs__ligne {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "dom statut"
+        "texte texte";
+      row-gap: 0.2em;
+
+      &:not(:has(.fms-objectifs__domaine)) {
+        grid-template-areas: "texte statut";
+      }
+    }
+
+    .fms-objectifs__confiance {
+      flex-basis: 100%;
+    }
+  }
+}

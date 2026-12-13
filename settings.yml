@@ -139,8 +139,13 @@ module_affiche:
   default: true
   description: "Affiche d'avant-match : balise [wrap=affiche] (face-à-face façon « Matchday » aux couleurs des deux clubs, forme récente, enjeu), et bouton dans l'éditeur"
 
+module_objectifs:
+  type: bool
+  default: true
+  description: "Objectifs de la direction : balise [wrap=objectifs] (attentes du board avec statut et importance, jauge de confiance, commentaire du président), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie » ni « ticket » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart et Affiche d'avant-match de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket » ni « list-check » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match et Objectifs de la direction de l'éditeur)"

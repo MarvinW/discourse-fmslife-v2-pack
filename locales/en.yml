@@ -47,3 +47,6 @@ en:
   affiche:
     bouton: "Insert a matchday poster"
     exemple: ":flag: Équipe A #1d4ed8\n:flag: Équipe B #dc2626\nUn match pour l'histoire ?"
+  objectifs:
+    bouton: "Insert board expectations"
+    exemple: "Championnat | Terminer dans le top 4 | en cours | essentiel\nCoupe | Atteindre les quarts | atteint | important\nJeunes | Lancer des joueurs formés au club | en cours | souhaité\nLa direction attend une qualification européenne."

@@ -36,6 +36,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_radar` | `scss/radar.scss`, `javascripts/discourse/api-initializers/fms-radar.js`, `locales/` | radar d'attributs façon FM à partir de la balise `[wrap=radar]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
 | `module_pizza` | `scss/pizza.scss`, `javascripts/discourse/api-initializers/fms-pizza.js`, `locales/` | pizza chart façon Electric Panther à partir de la balise `[wrap=pizza]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
 | `module_affiche` | `scss/affiche.scss`, `javascripts/discourse/api-initializers/fms-affiche.js`, `locales/` | affiche d'avant-match façon « Matchday » à partir de la balise `[wrap=affiche]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_objectifs` | `scss/objectifs.scss`, `javascripts/discourse/api-initializers/fms-objectifs.js`, `locales/` | objectifs de la direction (statut, importance, confiance) à partir de la balise `[wrap=objectifs]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -337,6 +338,24 @@ Le premier trophée majeur de l'histoire du club ?
 - 1re ligne : club à domicile, 2e ligne : club à l'extérieur (logo émoji ou image, nom, couleur `#hex` facultative qui teinte son côté de l'affiche).
 - Lignes suivantes : accroche / enjeu. Une photo envoyée dans le bloc sert de fond.
 - `competition`, `date`, `heure` (en grand au centre, sinon « VS »), `lieu`, `titre` (« Matchday » par défaut), `forme="VVNDV|DVVVN"` (5 derniers résultats de chaque club, V/N/D).
+
+## Objectifs de la direction (`module_objectifs`)
+```text
+[wrap=objectifs titre="Attentes de la direction" saison="2046/47" confiance="78"]
+:trophy: Championnat | Terminer dans le top 4 | atteint | essentiel
+:taca: Coupe | Atteindre les demi-finales | en cours | important
+:star: Europe | Sortir de la phase de ligue | raté | souhaité
+:baby: Jeunes | Lancer **3 joueurs** du centre de formation | dépassé
+:moneybag: Finances | Respecter le budget salarial | menacé | essentiel
+Le président salue une saison ambitieuse, mais attend désormais un trophée.
+[/wrap]
+```
+
+- Une ligne par objectif : `domaine | objectif | statut | importance` (domaine et importance facultatifs : `objectif | statut` suffit).
+- Statut : `atteint`, `dépassé`, `en cours` (par défaut), `menacé`, `raté` (synonymes : réussi, ok, échoué, manqué, en danger…).
+- Importance : `essentiel`, `important`, `souhaité`.
+- `confiance` : 0 à 100 ou une note de A à F → jauge et mention (Excellente, Bonne, Moyenne, Fragile, Critique).
+- Lignes sans `|` : commentaire de la direction. Bilan « Objectifs atteints » calculé.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
