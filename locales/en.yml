@@ -29,3 +29,6 @@ en:
   match:
     bouton: "Insert a match report"
     exemple: "12' | but Buteur (Passeur) |\n30' | | jaune Joueur\n60' | remp Sortant > Entrant |\nPossession | 55% | 45%\nTirs | 12 | 8"
+  social:
+    bouton: "Insert a social media post"
+    exemple: "Texte du post avec #hashtag\n\n---\n\nSupporter (@pseudo) · 1 h\nUne réponse"

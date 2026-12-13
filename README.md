@@ -30,6 +30,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_joueur` | `scss/joueur.scss`, `javascripts/discourse/api-initializers/fms-joueur.js`, `locales/` | fiche joueur à partir de la balise `[wrap=joueur]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_mercato` | `scss/mercato.scss`, `javascripts/discourse/api-initializers/fms-mercato.js`, `locales/` | arrivées, départs et bilan à partir de la balise `[wrap=mercato]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_match` | `scss/match.scss`, `javascripts/discourse/api-initializers/fms-match.js`, `locales/` | feuille de match détaillée à partir de la balise `[wrap=match]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_social` | `scss/social.scss`, `javascripts/discourse/api-initializers/fms-social.js`, `locales/` | faux posts de réseaux sociaux à partir de la balise `[wrap=social]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -231,6 +232,24 @@ Tirs | 17 | 9
 - Attributs : `dom`, `ext` (logo en émoji + nom, couleur `#rrggbb` facultative pour les barres), `score`, `competition`, `lieu`, `date`, `homme` (homme du match), `note`.
 - Ligne qui commence par une minute (`12'`, `45+2'`) : événement, dans la 2e colonne pour l'équipe à domicile, la 3e pour l'extérieur. Mot-clé en tête : `but`, `pen`, `csc`, `raté` (penalty manqué), `jaune`, `2jaune`, `rouge`, `remp` (`sortant > entrant`), `blessure`, `var` ; ou un émoji (`:soccer:`, `:yellow_square:`…). Passeur entre parenthèses.
 - Autres lignes : statistiques `libellé | domicile | extérieur`, en barres face à face ; la meilleure valeur est en gras.
+
+## Réseaux sociaux (`module_social`)
+```text
+[wrap=social nom="Mercato Insider" pseudo="mercato_insider" certifie=oui date="2 h" likes="48,2 k" partages="9 k" reponses="1,1 k" vues="2,4 M"]
+🚨 S.Mata vers le Real Madrid, c'est fait ! #Vianense
+
+---
+
+Ultra Vianense (@ultra_minho) · 1 h
+Impossible…
+[/wrap]
+```
+
+- Corps en Markdown libre ; les images envoyées deviennent les médias (1 à 4 en grille). `#hashtags` et `@pseudos` en couleur.
+- `---` sépare les messages : sans nouvel auteur, c'est la suite du fil (trait entre les avatars) ; une ligne `Nom (@pseudo) · date` en tête change d'auteur (réponse). `✓` après le nom : certifié ; image sur la ligne : avatar.
+- Attributs : `nom`, `pseudo`, `avatar` (`:emoji:` ou adresse d'image ; sinon initiales colorées), `certifie` (`oui` bleu, `or` doré), `date`, `likes`, `partages`, `reponses`, `vues`, `couleur`.
+- `reseau=insta` : en-tête avec anneau de story, photo(s) carrées en carrousel, `likes` en « J'aime », légende, `reponses` en « Afficher les N commentaires », messages suivants en commentaires ; `lieu` sous le pseudo.
+- Un `---` collé sous une ligne en fait un titre en Markdown : le module le remet en texte suivi d'un séparateur.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

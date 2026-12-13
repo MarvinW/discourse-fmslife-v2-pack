@@ -29,3 +29,6 @@ fr:
   match:
     bouton: "Insérer une feuille de match"
     exemple: "12' | but Buteur (Passeur) |\n30' | | jaune Joueur\n60' | remp Sortant > Entrant |\nPossession | 55% | 45%\nTirs | 12 | 8"
+  social:
+    bouton: "Insérer un post de réseau social"
+    exemple: "Texte du post avec #hashtag\n\n---\n\nSupporter (@pseudo) · 1 h\nUne réponse"
