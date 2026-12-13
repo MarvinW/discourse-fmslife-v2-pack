@@ -73,7 +73,8 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Logo : un émoji (taille moyenne) ou une image envoyée (grand logo, 200 px max conseillé).
 - `//` coupe le nom en deux lignes ; la partie la plus longue s'affiche en petit, à sa place (au-dessus ou en dessous).
 - Buteurs : `Nom minute`, séparés par des virgules ; `pen` ou `csc` après la minute ; `45+2` accepté. Les buts d'un même joueur sont regroupés (`S.Mata 50', 67' (pen)`).
-- Paramètres facultatifs : `competition` (émojis acceptés), `lieu`, `tab="4-3"` (tirs au but).
+- Couleur du club : un code `#rrggbb` (ou `#rgb`) dans le nom (`Benfica #e30613`) teinte son côté du bloc en dégradé et la petite ligne de son nom.
+- Paramètres facultatifs : `competition` (émojis acceptés), `lieu` (dans une bulle, précédé d'une icône de stade), `tab="4-3"` (tirs au but).
 - Le score du perdant est atténué. Couleurs : celles du thème, ou du jelly (bloc `[jelly_…]` ou étiquette du sujet), comme la compo tactique.
 
 ## Classement (`module_classement`)

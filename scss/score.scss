@@ -49,9 +49,21 @@
     }
   }
 
+  // lieu : bulle comme la compétition, contour plus discret
   .fms-score__lieu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.15em 0.7em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
     color: var(--primary-medium);
     font-size: 0.85em;
+
+    img.emoji {
+      width: 1.25em !important;
+      height: 1.25em !important;
+    }
   }
 
   // 3 colonnes : domicile | score | extérieur, puis les buteurs sous chaque équipe
@@ -198,8 +210,8 @@
     text-align: center;
   }
 
-  // couleurs des clubs (code #… dans le nom) : côté teinté, moitié du score,
-  // trait sous le nom, petite ligne du nom
+  // couleurs des clubs (code #… dans le nom) : côté teinté en dégradé, petite
+  // ligne du nom
   .fms-score.--club-dom,
   .fms-score.--club-ext {
     background:
@@ -211,15 +223,6 @@
         color-mix(in srgb, var(--club-ext, transparent) 16%, transparent)
       ),
       var(--secondary);
-
-    .fms-score__chiffres {
-      background: linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--club-dom, var(--fv-fond)) 55%, #000) 50%,
-        color-mix(in srgb, var(--club-ext, var(--fv-fond)) 55%, #000) 50%
-      );
-      color: #fff;
-    }
   }
 
   .fms-score__equipe.--couleur.--dom { --club: var(--club-dom); }
@@ -228,11 +231,6 @@
   .fms-score__equipe.--couleur .fms-score__nom {
     small {
       color: color-mix(in srgb, var(--club) 75%, #fff);
-    }
-
-    span {
-      padding-bottom: 0.08em;
-      border-bottom: 0.12em solid var(--club);
     }
   }
 }

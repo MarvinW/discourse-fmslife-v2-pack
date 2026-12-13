@@ -13,7 +13,7 @@
 //  - nom : « // » coupe le nom en deux lignes, la partie la plus longue en petit
 //    (Sport Lisboa de // Benfica, Vianense // Sporting Club)
 //  - couleur du club : un code #rrggbb (ou #rgb) dans le nom (Benfica #e30613) ;
-//    elle teinte le côté du club, sa moitié du score et le trait sous son nom
+//    elle teinte le côté du club (dégradé) et la petite ligne de son nom
 //  - buteurs : « Nom minute », séparés par des virgules ; « pen » ou « csc » après
 //    la minute (S.Mata 67 pen). Les buts d'un même joueur sont regroupés.
 // Paramètres facultatifs : competition (émojis acceptés), lieu, tab="4-3" (tirs au but).
@@ -248,7 +248,13 @@ export function rendreScore(bloc) {
       tete.appendChild(c);
     }
     if (lieu) {
-      tete.appendChild(creer("span", "fms-score__lieu", lieu));
+      const l = creer("span", "fms-score__lieu");
+      const stade = imageEmoji("stadium");
+      if (stade) {
+        l.appendChild(stade);
+      }
+      l.appendChild(creer("span", "", lieu));
+      tete.appendChild(l);
     }
     score.appendChild(tete);
   }
