@@ -1,0 +1,372 @@
+// Module « infirmerie » : bulletin médical, construit par
+// javascripts/discourse/api-initializers/fms-infirmerie.js
+@if $module_infirmerie == "true" {
+
+  .d-wrap.fms-infirmerie-source > p,
+  .d-wrap.fms-infirmerie-source > ul,
+  .d-wrap.fms-infirmerie-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-infirmerie-source {
+    container: fmsinfirmerie / inline-size;
+  }
+
+  .fms-infirmerie {
+    --if-longue: #ef4444;
+    --if-moyenne: #f97316;
+    --if-legere: #eab308;
+    --if-incertain: #a78bfa;
+    --if-reprise: #22c55e;
+    --if-carton: #dc2626;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  // --- en-tête
+  .fms-infirmerie__tete {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 3cqw, 16px);
+    padding: clamp(10px, 3cqw, 16px);
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--fv-accent) 26%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-infirmerie__croix {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6em;
+    height: 2.6em;
+    border-radius: 0.6em;
+    background: #fff;
+    color: #e11d48;
+    box-shadow: 0 0.25em 0.9em rgba(0, 0, 0, 0.4);
+
+    svg {
+      width: 1.6em;
+      height: 1.6em;
+    }
+  }
+
+  .fms-infirmerie__textes {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fms-infirmerie__titre {
+    font-size: clamp(18px, 4.8cqw, 26px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .fms-infirmerie__sous {
+    opacity: 0.8;
+  }
+
+  .fms-infirmerie__compte {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+
+    b {
+      font-size: clamp(24px, 6.5cqw, 36px);
+      font-weight: 900;
+    }
+
+    span {
+      font-size: 0.7em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+  }
+
+  // --- répartition
+  .fms-infirmerie__resume {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    padding: 0.6em clamp(10px, 3cqw, 16px);
+    border-bottom: 0.1rem solid var(--fv-ligne);
+  }
+
+  .fms-infirmerie__pastille {
+    --c: var(--fv-accent);
+    padding: 0.1em 0.6em;
+    border: 0.08rem solid color-mix(in srgb, var(--c) 55%, transparent);
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    font-size: 0.8em;
+    font-weight: 700;
+
+    b {
+      font-weight: 900;
+      color: color-mix(in srgb, var(--c) 75%, var(--primary));
+    }
+  }
+
+  .fms-infirmerie .--longue {
+    --c: var(--if-longue);
+  }
+
+  .fms-infirmerie .--moyenne {
+    --c: var(--if-moyenne);
+  }
+
+  .fms-infirmerie .--legere {
+    --c: var(--if-legere);
+  }
+
+  .fms-infirmerie .--incertain {
+    --c: var(--if-incertain);
+  }
+
+  .fms-infirmerie .--reprise {
+    --c: var(--if-reprise);
+  }
+
+  .fms-infirmerie .--suspendu {
+    --c: var(--if-carton);
+  }
+
+  // --- liste
+  .fms-infirmerie__liste {
+    display: grid;
+    gap: 0.5em;
+    padding: 0.75em clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 16px);
+  }
+
+  .fms-infirmerie__section {
+    margin-top: 0.3em;
+    padding-bottom: 0.25em;
+    border-bottom: 0.1rem solid var(--fv-ligne);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary-medium);
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  .fms-infirmerie__joueur {
+    --c: var(--primary-medium);
+    display: grid;
+    grid-template-columns: 3em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75em;
+    padding: 0.5em 0.75em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.3em solid var(--c);
+    border-radius: 0.55em;
+    background: color-mix(in srgb, var(--c) 6%, var(--secondary));
+
+    &.--incertain {
+      border-left-style: dashed;
+    }
+  }
+
+  // silhouette
+  .fms-infirmerie__corps {
+    width: 3em;
+    height: 6em;
+    overflow: visible;
+  }
+
+  .fms-infirmerie__silhouette {
+    fill: color-mix(in srgb, var(--primary) 22%, transparent);
+    stroke: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+
+  .fms-infirmerie__point {
+    fill: var(--c);
+    stroke: var(--secondary);
+    stroke-width: 1.2;
+  }
+
+  .fms-infirmerie__halo {
+    fill: color-mix(in srgb, var(--c) 35%, transparent);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fms-infirmerie-halo 2s ease-out infinite;
+  }
+
+  @keyframes fms-infirmerie-halo {
+    0% {
+      transform: scale(0.5);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-infirmerie__halo {
+      animation: none;
+    }
+  }
+
+  // carton rouge (suspension)
+  .fms-infirmerie__carton {
+    justify-self: center;
+    width: 1.7em;
+    height: 2.4em;
+    border-radius: 0.2em;
+    background: linear-gradient(135deg, #f87171, var(--if-carton));
+    box-shadow: 0 0.2em 0.6em rgba(220, 38, 38, 0.4);
+    transform: rotate(8deg);
+  }
+
+  .fms-infirmerie__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    min-width: 0;
+  }
+
+  .fms-infirmerie__nom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.05em;
+    font-weight: 900;
+    line-height: 1.2;
+
+    img.emoji {
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.15em;
+    }
+  }
+
+  .fms-infirmerie__nom-texte {
+    overflow-wrap: anywhere;
+  }
+
+  .fms-infirmerie__poste {
+    padding: 0.05em 0.4em;
+    border-radius: 0.3em;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary-medium);
+    font-size: 0.68em;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+  }
+
+  .fms-infirmerie__blessure {
+    font-size: 0.9em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .fms-infirmerie__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3em 0.4em;
+
+    > span:not(.fms-infirmerie__note) {
+      padding: 0 0.5em;
+      border-radius: 1em;
+      background: color-mix(in srgb, var(--c) 16%, transparent);
+      color: color-mix(in srgb, var(--c) 78%, var(--primary));
+      font-size: 0.72em;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+  }
+
+  .fms-infirmerie__note {
+    color: var(--primary-medium);
+    font-size: 0.82em;
+    font-style: italic;
+  }
+
+  .fms-infirmerie__duree {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    min-width: 6.5em;
+    text-align: right;
+    line-height: 1.15;
+
+    b {
+      font-size: 1.1em;
+      font-weight: 900;
+      color: color-mix(in srgb, var(--c) 80%, var(--primary));
+      white-space: nowrap;
+    }
+
+    > span:not(.fms-infirmerie__progres) {
+      font-size: 0.75em;
+      color: var(--primary-medium);
+    }
+  }
+
+  .fms-infirmerie__progres {
+    position: relative;
+    width: 100%;
+    height: 0.4em;
+    margin-top: 0.35em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    overflow: hidden;
+
+    span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 1em;
+      background: linear-gradient(90deg, var(--c), var(--if-reprise));
+    }
+  }
+
+  // --- étroit : durée sous le nom
+  @container fmsinfirmerie (max-width: 440px) {
+    .fms-infirmerie__joueur {
+      grid-template-columns: 2.2em minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 0.6em;
+      row-gap: 0.3em;
+    }
+
+    .fms-infirmerie__corps,
+    .fms-infirmerie__carton {
+      grid-row: 1 / 3;
+    }
+
+    .fms-infirmerie__corps {
+      width: 2.2em;
+      height: 4.4em;
+    }
+
+    .fms-infirmerie__duree {
+      grid-column: 2;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.35em;
+      text-align: left;
+    }
+  }
+}

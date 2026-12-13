@@ -70,3 +70,6 @@ fr:
   finances:
     bouton: "Insérer un bilan financier"
     exemple: "Solde bancaire | 48,2 M | 31 M\nBudget transferts | 12 M / 35 M\nRevenus\nDroits TV | 41 M | 36 M\nBilletterie | 22 M\nDépenses\nSalaires | 38 M | 33 M\nTransferts | 45 M"
+  infirmerie:
+    bouton: "Insérer un bulletin de l'infirmerie"
+    exemple: "Joueur (BU) | Entorse de la cheville gauche | 2/3 semaines\nJoueur (MC) | Élongation à l'ischio | 10 jours | incertain pour samedi\nJoueur (DC) | Suspension | 2 matchs"

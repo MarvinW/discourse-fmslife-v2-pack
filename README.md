@@ -43,6 +43,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_palmares` | `scss/palmares.scss`, `javascripts/discourse/api-initializers/fms-palmares.js`, `locales/` | vitrine de trophées à partir de la balise `[wrap=palmares]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_carriere` | `scss/carriere.scss`, `javascripts/discourse/api-initializers/fms-carriere.js`, `locales/` | frise de carrière à partir de la balise `[wrap=carriere]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_finances` | `scss/finances.scss`, `javascripts/discourse/api-initializers/fms-finances.js`, `locales/` | bilan financier à partir de la balise `[wrap=finances]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_infirmerie` | `scss/infirmerie.scss`, `javascripts/discourse/api-initializers/fms-infirmerie.js`, `locales/` | bulletin de l'infirmerie à partir de la balise `[wrap=infirmerie]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -545,6 +546,22 @@ Transferts | 45 M
 - Lignes de section : barre proportionnelle, part de la section et variation (une hausse de dépense est en rouge).
 - Montants : `22 M`, `850 k€`, `1,2 Md`, `1 200 000`, `-3 M`.
 - Attributs : `club`, `saison`, `titre` (« Finances »), `devise` (« € » ; `devise="£"`, ou `devise=""` pour aucune).
+
+## Infirmerie (`module_infirmerie`)
+```text
+[wrap=infirmerie club="Vianense" date="12 mars 2051"]
+:portugal: Rui Pereira (BU) | Rupture des ligaments croisés du genou droit | 7 mois
+Diogo Costa (G) | Entorse de la cheville gauche | 2/3 semaines
+João Silva (MC) | Élongation à l'ischio | 10 jours | incertain pour samedi
+Tiago Mendes (DC) | Suspension | 2 matchs
+[/wrap]
+```
+
+- Ligne `joueur (poste) | blessure | durée | note` (note facultative). Le poste entre parenthèses devient une pastille ; un emoji avant le nom est gardé.
+- La zone touchée (tête, épaule, bras, dos, hanche, adducteurs, ischio, cuisse, genou, mollet, cheville, pied…) et le côté (gauche / droit) placent un point sur une silhouette.
+- Gravité selon la durée restante : légère (≤ 1 semaine), moyenne (≤ 4 semaines), longue durée. Durées : `10 jours`, `3 semaines`, `4 à 6 semaines`, `7 mois`. `2/3 semaines` (écoulé / total) affiche ce qui reste et une barre de rétablissement.
+- `Suspension`, `suspendu`, `carton` : carton rouge à la place de la silhouette. `incertain` ou `doute` : incertain (non compté absent). `reprise` : en reprise.
+- Ligne sans `|` : section. Attributs : `club`, `date`, `titre` (« Infirmerie »). L'en-tête compte les absents et la répartition par gravité.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
