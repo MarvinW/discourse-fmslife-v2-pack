@@ -321,11 +321,26 @@ export function rendreChapitre(bloc) {
         })
         .find(Boolean);
       const m = premier?.textContent.match(/^\s*((?:acte|partie|livre|chapitre|saison)\s*\d+|prologue|introduction|[ée]pilogue)\s*(?:[-–—:·|]\s*)?/i);
-      if (m && m[0].trim().length < premier.textContent.trim().length) {
-        tete.appendChild(creer("span", "fms-chapitre__acte", m[1]));
+      // « Prologue » seul : l'étiquette suffit ; « Acte 1 · Titre » : étiquette + titre
+      const seul = m && m[0].trim().length >= premier.textContent.trim().length;
+      const badge = m ? creer("span", "fms-chapitre__acte", m[1]) : null;
+      if (m) {
         premier.textContent = premier.textContent.replace(m[0], "");
       }
-      tete.appendChild(element(x.tete));
+      const titreGroupe = element(x.tete);
+      if (seul && titreGroupe.nodeName === "A") {
+        // « [Prologue](lien) » : l'étiquette elle-même est le lien
+        titreGroupe.textContent = "";
+        titreGroupe.appendChild(badge);
+        tete.appendChild(titreGroupe);
+      } else {
+        if (badge) {
+          tete.appendChild(badge);
+        }
+        if (!seul) {
+          tete.appendChild(titreGroupe);
+        }
+      }
       g.appendChild(tete);
       if (x.items.length) {
         g.appendChild(liste(x.items));

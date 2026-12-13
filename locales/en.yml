@@ -103,3 +103,6 @@ en:
   newgens:
     bouton: "Insert a youth intake reveal"
     exemple: "Génération | 4\nPrénom Nom | 15 | MC | :portugal: | 4.5 | 2 | Une phrase sur le jeune\nPrénom Nom | 16 | DC | :portugal: | 3.5 | 2"
+  vitrine:
+    bouton: "Insert a shirt showcase"
+    exemple: "Glissez vos images ici, une par ligne.\nLégende | ![maillot](upload://…)"

@@ -53,6 +53,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_maillots` | `scss/maillots.scss`, `javascripts/discourse/api-initializers/fms-maillots.js`, `locales/` | galerie des maillots par saison à partir de la balise `[wrap=maillots]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_merch` | `scss/merch.scss`, `javascripts/discourse/api-initializers/fms-merch.js`, `locales/` | maillots les plus vendus par saison à partir de la balise `[wrap=merch]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_newgens` | `scss/newgens.scss`, `javascripts/discourse/api-initializers/fms-newgens.js`, `locales/` | révélation animée d'une promotion de jeunes à partir de la balise `[wrap=newgens]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_vitrine` | `scss/vitrine.scss`, `javascripts/discourse/api-initializers/fms-vitrine.js`, `locales/` | série de dos de maillots mise en scène à partir de la balise `[wrap=vitrine]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -609,12 +610,14 @@ Une saison pour tout reconquérir, avec un effectif rajeuni.
 - Sommaire en liens : `- [Un premier stage](https://fmslife.fr/t/…)` ou `- Un premier stage | https://fmslife.fr/t/…` rend l'élément cliquable (flèche, couleur au survol).
 - Récit en actes : `acte="3" actes="10" saison="2" numero="12" saisons="26"` affiche « Acte 3 / 10 · Saison 2 », le grand numéro 12 en filigrane et « 12ᵉ saison sur 26 » en bas. `actes` et `saisons` (les totaux) sont facultatifs ; `numero` choisit le grand numéro (sinon l'épisode, ou la saison quand il y a un acte).
 - Acte avec un nom : `acte="0 - Introduction"` affiche « Acte 0 · Introduction » (texte libre aussi : `acte="Prologue"`).
-- Post récapitulatif du récit : une liste imbriquée groupe le sommaire par acte (l'acte en étiquette, ses épisodes numérotés dessous, tous cliquables). `sommaire="Le récit"` renomme « Au sommaire ».
+- Post récapitulatif du récit : une liste imbriquée groupe le sommaire par acte (l'acte en étiquette, ses épisodes numérotés dessous, tous cliquables). `sommaire="Le récit"` renomme « Au sommaire ». `Prologue`, `Introduction` ou `Épilogue` seuls deviennent une étiquette, avec leurs épisodes dessous.
 ```text
 [wrap=chapitre surtitre="Sommaire du récit" club="Vianense SC" sommaire="Tous les épisodes"]
 :vianense:
 La légende du Vianense
 26 saisons, 10 actes : retrouvez chaque épisode ici.
+- Prologue
+  - Le choix du club | https://fmslife.fr/t/…
 - Acte 0 · Introduction
   - Présentation du club | https://fmslife.fr/t/…
   - Le staff | https://fmslife.fr/t/…
@@ -811,6 +814,25 @@ Kofi Mensah | 15 | DC | :ghana: | 3.5 | 2
 - Le meilleur potentiel est la pépite : carte dorée, retournée en dernier.
 - Animation quand le bloc arrive à l'écran : la jauge et les étoiles se remplissent, le verdict tombe (avec reflet et éclats pour une génération dorée), puis les cartes se retournent une à une. Bouton « Rejouer ». Les lecteurs qui ont réduit les animations dans leur système voient directement le résultat.
 - Attributs : `club`, `annee`, `titre` (« Promotion des jeunes »), `verdict` (remplace le verdict automatique).
+
+## Vitrine (`module_vitrine`)
+```text
+[wrap=vitrine titre="Crossover" style="crossover" camps="L. Jackson | Coach Anibal" couleurs="#b3122e | #0a8a5c"]
+Quand deux histoires se croisent.
+1 | ![](upload://…)
+2 | 2051/52 | ![](upload://…)
+[/wrap]
+```
+
+- Une image par maillot (dos maison, captures…), avec une légende facultative avant : `légende | image`. Plusieurs images sur une ligne : un maillot chacune. Un clic agrandit l'image.
+- Lignes de texte sans image : texte de présentation sous le titre.
+- Cadre sombre avec ombre (comme le merch), format 4/5 ; grille sans case vide, dernière rangée centrée ; reflet au survol.
+- `style` :
+  - `grille` (par défaut) : vitrine simple ;
+  - `zoom` : le premier maillot en grand à côté du texte, les autres dessous ;
+  - `retour` : maillots floutés, révélés un par un au clic ou d'un coup avec « Tout révéler » ; la légende (par exemple `:benfica: → :vianense:`) apparaît avec le maillot ;
+  - `crossover` : deux camps (`camps="A | B"`, `couleurs="#c1 | #c2"`), chaque maillot commence par `1` ou `2` (ou le nom du camp) ; numéro de chronologie en coin et compteur en haut.
+- Attributs : `titre` (bandeau « — Titre — »), `surtitre`, `style`, `camps`, `couleurs`.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
