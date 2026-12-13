@@ -38,3 +38,9 @@ en:
   coupe:
     bouton: "Insert a cup bracket"
     exemple: "Demies\n:flag: Équipe A | 2-1 | :flag: Équipe B\n:flag: Équipe C | 1-1 tab 4-3 | :flag: Équipe D\nFinale\n:flag: Équipe A | 21/05 | :flag: Équipe C"
+  radar:
+    bouton: "Insert an attribute radar"
+    exemple: "Défense | 16\nPhysique | 15\nVitesse | 13\nVision du jeu | 12\nAttaque | 10\nTechnique | 12\nJeu aérien | 15\nMental | 16"
+  pizza:
+    bouton: "Insert a pizza chart"
+    exemple: "!Déc/90 | 0,34 | 95 | 0,00 | 0,04 | 0,31\nPCI/90 | 1,19 | 92\nDrb/90 | 2,88 | 97\nInt/90 | 2,88 | 50\nPdA-Dlj/90 | 0,17 | 91\n% pas. | 82,75 | 45\n% Ce | 6,06 | 10\nPasses pr./90 | 7,29 | 80"

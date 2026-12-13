@@ -124,8 +124,18 @@ module_coupe:
   default: true
   description: "Tableau de coupe : balise [wrap=coupe] (tours à élimination directe reliés, vainqueur, parcours de son club), et bouton dans l'éditeur"
 
+module_radar:
+  type: bool
+  default: true
+  description: "Radar d'attributs : balise [wrap=radar] (radar façon FM à la couleur du thème ou du jelly, comparaison possible), aussi dans une fiche joueur, et bouton dans l'éditeur"
+
+module_pizza:
+  type: bool
+  default: true
+  description: "Pizza chart : balise [wrap=pizza] (tranches colorées par centile, façon Electric Panther), aussi dans une fiche joueur, et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope » ni « sitemap » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception et Tableau de coupe de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye » ni « chart-pie » : boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar et Pizza chart de l'éditeur)"

@@ -336,6 +336,37 @@
   }
 
   // mobile : photos au-dessus, parcours sur deux lignes
+  // radar / pizza chart placés dans la fiche
+  .fms-joueur__graphes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0.6em;
+    margin-top: 0.7em;
+    padding-top: 0.6em;
+    border-top: 0.1rem solid var(--fv-ligne);
+
+    &.--n1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    > .d-wrap {
+      min-width: 0;
+      margin: 0;
+    }
+
+    .fms-radar,
+    .fms-pizza {
+      margin: 0;
+      padding: 0.3em 0.2em;
+      border: 0;
+      background: transparent;
+    }
+
+    &.--n1 .fms-radar__figure svg {
+      max-width: 440px;
+    }
+  }
+
   @container fmsjoueur (max-width: 520px) {
     .fms-joueur__haut {
       flex-direction: column;

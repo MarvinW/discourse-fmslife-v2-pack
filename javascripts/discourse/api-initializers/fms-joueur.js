@@ -26,6 +26,8 @@
 //    marque une ligne en sélection ; !pret un prêt
 //  - totaux calculés en bas du parcours (clubs et sélection séparés)
 //  - nom : « Prénom Nom » (le nom en grand) ou « Prénom // Nom »
+//  - [wrap=radar]…[/wrap] et [wrap=pizza]…[/wrap] placés dans la fiche :
+//    graphiques en bas de la fiche, côte à côte s'il y a la place
 
 import { apiInitializer } from "discourse/lib/api";
 import { normaliser } from "../lib/fms-normaliser";
@@ -379,6 +381,17 @@ export function rendreJoueur(bloc) {
       liste.appendChild(ligneTotal("Total", totaux.club));
     }
     racine.appendChild(liste);
+  }
+
+  // --- graphiques imbriqués (radar d'attributs, pizza chart) : chacun est
+  // dessiné par son propre module, on se contente de les déplacer ici
+  const graphes = bloc.querySelectorAll(
+    ':scope > div.d-wrap[data-wrap="radar"], :scope > div.d-wrap[data-wrap="pizza"]'
+  );
+  if (graphes.length) {
+    const zone = creer("div", `fms-joueur__graphes --n${Math.min(graphes.length, 2)}`);
+    graphes.forEach((g) => zone.appendChild(g));
+    racine.appendChild(zone);
   }
 
   bloc.classList.add("fms-joueur-source");

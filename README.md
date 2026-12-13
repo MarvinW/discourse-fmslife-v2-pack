@@ -33,6 +33,8 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_social` | `scss/social.scss`, `javascripts/discourse/api-initializers/fms-social.js`, `locales/` | faux posts de réseaux sociaux à partir de la balise `[wrap=social]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_inbox` | `scss/inbox.scss`, `javascripts/discourse/api-initializers/fms-inbox.js`, `locales/` | message de boîte de réception façon FM à partir de la balise `[wrap=inbox]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_coupe` | `scss/coupe.scss`, `javascripts/discourse/api-initializers/fms-coupe.js`, `locales/` | tableau de coupe à élimination directe à partir de la balise `[wrap=coupe]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_radar` | `scss/radar.scss`, `javascripts/discourse/api-initializers/fms-radar.js`, `locales/` | radar d'attributs façon FM à partir de la balise `[wrap=radar]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
+| `module_pizza` | `scss/pizza.scss`, `javascripts/discourse/api-initializers/fms-pizza.js`, `locales/` | pizza chart façon Electric Panther à partir de la balise `[wrap=pizza]` (aussi dans une fiche joueur), et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -285,6 +287,42 @@ Finale
 - Matchs reliés par paires au tour suivant si chaque tour a deux fois moins de matchs (dans l'ordre du tableau) ; sinon colonnes sans liaisons.
 - `equipe="…"` : matchs de ce club entourés et sa ligne surlignée.
 - Défilement horizontal si le tableau est trop large (mobile).
+
+## Radar d'attributs (`module_radar`)
+```text
+[wrap=radar titre="Général"]
+Défense | 16
+Physique | 15
+Vitesse | 13
+Vision du jeu | 12
+Attaque | 10
+Technique | 12
+Jeu aérien | 15
+Mental | 16
+[/wrap]
+```
+
+- Une ligne par axe `libellé | valeur` (3 axes minimum), dans le sens des aiguilles d'une montre depuis le haut. Échelle 0-20 ; `max="100"` pour une autre échelle.
+- Ligne et remplissage à la couleur d'accent : celle du thème, ou du jelly (`[jelly_…]` ou étiquette `jelly_…`).
+- Valeurs colorées selon le niveau : comme dans FM sur 20 : 15+ vert, 10-14 jaune, 6-9 orange, 1-5 rouge.
+- 3e colonne : un 2e joueur en pointillés, `legende="Joueur 1|Joueur 2"` pour la légende.
+
+## Pizza chart (`module_pizza`)
+```text
+[wrap=pizza titre="Pizza chart" note="Centiles dans le poste"]
+!Déc/90 | 0,34 | 95 | 0,00 | 0,04 | 0,31
+PCI/90 | 1,19 | 92
+Drb/90 | 2,88 | 97
+Int/90 | 2,88 | 50
+[/wrap]
+```
+
+- Une ligne par tranche `libellé | valeur | centile [| min | moy | max]`. Le centile (0-100) donne la longueur et la couleur : 90+ bleu, 65-89 vert, 35-64 orange, < 35 rouge. Sans centile mais avec min et max, il est calculé.
+- `!` devant le libellé : tranche mise en avant, affichée dans l'encart. Au survol d'une tranche, l'encart montre ses chiffres.
+- `note="…"` : texte sous la légende.
+
+### Radar et pizza dans la fiche joueur
+Un `[wrap=radar]…[/wrap]` ou `[wrap=pizza]…[/wrap]` placé à l'intérieur d'un `[wrap=joueur]` s'affiche en bas de la fiche (côte à côte s'il y en a deux et que la place le permet).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
