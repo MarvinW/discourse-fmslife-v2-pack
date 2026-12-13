@@ -22,6 +22,7 @@
 //    palmarès) ; le tableau d'honneur compte les titres par club
 //  - attributs : competition, club (mis en avant, plusieurs séparés par des
 //    virgules), titre, honneur="non" pour masquer le tableau d'honneur
+//  - style="frise" : parcours d'un club sur une frise (voir plus bas)
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -130,11 +131,288 @@ function cellule(champ, place, mien) {
   return c;
 }
 
+// ---------------------------------------------------------------------------
+// Variante style="frise" : parcours d'un club, saisons en colonnes et
+// compétitions en lignes, un marqueur par résultat marquant
+//
+//   [wrap=historique style="frise" club="Vianense"]
+//   Compétitions | Liga Portugal | Liga 2 | Taça de Portugal | Ligue Europa
+//   2050/51 | Liga 2 : 1er | Taça de Portugal : 1/8
+//   2051/52 | Liga Portugal : 5e | Taça de Portugal : 1/4
+//   2052/53 | Liga Portugal : 3e, qualif Ligue Europa | Taça de Portugal : Vainqueur
+//   [/wrap]
+//
+//  - « saison | compétition : résultat | … » ; la compétition peut être un
+//    emoji (« :taca: 1/4 »)
+//  - « Compétitions | A | B… » (facultatif) : ordre des lignes
+//  - niveau du marqueur deviné d'après le résultat : titre (champion,
+//    vainqueur, 1er…), fort (montée, descente, finale, qualification
+//    européenne), discret (le reste). Forcer : « !! » titre, « ! » fort,
+//    « . » discret en début de résultat
+
+const SAISON_FRISE = /^(\d{2}\s*\/\s*\d{2}|\d{4}(\s*[/–-]\s*\d{2,4})?)$/;
+
+function typeResultat(t) {
+  const s = sansAccent(t);
+  if (/^!!/.test(t)) {
+    return { niveau: 3, type: "titre" };
+  }
+  const force = /^!/.test(t) ? 2 : /^\.\s/.test(t) || t === "." ? 1 : 0;
+  if (/^(champion|vainqueur|titre|sacre|gagnant|1er|1re|1ere)\b|🏆/.test(s) && force !== 1) {
+    return { niveau: 3, type: "titre" };
+  }
+  let type = "";
+  if (/(montee|promu|promotion|accession)/.test(s)) {
+    type = "montee";
+  } else if (/(descente|relegu|relegation)/.test(s)) {
+    type = "descente";
+  } else if (/qualif|(\b(c1|c3|c4|ldc|europe|europa|conference|champions|libertadores|sudamericana|continental)\b)/.test(s) && /(c1|c3|c4|ldc|europe|europa|conference|champions|libertadores|sudamericana|continental|afc|caf|concacaf)/.test(s)) {
+    type = "europe";
+  } else if (/(finale|finaliste|vice|^2e\b|^2eme\b)/.test(s) && !/(1\/2|demi|1\/4|quart|1\/8|huitieme)/.test(s)) {
+    type = "finale";
+  }
+  if (force === 1) {
+    return { niveau: 1, type: type || "" };
+  }
+  if (type || force === 2) {
+    return { niveau: 2, type: type || "fort" };
+  }
+  return { niveau: 1, type: "" };
+}
+
+// « Liga Portugal : 5e » → { comp: nœuds, cle, resultat } ; « :taca: 1/4 » aussi
+function decouperEvenement(champ) {
+  const noeuds = champ.noeuds;
+  const idx = noeuds.findIndex((n) => n.nodeType === Node.TEXT_NODE && n.textContent.includes(":"));
+  let comp = [];
+  let reste = "";
+  if (idx >= 0) {
+    const n = noeuds[idx];
+    const pos = n.textContent.indexOf(":");
+    comp = [...noeuds.slice(0, idx), document.createTextNode(n.textContent.slice(0, pos))];
+    reste = [n.textContent.slice(pos + 1), ...noeuds.slice(idx + 1).map(texteDe)].join("");
+  } else {
+    // emojis en tête puis le résultat
+    let k = 0;
+    while (k < noeuds.length && (noeuds[k].nodeName === "IMG" || !noeuds[k].textContent?.trim())) {
+      k++;
+    }
+    if (!k) {
+      return null;
+    }
+    comp = noeuds.slice(0, k);
+    reste = noeuds.slice(k).map(texteDe).join("");
+  }
+  const texteComp = comp.map(texteDe).join("").replace(/\s+/g, " ").trim();
+  const emoji = comp.find((n) => n.nodeName === "IMG");
+  const cle = sansAccent(texteComp) || (emoji?.getAttribute("alt") || emoji?.getAttribute("title") || "").toLowerCase();
+  if (!cle) {
+    return null;
+  }
+  return { comp, nom: texteComp, cle, resultat: reste.replace(/\s+/g, " ").trim() };
+}
+
+const saisonCourte = (s) => {
+  const m = s.match(/^\d{2}(\d{2})\s*[/–-]\s*(?:\d{2})?(\d{2})$/);
+  return m ? `${m[1]}/${m[2]}` : s;
+};
+
+const ICONES = { titre: "★", montee: "▲", descente: "▼", europe: "✦", finale: "◆", fort: "●" };
+
+function rendreFrise(bloc) {
+  const d = bloc.dataset;
+  const saisons = [];
+  const comps = new Map();
+  const ordre = [];
+  const logos = [];
+
+  const comp = (ev) => {
+    if (!comps.has(ev.cle)) {
+      comps.set(ev.cle, { cle: ev.cle, nom: ev.nom, noeuds: ev.comp });
+    } else if (!comps.get(ev.cle).noeuds.some((n) => n.nodeName === "IMG") && ev.comp.some((n) => n.nodeName === "IMG")) {
+      comps.get(ev.cle).noeuds = ev.comp;
+    }
+    return comps.get(ev.cle);
+  };
+
+  lireLignes(bloc).forEach((champs) => {
+    const c = champs.filter((x) => x.texte || x.imgs.length);
+    if (!c.length) {
+      return;
+    }
+    if (/^comp[ée]titions?$/i.test(c[0].texte) && c.length > 1) {
+      c.slice(1).forEach((x) => {
+        const cle = sansAccent(x.texte) || (x.imgs[0]?.getAttribute("alt") || "").toLowerCase();
+        if (cle && !comps.has(cle)) {
+          comps.set(cle, { cle, nom: x.texte, noeuds: x.noeuds });
+          ordre.push(cle);
+        }
+      });
+      return;
+    }
+    if (SAISON_FRISE.test(c[0].texte)) {
+      const saison = { nom: c[0].texte, evenements: new Map() };
+      c.slice(1).forEach((x) => {
+        const ev = decouperEvenement(x);
+        if (ev && ev.resultat) {
+          const k = comp(ev).cle;
+          if (!ordre.includes(k)) {
+            ordre.push(k);
+          }
+          saison.evenements.set(k, { resultat: ev.resultat.replace(/^(!!|!|\.)\s*/, ""), ...typeResultat(ev.resultat) });
+        }
+      });
+      saisons.push(saison);
+      return;
+    }
+    if (!saisons.length && c.every((x) => !x.texte && x.imgs.length)) {
+      logos.push(...c.flatMap((x) => x.imgs));
+    }
+  });
+
+  if (!saisons.length || !ordre.length) {
+    return;
+  }
+  bloc.dataset.fmsHistorique = "ok";
+
+  const racine = creer("div", "fms-frise fms-visuel");
+
+  // --- en-tête et bilan
+  const tete = creer("div", "fms-frise__tete");
+  if (logos.length) {
+    const l = creer("span", "fms-frise__logos");
+    logos.forEach((img) => l.appendChild(nettoyer(img)));
+    tete.appendChild(l);
+  }
+  const textes = creer("div", "fms-frise__titres");
+  textes.appendChild(creer("div", "fms-frise__surtitre", d.titre || "Frise du parcours"));
+  textes.appendChild(creer("div", "fms-frise__club", d.club || d.competition || "Parcours"));
+  const premiere = saisons[0].nom;
+  const derniere = saisons.at(-1).nom;
+  textes.appendChild(
+    creer("div", "fms-frise__sous", `${saisons.length} saison${saisons.length > 1 ? "s" : ""} · ${premiere === derniere ? premiere : `${premiere} → ${derniere}`}`)
+  );
+  tete.appendChild(textes);
+  racine.appendChild(tete);
+
+  const tous = saisons.flatMap((s) => [...s.evenements.values()]);
+  const bilan = creer("div", "fms-frise__bilan");
+  [
+    ["titre", "titre", "titres"],
+    ["montee", "montée", "montées"],
+    ["europe", "qualif. continentale", "qualif. continentales"],
+    ["finale", "finale perdue", "finales perdues"],
+    ["descente", "descente", "descentes"],
+  ].forEach(([type, un, plusieurs]) => {
+    const n = tous.filter((e) => e.type === type).length;
+    if (n) {
+      const b = creer("span", `fms-frise__puce --${type}`);
+      b.appendChild(creer("i", "", ICONES[type]));
+      b.appendChild(creer("b", "", String(n)));
+      b.appendChild(document.createTextNode(` ${n > 1 ? plusieurs : un}`));
+      bilan.appendChild(b);
+    }
+  });
+  if (bilan.children.length) {
+    racine.appendChild(bilan);
+  }
+
+  // --- la frise
+  const defil = creer("div", "fms-frise__defil");
+  const grille = creer("div", "fms-frise__grille");
+  grille.style.setProperty("--n", saisons.length);
+  ordre.forEach((cle, r) => {
+    const c = comps.get(cle);
+    const lab = creer("div", "fms-frise__comp");
+    lab.style.gridRow = r + 1;
+    c.noeuds.forEach((n) => lab.appendChild(n.nodeName === "IMG" ? nettoyer(n) : n));
+    lab.title = c.nom;
+    grille.appendChild(lab);
+    saisons.forEach((s, i) => {
+      const cel = creer("div", "fms-frise__cel");
+      cel.style.gridRow = r + 1;
+      cel.style.gridColumn = i + 2;
+      cel.style.setProperty("--i", i);
+      const ev = s.evenements.get(cle);
+      if (ev) {
+        cel.classList.add("--present");
+        const m = creer("span", `fms-frise__marq --n${ev.niveau}${ev.type ? ` --${ev.type}` : ""}`);
+        m.title = `${s.nom} · ${c.nom} : ${ev.resultat}`;
+        if (ev.niveau === 3) {
+          const img = imageTrophee(c.nom, settings.theme_uploads);
+          if (img) {
+            const t = document.createElement("img");
+            t.src = img;
+            t.alt = c.nom;
+            t.loading = "lazy";
+            m.appendChild(t);
+          } else {
+            m.appendChild(creer("i", "", ICONES.titre));
+          }
+        } else if (ev.niveau === 2) {
+          m.appendChild(creer("i", "", ICONES[ev.type] || ICONES.fort));
+        }
+        cel.appendChild(m);
+        cel.appendChild(creer("small", "fms-frise__res", ev.resultat));
+      }
+      grille.appendChild(cel);
+    });
+  });
+  const coin = creer("div", "fms-frise__coin");
+  coin.style.gridRow = ordre.length + 1;
+  coin.style.gridColumn = 1;
+  grille.appendChild(coin);
+  saisons.forEach((s, i) => {
+    const lab = creer("div", "fms-frise__saison", saisonCourte(s.nom));
+    lab.title = s.nom;
+    lab.style.gridRow = ordre.length + 1;
+    lab.style.gridColumn = i + 2;
+    grille.appendChild(lab);
+  });
+  defil.appendChild(grille);
+  racine.appendChild(defil);
+
+  const legende = creer("div", "fms-frise__legende");
+  legende.appendChild(creer("span", "--n1", "Résultat"));
+  legende.appendChild(creer("span", "--n2", "Événement marquant"));
+  legende.appendChild(creer("span", "--n3", "Titre"));
+  racine.appendChild(legende);
+
+  bloc.classList.add("fms-historique-source");
+  bloc.appendChild(racine);
+
+  // animation quand la frise arrive à l'écran ; dernière saison visible
+  const jouer = () => {
+    racine.classList.add("--joue");
+  };
+  requestAnimationFrame(() => {
+    defil.scrollLeft = defil.scrollWidth;
+  });
+  if (!("IntersectionObserver" in window) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    jouer();
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (e) => {
+      if (e.some((x) => x.isIntersecting)) {
+        obs.disconnect();
+        jouer();
+      }
+    },
+    { threshold: 0.25 }
+  );
+  obs.observe(racine);
+}
+
 export function rendreHistorique(bloc) {
   if (bloc.dataset.fmsHistorique === "ok") {
     return;
   }
   const d = bloc.dataset;
+  if (sansAccent(d.style || "") === "frise") {
+    rendreFrise(bloc);
+    return;
+  }
   const miens = (d.club || "")
     .split(",")
     .map(sansAccent)

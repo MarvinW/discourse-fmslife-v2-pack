@@ -668,6 +668,24 @@ Meilleurs buteurs | Buts | Matchs
 - Tableau d'honneur : titres par club, calculés (`honneur="non"` pour le masquer).
 - Attributs : `competition`, `club` (mis en avant ; plusieurs séparés par des virgules), `titre` (« Historique »).
 
+### Variante frise : le parcours d'un club
+
+```text
+[wrap=historique style="frise" club="Vianense"]
+Compétitions | Liga Portugal | Liga 2 | Taça de Portugal | Ligue Europa
+2050/51 | Liga 2 : 1er, montée | Taça de Portugal : 1/8
+2051/52 | Liga Portugal : 5e | Taça de Portugal : 1/4
+2052/53 | Liga Portugal : 3e, qualif Ligue Europa | Taça de Portugal : Vainqueur
+2053/54 | Liga Portugal : 2e | Ligue Europa : 1/2
+[/wrap]
+```
+
+- Saisons en colonnes (la dernière visible, défilement horizontal au-delà), compétitions en lignes.
+- `saison | compétition : résultat | …` ; la compétition peut aussi être un emoji (`:taca: 1/4`). `Compétitions | A | B…` (facultatif) fixe l'ordre des lignes.
+- Trois niveaux de marqueur, devinés d'après le résultat : discret (point gris : 1/4, 5e…), voyant (pastille : ▲ montée, ▼ descente, ✦ qualification continentale, ◆ finale perdue ou vice-champion), titre (médaillon doré avec la vraie coupe si elle est reconnue, onde et lueur animées). Forcer : `!!` (titre), `!` (voyant) ou `.` (discret) en début de résultat.
+- Bilan en haut (titres, montées, qualifications, finales, descentes) ; apparition de gauche à droite quand la frise arrive à l'écran.
+- Attributs : `club`, `titre` (« Frise du parcours »).
+
 ## Joueur de la saison (`module_joueursaison`)
 ```text
 [wrap=joueursaison joueur="Afonso Moreira" numero="98" poste="AD" saison="2023/2024" club="Sporting Portugal B" couleur="#00965e"]

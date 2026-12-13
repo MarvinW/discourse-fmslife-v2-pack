@@ -328,4 +328,369 @@
       place-items: center;
     }
   }
+
+  // --- variante frise : saisons en colonnes, compétitions en lignes
+  .fms-frise {
+    --fr-or: #f5b301;
+    --fr-montee: #22c55e;
+    --fr-descente: #ef4444;
+    --fr-europe: #3b82f6;
+    --fr-finale: #a8b3c2;
+    --fr-lab: clamp(84px, 18cqw, 130px);
+    --fr-col: 44px;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  .fms-frise__tete {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: clamp(12px, 3.5cqw, 18px);
+    background: linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-frise__logos {
+    display: flex;
+    gap: 0.3em;
+
+    img {
+      width: 2.2em !important;
+      height: 2.2em !important;
+      object-fit: contain;
+    }
+  }
+
+  .fms-frise__surtitre {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fv-accent);
+  }
+
+  .fms-frise__club {
+    font-size: 1.3em;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .fms-frise__sous {
+    font-size: 0.8em;
+    opacity: 0.75;
+  }
+
+  .fms-frise__bilan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    padding: 0.75em clamp(12px, 3.5cqw, 18px) 0;
+
+    .fms-frise__puce {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.3em;
+      padding: 0.2em 0.6em;
+      border-radius: 2em;
+      background: color-mix(in srgb, var(--fr-c) 14%, transparent);
+      color: var(--primary-high);
+      font-size: 0.8em;
+
+      i {
+        font-style: normal;
+        color: var(--fr-c);
+      }
+
+      b {
+        color: var(--primary);
+      }
+
+      &.--titre { --fr-c: var(--fr-or); }
+      &.--montee { --fr-c: var(--fr-montee); }
+      &.--descente { --fr-c: var(--fr-descente); }
+      &.--europe { --fr-c: var(--fr-europe); }
+      &.--finale { --fr-c: var(--fr-finale); }
+    }
+  }
+
+  .fms-frise__defil {
+    overflow-x: auto;
+    padding: 0.6em 0 0.2em;
+    scrollbar-width: thin;
+  }
+
+  .fms-frise__grille {
+    display: grid;
+    grid-template-columns: var(--fr-lab) repeat(var(--n), minmax(var(--fr-col), 1fr));
+    min-width: min-content;
+    padding-right: clamp(10px, 3cqw, 18px);
+  }
+
+  .fms-frise__comp {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+    min-width: 0;
+    padding: 0 0.6em 0 clamp(12px, 3.5cqw, 18px);
+    background: var(--secondary);
+    box-shadow: 0.6em 0 0.6em -0.3em var(--secondary);
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primary-high);
+    overflow-wrap: anywhere;
+
+    img {
+      flex: none;
+      width: 1.6em !important;
+      height: 1.6em !important;
+      object-fit: contain;
+    }
+  }
+
+  .fms-frise__cel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15em;
+    min-height: 4em;
+    padding: 0.3em 0.1em;
+    // rail de la compétition
+    background: linear-gradient(transparent calc(50% - 0.06rem), var(--fv-ligne) calc(50% - 0.06rem), var(--fv-ligne) calc(50% + 0.06rem), transparent calc(50% + 0.06rem));
+
+    &:nth-child(even) {
+      background-color: color-mix(in srgb, var(--primary) 2%, transparent);
+    }
+  }
+
+  .fms-frise__marq {
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.2);
+    transition:
+      opacity 0.3s ease,
+      transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1);
+    transition-delay: calc(var(--i) * 0.07s);
+
+    i {
+      font-style: normal;
+      line-height: 1;
+    }
+
+    // discret : petit point
+    &.--n1 {
+      width: 0.6em;
+      height: 0.6em;
+      background: color-mix(in srgb, var(--primary) 40%, transparent);
+      box-shadow: 0 0 0 0.2em var(--secondary);
+    }
+
+    // voyant : pastille colorée avec icône
+    &.--n2 {
+      --fr-c: var(--fv-accent);
+      width: 1.6em;
+      height: 1.6em;
+      background: var(--fr-c);
+      color: #fff;
+      font-size: 0.85em;
+      box-shadow:
+        0 0 0 0.2em var(--secondary),
+        0 0 0.8em color-mix(in srgb, var(--fr-c) 55%, transparent);
+
+      &.--montee { --fr-c: var(--fr-montee); }
+      &.--descente { --fr-c: var(--fr-descente); }
+      &.--europe { --fr-c: var(--fr-europe); }
+      &.--finale { --fr-c: var(--fr-finale); color: #1b2230; }
+    }
+
+    // titre : médaillon doré animé
+    &.--n3 {
+      width: 2.3em;
+      height: 2.3em;
+      background: radial-gradient(circle at 35% 30%, #fff3c4, var(--fr-or) 45%, #a86f00);
+      color: #5a3b00;
+      font-size: 1em;
+      box-shadow:
+        0 0 0 0.18em var(--secondary),
+        0 0 1.1em color-mix(in srgb, var(--fr-or) 65%, transparent);
+      transition-delay: calc(var(--i) * 0.07s + 0.35s);
+
+      img {
+        width: 72% !important;
+        height: 72% !important;
+        object-fit: contain;
+        filter: drop-shadow(0 0.08em 0.12em rgba(0, 0, 0, 0.45));
+      }
+
+      i {
+        font-size: 1.15em;
+      }
+
+      // onde au moment de l'apparition
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -0.1em;
+        border: 0.12em solid var(--fr-or);
+        border-radius: 50%;
+        opacity: 0;
+      }
+    }
+  }
+
+  .fms-frise__res {
+    // peut déborder un peu sur les voisines : coupe seulement entre les mots
+    width: max-content;
+    max-width: 6em;
+    font-size: 0.62em;
+    line-height: 1.15;
+    text-align: center;
+    color: var(--primary-medium);
+    overflow-wrap: normal;
+    opacity: 0;
+    transition: opacity 0.4s ease calc(var(--i) * 0.07s + 0.15s);
+  }
+
+  .fms-frise__marq.--n2 + .fms-frise__res {
+    font-weight: 700;
+    color: var(--primary-high);
+  }
+
+  .fms-frise__marq.--n3 + .fms-frise__res {
+    font-size: 0.56em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--fr-or);
+  }
+
+  .fms-frise__coin {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    border-top: 0.1rem solid var(--fv-ligne);
+    background: var(--secondary);
+  }
+
+  .fms-frise__saison {
+    padding: 0.4em 0 0.5em;
+    border-top: 0.1rem solid var(--fv-ligne);
+    font-size: 0.7em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--primary-medium);
+  }
+
+  .fms-frise__legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1em;
+    padding: 0.3em clamp(12px, 3.5cqw, 18px) 0.8em;
+    font-size: 0.72em;
+    color: var(--primary-medium);
+
+    span::before {
+      content: "";
+      display: inline-block;
+      margin-right: 0.4em;
+      border-radius: 50%;
+      vertical-align: -0.1em;
+    }
+
+    .--n1::before {
+      width: 0.6em;
+      height: 0.6em;
+      background: color-mix(in srgb, var(--primary) 40%, transparent);
+    }
+
+    .--n2::before {
+      width: 0.9em;
+      height: 0.9em;
+      background: var(--fv-accent);
+    }
+
+    .--n3::before {
+      width: 1.1em;
+      height: 1.1em;
+      background: radial-gradient(circle at 35% 30%, #fff3c4, var(--fr-or) 45%, #a86f00);
+    }
+  }
+
+  // --- révélation de gauche à droite, puis les titres brillent
+  .fms-frise.--joue {
+    .fms-frise__marq {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fms-frise__res {
+      opacity: 1;
+    }
+
+    .fms-frise__marq.--n3 {
+      animation: fms-frise-lueur 2.6s ease-in-out calc(var(--i) * 0.07s + 0.9s) infinite;
+
+      &::before {
+        animation: fms-frise-onde 1.2s ease-out calc(var(--i) * 0.07s + 0.6s) 2;
+      }
+    }
+  }
+
+  @keyframes fms-frise-lueur {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 0.18em var(--secondary),
+        0 0 0.9em color-mix(in srgb, var(--fr-or) 55%, transparent);
+    }
+    50% {
+      box-shadow:
+        0 0 0 0.18em var(--secondary),
+        0 0 1.6em color-mix(in srgb, var(--fr-or) 90%, transparent);
+    }
+  }
+
+  @keyframes fms-frise-onde {
+    from {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-frise * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  @container fmshistorique (max-width: 540px) {
+    .fms-frise {
+      --fr-col: 42px;
+    }
+
+    .fms-frise__comp {
+      font-size: 0.72em;
+    }
+  }
 }
