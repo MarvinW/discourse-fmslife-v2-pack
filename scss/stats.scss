@@ -1,0 +1,316 @@
+// Module « statistiques du récit » : classements des joueurs, construits par
+// javascripts/discourse/api-initializers/fms-stats.js
+@if $module_stats == "true" {
+
+  .d-wrap.fms-stats-source > p,
+  .d-wrap.fms-stats-source > ul,
+  .d-wrap.fms-stats-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-stats-source {
+    container: fmsstats / inline-size;
+  }
+
+  .fms-stats {
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // --- en-tête
+  .fms-stats__tete {
+    padding: clamp(14px, 4cqw, 24px) clamp(10px, 3cqw, 16px);
+    background:
+      radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--fv-accent) 32%, transparent), transparent 65%),
+      linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+    text-align: center;
+  }
+
+  .fms-stats__titre {
+    font-size: clamp(20px, 6cqw, 36px);
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .fms-stats__sous {
+    margin-top: 0.2em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.8em;
+    opacity: 0.8;
+  }
+
+  .fms-stats__vitrine {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4em;
+    margin-top: 0.9em;
+  }
+
+  .fms-stats__ecusson {
+    display: grid;
+    place-items: center;
+    width: clamp(36px, 8.5cqw, 52px);
+    aspect-ratio: 4 / 5;
+    border: 0.08rem solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.45em;
+    background: rgba(255, 255, 255, 0.08);
+
+    img {
+      width: 72% !important;
+      height: auto !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.1em 0.25em rgba(0, 0, 0, 0.45));
+    }
+  }
+
+  // --- sections
+  .fms-stats__section {
+    --st-n: 3;
+    padding: 0.8em clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 16px);
+    border-top: 0.1rem solid var(--fv-ligne);
+  }
+
+  .fms-stats__section-titre {
+    margin-bottom: 0.5em;
+    font-size: 1.05em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fv-accent);
+
+    img.emoji {
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -0.2em;
+    }
+  }
+
+  .fms-stats__ligne {
+    --st-p: 0%;
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.2em minmax(0, 1fr) repeat(var(--st-n), 3.6em);
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.4em 0.5em;
+    border-radius: 0.45em;
+    isolation: isolate;
+
+    // barre de la colonne principale, en fond de ligne
+    &:not(.fms-stats__entete)::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: -1;
+      width: var(--st-p);
+      border-radius: inherit;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--fv-accent) 4%, transparent), color-mix(in srgb, var(--fv-accent) 16%, transparent));
+    }
+
+    & + .fms-stats__ligne {
+      margin-top: 0.2em;
+    }
+  }
+
+  .fms-stats__entete {
+    padding-block: 0.2em;
+    color: var(--primary-medium);
+    font-weight: 900;
+    text-transform: uppercase;
+
+    > span {
+      font-size: 0.68em;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      overflow-wrap: anywhere;
+    }
+
+    .fms-stats__val,
+    .fms-stats__val.--principal {
+      font-size: 0.68em;
+    }
+
+    img.emoji {
+      width: 1.9em !important;
+      height: 1.9em !important;
+    }
+  }
+
+  .fms-stats__rang {
+    display: grid;
+    place-items: center;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 50%;
+    font-weight: 900;
+    color: var(--primary-medium);
+
+    .fms-stats__entete & {
+      height: auto;
+    }
+  }
+
+  .--podium .fms-stats__rang {
+    color: #1a1a1a;
+    box-shadow: 0 0.15em 0.5em rgba(0, 0, 0, 0.3);
+  }
+
+  .--r1 .fms-stats__rang {
+    background: linear-gradient(135deg, #fde68a, #d4a017);
+  }
+
+  .--r2 .fms-stats__rang {
+    background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+  }
+
+  .--r3 .fms-stats__rang {
+    background: linear-gradient(135deg, #fdba74, #b45309);
+  }
+
+  .--r1 {
+    border: 0.08rem solid rgba(234, 179, 8, 0.45);
+    box-shadow: 0 0.2em 1em rgba(234, 179, 8, 0.12);
+  }
+
+  .fms-stats__joueur {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    min-width: 0;
+  }
+
+  .fms-stats__clubs {
+    display: flex;
+    flex: none;
+
+    img {
+      width: 1.7em !important;
+      height: 1.7em !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.05em 0.15em rgba(0, 0, 0, 0.4));
+
+      & + img {
+        margin-left: -0.45em;
+      }
+    }
+  }
+
+  .fms-stats__nats {
+    display: flex;
+    flex: none;
+    gap: 0.15em;
+
+    img {
+      width: 1.35em !important;
+      height: 1.35em !important;
+      object-fit: contain;
+    }
+  }
+
+  .fms-stats__nom {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    b {
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    img.emoji {
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -0.2em;
+    }
+  }
+
+  .fms-stats__prenom {
+    margin-right: 0.3em;
+    font-style: italic;
+    color: var(--primary-medium);
+  }
+
+  .fms-stats__val {
+    text-align: center;
+    font-weight: 700;
+
+    &.--principal {
+      font-size: 1.15em;
+      font-weight: 900;
+      color: var(--fv-accent);
+    }
+  }
+
+  .fms-stats__entete .fms-stats__val.--principal {
+    color: var(--fv-accent);
+  }
+
+  // --- étroit : colonnes resserrées, nom sur deux lignes
+  @container fmsstats (max-width: 500px) {
+    .fms-stats__ligne {
+      grid-template-columns: 1.8em minmax(0, 1fr) repeat(var(--st-n), 2.9em);
+      gap: 0.3em;
+      padding-inline: 0.3em;
+    }
+
+    .fms-stats__rang {
+      width: 1.6em;
+      height: 1.6em;
+      font-size: 0.9em;
+    }
+
+    .fms-stats__joueur {
+      flex-wrap: wrap;
+      gap: 0.15em 0.35em;
+    }
+
+    .fms-stats__nom {
+      flex-basis: 100%;
+      font-size: 0.92em;
+    }
+
+    .fms-stats__clubs img {
+      width: 1.35em !important;
+      height: 1.35em !important;
+    }
+
+    .fms-stats__nats img {
+      width: 1.1em !important;
+      height: 1.1em !important;
+    }
+
+    .fms-stats__val {
+      font-size: 0.9em;
+
+      &.--principal {
+        font-size: 1em;
+      }
+    }
+
+    .fms-stats__entete > span,
+    .fms-stats__entete .fms-stats__val,
+    .fms-stats__entete .fms-stats__val.--principal {
+      font-size: 0.6em;
+      letter-spacing: 0;
+      overflow-wrap: normal;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}

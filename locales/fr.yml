@@ -79,3 +79,6 @@ fr:
   chapitre:
     bouton: "Insérer un en-tête de chapitre"
     exemple: "Titre du chapitre\nUne phrase pour planter le décor.\n- Première partie\n- Deuxième partie\n- Troisième partie"
+  stats:
+    bouton: "Insérer les statistiques du récit"
+    exemple: "Joueurs les plus capés | Matchs | Buts | Passes\n:portugal: | Prénom Nom | 446 | 44 | 30\n:portugal: | Prénom Nom | 425 | 134 | 98\nMeilleurs buteurs | Buts | Matchs\n:portugal: | Prénom Nom | 254 | 421"

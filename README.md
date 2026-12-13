@@ -45,6 +45,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_finances` | `scss/finances.scss`, `javascripts/discourse/api-initializers/fms-finances.js`, `locales/` | bilan financier à partir de la balise `[wrap=finances]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_infirmerie` | `scss/infirmerie.scss`, `javascripts/discourse/api-initializers/fms-infirmerie.js`, `locales/` | bulletin de l'infirmerie à partir de la balise `[wrap=infirmerie]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_chapitre` | `scss/chapitre.scss`, `javascripts/discourse/api-initializers/fms-chapitre.js`, `locales/` | en-tête de chapitre à partir de la balise `[wrap=chapitre]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_stats` | `scss/stats.scss`, `javascripts/discourse/api-initializers/fms-stats.js`, `locales/` | statistiques du récit à partir de la balise `[wrap=stats]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -599,6 +600,25 @@ Une saison pour tout reconquérir, avec un effectif rajeuni.
 - Première ligne de texte : titre ; lignes suivantes : chapô.
 - Liste à puces : sommaire numéroté sous le bandeau.
 - Attributs : `saison` et `episode` (ou `chapitre`) forment « Saison 3 · Épisode 12 » ; `surtitre` remplace ce texte (« Saison 2023/2024 », « Prologue »…) ; `club`, `date` ; `titre` à la place de la première ligne.
+
+## Statistiques du récit (`module_stats`)
+```text
+[wrap=stats club="Vianense" periode="2023 – 2051"]
+:sporting: :vianense: :valladolid:
+Joueurs les plus capés | Matchs | Buts | Passes
+:vianense: | :angola: :portugal: | Carlos Simões | 446 | 44 | 30
+:vianense: | :portugal: | Sérgio Mata | 425 | 134 | 98
+:sporting: :vianense: | :portugal: | João Infante | 421 | 254 | 27
+Meilleurs buteurs | Buts | Matchs
+:vianense: | :portugal: | João Infante | 254 | 421
+[/wrap]
+```
+
+- Avant la première section, une ligne d'emojis seuls : les clubs du récit, en vitrine dans l'en-tête.
+- Section : ligne sans nombre. `Titre | Col 1 | Col 2` nomme les colonnes (texte ou emoji) ; la première sert au classement et à la barre de fond. Sans colonnes : celles de l'attribut `colonnes` (« Matchs, Buts, Passes »).
+- Joueur : `clubs | nationalités | Prénom Nom | nombres…`. Champs d'emojis avant le nom : emojis personnalisés = clubs (plusieurs se chevauchent), drapeaux = nationalités. Le premier mot du nom est le prénom (en italique), le reste le NOM.
+- Tri automatique sur la première colonne, ex aequo au même rang, médailles pour les trois premiers. `tri="non"` garde l'ordre écrit.
+- Attributs : `titre` (« Statistiques du récit »), `club`, `periode`, `colonnes`, `tri`.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
