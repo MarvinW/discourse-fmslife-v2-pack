@@ -38,6 +38,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_affiche` | `scss/affiche.scss`, `javascripts/discourse/api-initializers/fms-affiche.js`, `locales/` | affiche d'avant-match façon « Matchday » à partir de la balise `[wrap=affiche]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_objectifs` | `scss/objectifs.scss`, `javascripts/discourse/api-initializers/fms-objectifs.js`, `locales/` | objectifs de la direction (statut, importance, confiance) à partir de la balise `[wrap=objectifs]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_duel` | `scss/duel.scss`, `javascripts/discourse/api-initializers/fms-duel.js`, `locales/` | duel de deux joueurs ou clubs à partir de la balise `[wrap=duel]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_scout` | `scss/scout.scss`, `javascripts/discourse/api-initializers/fms-scout.js`, `locales/` | rapport de recrutement à partir de la balise `[wrap=scout]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -392,6 +393,36 @@ Cartons rouges | 1 | 3 | -
 Il n'en restera qu'un.
 [/wrap]
 ```
+
+## Rapport de scout (`module_scout`)
+```text
+[wrap=scout nom="Rui Pereira" recruteur="Luís Campos" date="12 janvier 2046"]
+Club: :sporting: Sporting CP
+Poste: BT
+Âge: 24 ans
+Nationalité: :portugal:
+Valeur: 45 M€
+Contrat: 30/06/2049
+Niveau: 4
+Potentiel: 4,5
+Connaissance: 85
+Recommandation: A
+Points forts
+Finition clinique
+Excellent jeu de tête
+Mentalité de leader
+Points faibles
+Pied gauche faible
+Peu d'implication défensive
+Avis
+Un buteur prêt pour un grand club. Le prix est élevé, mais justifié.
+[/wrap]
+```
+
+- Image seule sur une ligne : photo du joueur.
+- Lignes `Clé: valeur` : fiche ; `Poste` en pastille, `Niveau` et `Potentiel` en étoiles (0 à 5, demi-étoiles), `Connaissance` en jauge (%), `Recommandation` en note A+ à E (texte libre après la note pour remplacer l'avis par défaut : `B+ : à surveiller`).
+- `Points forts`, `Points faibles`, `Avis` : titres de section, chaque ligne suivante (ou puce) en est un élément.
+- Attributs : `nom`, `recruteur`, `date` (signature), `titre` (« Rapport de recrutement »), `tampon` (« Confidentiel »).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
