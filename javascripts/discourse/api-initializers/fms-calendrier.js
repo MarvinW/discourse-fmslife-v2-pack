@@ -1,20 +1,26 @@
 // Module « calendrier » du FMSLife Pack
 //
 //   [wrap=calendrier titre="Août 2044"]
-//   12/08 | :supertaca: Supertaça | :sl_benfica: Benfica | 3-0 | S.Mata x2, Mamadú
-//   19/08 | Liga | @ :fc_porto: Porto | 1-1 tab 4-3
+//   12/08 | :supertaca: Supertaça | :sl_benfica: Benfica | 3-0 | S.Mata x2 !titre
+//   19/08 | :europa: Ligue Europa | @ :fc_porto: Porto | 1-1 tab 4-3
 //   26/08 | Liga | :farense: Farense | 21h00
 //   [/wrap]
 //
 // Une ligne par match : date | compétition | adversaire | score | note
+//  - compétition : seul son émoji s'affiche, tout à gauche (le nom en info-bulle ;
+//    sans émoji, une abréviation)
 //  - « @ » devant l'adversaire : match à l'extérieur (sinon à domicile)
 //  - le score se lit de ton point de vue (tes buts d'abord) : victoire, nul ou
-//    défaite colorés seuls ; « tab 4-3 » départage un nul
+//    défaite colorés seuls ; « tab 4-3 » départage un nul ; « ap » = a.p.
 //  - un score absent ou non numérique (« 21h00 », « reporté ») = match à venir
 //  - la note (buteurs…) est facultative
+//  - enjeu : contour de la ligne coloré. Coupes d'Europe reconnues seules par la
+//    compétition ; sinon un marqueur n'importe où dans la ligne : !titre (trophée
+//    à gauche), !montee, !barrage, !descente, !ldc, !europa, !conference
 // Bilan (V N D, buts) en bas si au moins un match est joué ; bilan=non pour le masquer.
 
 import { apiInitializer } from "discourse/lib/api";
+import { emojiUrlFor } from "discourse/lib/text";
 
 function creer(tag, classe, texte) {
   const el = document.createElement(tag);
@@ -96,6 +102,109 @@ function lireScore(texte) {
 
 const RESULTATS = { v: "Victoire", n: "Nul", d: "Défaite" };
 
+// marqueurs d'enjeu → zone (mêmes couleurs que le classement)
+const ENJEUX = {
+  titre: "champion",
+  champion: "champion",
+  montee: "montee",
+  "montée": "montee",
+  barrage: "barrage",
+  descente: "relegation",
+  relegation: "relegation",
+  "relégation": "relegation",
+  ldc: "ldc",
+  europa: "le",
+  le: "le",
+  conference: "lec",
+  "conférence": "lec",
+  lec: "lec",
+};
+const LIBELLES = {
+  champion: "Titre",
+  montee: "Montée",
+  barrage: "Barrage",
+  relegation: "Descente",
+  ldc: "Ligue des champions",
+  le: "Ligue Europa",
+  lec: "Ligue Conférence",
+};
+const MARQUEUR = /(^|\s)!([a-zàâçéèêëîïôûù-]+)(?=\s|$)/giu;
+
+// coupe d'Europe reconnue au nom ou au code de l'émoji de la compétition
+function zoneEurope(champ) {
+  const texte = `${champ?.texte || ""} ${champ?.img?.alt || ""} ${
+    champ?.img?.title || ""
+  }`.toLowerCase();
+  if (/champions|\bldc\b|\bucl\b/.test(texte)) {
+    return "ldc";
+  }
+  if (/europa|\buel\b/.test(texte)) {
+    return "le";
+  }
+  if (/conf[ée]rence|\buecl\b|\blec\b/.test(texte)) {
+    return "lec";
+  }
+  return null;
+}
+
+// retire les marqueurs « !… » des champs et renvoie la zone trouvée
+function lireEnjeu(champs) {
+  let zone = null;
+  champs.forEach((c) => {
+    c.texte = c.texte
+      .replace(MARQUEUR, (tout, avant, mot) => {
+        const z = ENJEUX[mot.toLowerCase()];
+        if (!z) {
+          return tout;
+        }
+        zone ||= z;
+        return avant;
+      })
+      .replace(/\s+/g, " ")
+      .trim();
+  });
+  return zone;
+}
+
+// « Liga Portugal » → « LP », « Taça » → « TAÇ »
+function abreger(nom) {
+  const mots = nom.split(/[\s.-]+/).filter((m) => m.length > 2 || /^\d/.test(m));
+  if (mots.length > 1) {
+    return mots
+      .slice(0, 3)
+      .map((m) => m[0])
+      .join("")
+      .toUpperCase();
+  }
+  return nom.slice(0, 3).toUpperCase();
+}
+
+function iconeCompetition(champ, zone) {
+  const el = creer("span", "fms-calendrier__competition");
+  const nom = champ?.texte || champ?.img?.title || "";
+  const libelle = zone ? LIBELLES[zone] : "";
+  el.title =
+    libelle && !nom.toLowerCase().includes(libelle.toLowerCase())
+      ? `${nom}${nom ? " – " : ""}${libelle}`
+      : nom;
+  const trophee = zone === "champion" && emojiUrlFor("trophy");
+  if (trophee) {
+    const img = creer("img", "emoji");
+    img.src = trophee;
+    img.alt = ":trophy:";
+    el.appendChild(img);
+  } else if (champ?.img) {
+    const img = champ.img.cloneNode(true);
+    img.removeAttribute("width");
+    img.removeAttribute("height");
+    img.removeAttribute("style");
+    el.appendChild(img);
+  } else if (nom) {
+    el.appendChild(creer("span", "fms-calendrier__abrev", abreger(nom)));
+  }
+  return el;
+}
+
 function avecImage(classe, champ) {
   const el = creer("span", classe);
   if (champ?.img) {
@@ -115,6 +224,7 @@ function avecImage(classe, champ) {
 }
 
 function ligneMatch(champs) {
+  const zone = lireEnjeu(champs) || zoneEurope(champs[1]);
   const [date, competition, adversaire, scoreChamp, note] = champs;
   const adv = { ...(adversaire || { img: null, texte: "" }) };
   const exterieur = /^@/.test(adv.texte) || /^\(?ext\.?\)?\s/i.test(adv.texte);
@@ -125,10 +235,12 @@ function ligneMatch(champs) {
 
   const row = creer(
     "div",
-    `fms-calendrier__match${score ? ` --${score.resultat}` : " --avenir"}`
+    `fms-calendrier__match${score ? ` --${score.resultat}` : " --avenir"}${
+      zone ? ` --enjeu --zone-${zone}` : ""
+    }`
   );
   row.appendChild(creer("span", "fms-calendrier__date", date?.texte || ""));
-  row.appendChild(avecImage("fms-calendrier__competition", competition));
+  row.appendChild(iconeCompetition(competition, zone));
 
   const lieu = creer(
     "span",

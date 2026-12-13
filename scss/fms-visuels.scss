@@ -11,6 +11,18 @@
 }
 
 @if $module_compo_tactique == "true" or $module_score == "true" or $module_classement == "true" or $module_calendrier == "true" {
+  // couleurs des zones / enjeux (classement, calendrier) : variable --zone
+  .fms-visuel {
+    .--zone-champion { --zone: var(--grootOr, #e5ba41); }
+    .--zone-ldc { --zone: var(--grootChampions, #2652f3); }
+    .--zone-le { --zone: var(--primaryUEL, #e85c24); }
+    .--zone-lec { --zone: var(--primaryUEFACL, #02bf13); }
+    .--zone-montee { --zone: #22c55e; }
+    .--zone-barrage-montee { --zone: #8fe3ad; }
+    .--zone-barrage { --zone: #f5a524; }
+    .--zone-relegation { --zone: var(--grootRed2, #ea1818); }
+  }
+
   // couleurs par défaut : celles du thème
   .fms-visuel {
     --fv-accent: var(--header_primary);

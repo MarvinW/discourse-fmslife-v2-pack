@@ -13,15 +13,7 @@
     container: fmsclassement / inline-size;
   }
 
-  // couleur de chaque zone (liseré + légende)
-  .--zone-champion { --zone: var(--grootOr, #e5ba41); }
-  .--zone-ldc { --zone: var(--grootChampions, #2652f3); }
-  .--zone-le { --zone: var(--primaryUEL, #e85c24); }
-  .--zone-lec { --zone: var(--primaryUEFACL, #02bf13); }
-  .--zone-montee { --zone: #22c55e; }
-  .--zone-barrage-montee { --zone: #8fe3ad; }
-  .--zone-barrage { --zone: #f5a524; }
-  .--zone-relegation { --zone: var(--grootRed2, #ea1818); }
+  // couleurs des zones (--zone) : scss/fms-visuels.scss
 
   .fms-classement {
     max-width: 760px;
@@ -63,7 +55,8 @@
     column-gap: 0.3em;
     min-height: 2.1em;
     padding: 0.2em 0.5em 0.2em 0.4em;
-    border: 0.1rem solid var(--fv-bord);
+    // contour et liseré gauche à la couleur de la zone (titre, Europe, montée…)
+    border: 0.1rem solid var(--zone, var(--fv-bord));
     border-left: 0.35em solid var(--zone, var(--fv-bord));
     border-radius: 0.6em;
     font-variant-numeric: tabular-nums;
@@ -74,6 +67,7 @@
       padding-top: 0;
       padding-bottom: 0.1em;
       border-color: transparent;
+      border-left-color: transparent;
       color: var(--primary-medium);
       font-size: 0.8em;
       font-weight: 700;

@@ -17,7 +17,7 @@
   .fms-calendrier__match,
   .fms-calendrier__pastille {
     &.--v { --res: #22c55e; }
-    &.--n { --res: #9ca3af; }
+    &.--n { --res: #ffb600; }
     &.--d { --res: var(--grootRed2, #ea1818); }
     &.--avenir { --res: var(--fv-bord); }
   }
@@ -62,9 +62,9 @@
 
   .fms-calendrier__match {
     display: grid;
-    grid-template-columns: 4.2em minmax(0, 9em) 3.2em minmax(0, 1fr) 5.4em;
+    grid-template-columns: 1.8em 4em 3.2em minmax(0, 1fr) 5.4em;
     grid-template-areas:
-      "date comp lieu adv score"
+      "comp date lieu adv score"
       ". . . note note";
     align-items: center;
     column-gap: 0.5em;
@@ -74,6 +74,14 @@
     border-left: 0.35em solid var(--res);
     border-radius: 0.6em;
     box-sizing: border-box;
+
+    // enjeu (Europe, titre, montée, descente…) : contour à la couleur de la zone,
+    // le liseré gauche garde la couleur du résultat
+    &.--enjeu {
+      border-top-color: var(--zone);
+      border-right-color: var(--zone);
+      border-bottom-color: var(--zone);
+    }
 
     &.--avenir {
       border-style: dashed;
@@ -115,7 +123,15 @@
 
   .fms-calendrier__competition {
     grid-area: comp;
-    font-size: 0.85em;
+    justify-content: center;
+    cursor: default;
+  }
+
+  // compétition sans émoji : abréviation
+  .fms-calendrier__abrev {
+    font-size: 0.65em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
     color: var(--primary-medium);
   }
 
@@ -219,11 +235,11 @@
   // mobile / colonne étroite : un match = une petite carte
   @container fmscalendrier (max-width: 520px) {
     .fms-calendrier__match {
-      grid-template-columns: 3.2em minmax(0, 1fr) auto;
+      grid-template-columns: 1.8em 3.2em minmax(0, 1fr) auto;
       grid-template-areas:
-        "lieu comp score"
-        "date adv score"
-        "note note note";
+        "comp lieu adv score"
+        "comp date adv score"
+        ". . note note";
       row-gap: 0.15em;
       padding: 0.35em 0.5em;
     }

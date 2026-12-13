@@ -89,23 +89,26 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. Championnats connus (formats 2025-2026) : ligue1, ligue2, premierleague, championship, leagueone, leaguetwo, liga, liga2, seriea, serieb, bundesliga, bundesliga2, ligaportugal, ligaportugal2, eredivisie, superlig, jupilerproleague, premiership (Écosse). Majuscules, accents et espaces ignorés ; quelques alias (l1, pl, primeira liga…). Liste `CHAMPIONNATS` dans `fms-classement.js`.
 - `zones="2-4:ldc, 5:le, 6:aucune"` ajuste ou remplace (types : champion, ldc, le, lec, montee, barrage-montee, barrage, relegation, aucune) — utile quand la sauvegarde FM diffère (coefficient UEFA, vainqueur de coupe).
 - `debut=15` : rang de la première ligne, pour un extrait (bas de tableau).
+- Les lignes d'une zone ont leur contour et leur liseré à la couleur de la zone.
 - Sur mobile, seules les colonnes J, Diff et Pts restent.
 
 ## Calendrier (`module_calendrier`)
 ```text
-[wrap=calendrier titre="Août 2044" equipe="Vianense"]
-12/08 | :supertaca: Supertaça | :sl_benfica: Benfica | 3-0 | S.Mata x2, Mamadú
-19/08 | Liga Portugal | @ :fc_porto: FC Porto | 1-1 tab 4-3
-30/08 | Liga Portugal | :grootsporting: Sporting CP | 21h00
+[wrap=calendrier titre="Fin de saison" equipe="Vianense"]
+08/05 | :europa: Ligue Europa | @ :manunited: Manchester United | 1-1 tab 5-4 | Mamadú
+18/05 | :ligaportugal: Liga Portugal | :farense: Farense | 2-1 | S.Mata, Núñez !titre
+25/05 | Liga Portugal | Braga | reporté
 [/wrap]
 ```
 
-- Une ligne par match : `date | compétition | adversaire | score | note` (note facultative). Émoji ou image possible dans chaque champ.
+- Une ligne par match : `date | compétition | adversaire | score | note` (note facultative).
+- Compétition : seul son émoji s'affiche, tout à gauche (nom en info-bulle) ; sans émoji, une abréviation (LP, TAÇ…).
 - `@` devant l'adversaire : match à l'extérieur (EXT), sinon à domicile (DOM).
-- Score de ton point de vue (tes buts d'abord) : victoire, nul, défaite colorés seuls. `tab 4-3` départage un nul ; `ap` affiche « a.p. ».
-- Score non numérique (`21h00`, `reporté`) ou absent : match à venir (cadre en pointillés).
+- Score de ton point de vue (tes buts d'abord) : victoire en vert, nul en jaune (#FFB600), défaite en rouge. `tab 4-3` départage un nul ; `ap` affiche « a.p. ».
+- Score non numérique (`21h00`, `reporté`) ou absent : match à venir (pointillés).
+- Enjeu : contour de la ligne à la couleur de la zone (mêmes couleurs que le classement). Coupes d'Europe reconnues seules (nom ou émoji contenant champions / europa / conférence) ; sinon un marqueur n'importe où dans la ligne : `!titre` (trophée à la place du logo), `!montee`, `!barrage`, `!descente`, `!ldc`, `!europa`, `!conference`.
 - Bilan en bas (V, N, D, buts) dès qu'un match est joué ; `bilan=non` pour le masquer. `titre` et `equipe` facultatifs.
 - Sur mobile, chaque match devient une petite carte.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
-Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
+Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`, et les couleurs de zone (`--zone`, classes `--zone-…`). Dans un bloc jelly, le cadre du bloc est masqué : seul celui du visuel reste. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
