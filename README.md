@@ -606,6 +606,8 @@ Une saison pour tout reconquérir, avec un effectif rajeuni.
 - Ligne faite seulement d'emojis ou de logos : rangée de logos en bas du bandeau.
 - Première ligne de texte : titre ; lignes suivantes : chapô.
 - Liste à puces : sommaire numéroté sous le bandeau.
+- Sommaire en liens : `- [Un premier stage](https://fmslife.fr/t/…)` ou `- Un premier stage | https://fmslife.fr/t/…` rend l'élément cliquable (flèche, couleur au survol).
+- Récit en actes : `acte="3" actes="10" saison="2" numero="12" saisons="26"` affiche « Acte 3 / 10 · Saison 2 », le grand numéro 12 en filigrane et « 12ᵉ saison sur 26 » en bas. `actes` et `saisons` (les totaux) sont facultatifs ; `numero` choisit le grand numéro (sinon l'épisode, ou la saison quand il y a un acte).
 - Attributs : `saison` et `episode` (ou `chapitre`) forment « Saison 3 · Épisode 12 » ; `surtitre` remplace ce texte (« Saison 2023/2024 », « Prologue »…) ; `club`, `date` ; `titre` à la place de la première ligne.
 
 ## Statistiques du récit (`module_stats`)

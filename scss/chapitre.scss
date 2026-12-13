@@ -231,6 +231,35 @@
       height: 1.15em;
       vertical-align: -0.2em;
     }
+
+    a {
+      color: inherit;
+    }
+  }
+
+  // élément du sommaire qui mène à un épisode
+  a.fms-chapitre__item.--lien {
+    color: var(--primary);
+    text-decoration: none;
+
+    &::after {
+      content: " →";
+      color: var(--fv-accent);
+      transition: margin 0.15s;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--fv-accent);
+
+      &::after {
+        margin-left: 0.25em;
+      }
+    }
+  }
+
+  .fms-chapitre__sommaire li:has(> a.--lien):hover {
+    border-bottom-color: var(--fv-accent);
   }
 
   @container fmschapitre (max-width: 480px) {

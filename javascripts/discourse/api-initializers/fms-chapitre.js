@@ -15,9 +15,12 @@
 //    grand numéro en filigrane)
 //  - ligne faite seulement d'emojis ou de logos : rangée de logos
 //  - première ligne de texte : titre ; lignes suivantes : chapô
-//  - liste à puces (ou lignes commençant par « - ») : sommaire numéroté
-//  - attributs : saison, episode (ou chapitre), surtitre (remplace
-//    « Saison 3 · Épisode 12 »), club, date, titre
+//  - liste à puces (ou lignes commençant par « - ») : sommaire numéroté.
+//    Un élément peut être un lien : « - [Titre](lien) » ou « - Titre | lien »
+//  - attributs : acte (et actes, le total), saison, episode (ou chapitre),
+//    numero (grand numéro en filigrane, par exemple la saison dans tout le
+//    récit) et saisons (leur total), surtitre (remplace « Acte 3 · Saison 2 »),
+//    club, date, titre
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -63,6 +66,43 @@ const texteSans = (noeuds) =>
     .join("")
     .replace(/\s+/g, " ")
     .trim();
+
+// élément du sommaire, cliquable s'il contient un lien :
+// « [Titre](lien) », « Titre | lien » ou « Titre | [texte](lien) »
+function element(noeuds) {
+  const t = creer("span", "fms-chapitre__item");
+  noeuds.forEach((n) => t.appendChild(n));
+  const liens = t.querySelectorAll("a[href]");
+  const texte = t.textContent;
+  if (texte.includes("|")) {
+    const a = liens[liens.length - 1];
+    const apres = texte.slice(texte.lastIndexOf("|") + 1).trim();
+    const href = a?.getAttribute("href") || (/^(https?:\/\/|\/)/.test(apres) ? apres : "");
+    if (href) {
+      // garde ce qui précède la barre (emojis compris)
+      const lien = creer("a", "fms-chapitre__item --lien");
+      lien.href = href;
+      for (const n of [...t.childNodes]) {
+        if (n.nodeType === Node.TEXT_NODE && n.textContent.includes("|")) {
+          const avant = n.textContent.split("|")[0];
+          if (avant.trim()) {
+            lien.appendChild(document.createTextNode(avant.trimEnd()));
+          }
+          break;
+        }
+        lien.appendChild(n);
+      }
+      return lien;
+    }
+  }
+  if (liens.length === 1 && liens[0].textContent.trim() === texte.trim()) {
+    const lien = liens[0];
+    lien.className = "fms-chapitre__item --lien";
+    // lien nu : le texte affiché est l'adresse, on garde le titre du sujet si Discourse l'a mis
+    return lien;
+  }
+  return t;
+}
 
 export function rendreChapitre(bloc) {
   if (bloc.dataset.fmsChapitre === "ok") {
@@ -139,7 +179,7 @@ export function rendreChapitre(bloc) {
   }
 
   // grand numéro en filigrane
-  const numero = d.episode || d.chapitre || "";
+  const numero = d.numero || d.episode || d.chapitre || (d.acte ? d.saison : "") || "";
   if (numero && !fond) {
     banniere.appendChild(creer("span", "fms-chapitre__filigrane", numero));
   }
@@ -150,6 +190,7 @@ export function rendreChapitre(bloc) {
   const morceaux = d.surtitre
     ? [d.surtitre]
     : [
+        d.acte ? (/^\d+$/.test(d.acte) ? `Acte ${d.acte}${d.actes ? ` / ${d.actes}` : ""}` : d.acte) : "",
         d.saison ? (/^\d+$/.test(d.saison) ? `Saison ${d.saison}` : d.saison) : "",
         d.episode ? `Épisode ${d.episode}` : d.chapitre ? `Chapitre ${d.chapitre}` : "",
       ].filter(Boolean);
@@ -183,7 +224,8 @@ export function rendreChapitre(bloc) {
     contenu.appendChild(c);
   }
 
-  const pied = [d.club, d.date].filter(Boolean);
+  const rang = d.numero && d.saisons ? `${d.numero}${d.numero === "1" ? "ʳᵉ" : "ᵉ"} saison sur ${d.saisons}` : "";
+  const pied = [d.club, d.date, rang].filter(Boolean);
   if (logos.length || pied.length) {
     const p = creer("div", "fms-chapitre__pied");
     if (logos.length) {
@@ -210,9 +252,7 @@ export function rendreChapitre(bloc) {
     sommaire.forEach((noeuds, i) => {
       const li = creer("li");
       li.appendChild(creer("span", "fms-chapitre__num", String(i + 1).padStart(2, "0")));
-      const t = creer("span", "fms-chapitre__item");
-      noeuds.forEach((n) => t.appendChild(n));
-      li.appendChild(t);
+      li.appendChild(element(noeuds));
       ol.appendChild(li);
     });
     s.appendChild(ol);
