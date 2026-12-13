@@ -1,0 +1,524 @@
+// Module « newgens » : révélation animée d'une promotion de jeunes,
+// construite par javascripts/discourse/api-initializers/fms-newgens.js
+@if $module_newgens == "true" {
+
+  .d-wrap.fms-ng-source > p,
+  .d-wrap.fms-ng-source > ul,
+  .d-wrap.fms-ng-source > ol,
+  .d-wrap.fms-ng-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-ng-source {
+    container: fmsng / inline-size;
+  }
+
+  .fms-ng {
+    --ng-or: #f5b301;
+    --ng-or-clair: #ffe08a;
+    --ng-accent: var(--fv-accent);
+    --ng-t-verdict: 1.75s;
+    --ng-t-cartes: 2.4s;
+    position: relative;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    text-align: left;
+
+    &.--doree {
+      --ng-accent: var(--ng-or);
+      border-color: color-mix(in srgb, var(--ng-or) 55%, var(--fv-bord));
+    }
+  }
+
+  // --- en-tête
+  .fms-ng__tete {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    padding: clamp(12px, 3.5cqw, 18px);
+    background: linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-ng__blason img {
+    display: block;
+    width: 2.6em !important;
+    height: 2.6em !important;
+    object-fit: contain;
+  }
+
+  .fms-ng__surtitre {
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ng-accent);
+  }
+
+  .fms-ng__club {
+    font-size: 1.35em;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .fms-ng__sous {
+    font-size: 0.8em;
+    opacity: 0.75;
+  }
+
+  // --- niveau de la génération
+  .fms-ng__niveau {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.4em 1em;
+    padding: clamp(14px, 4cqw, 22px) clamp(12px, 3.5cqw, 18px);
+    border-bottom: 0.1rem solid var(--fv-ligne);
+    background: radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--ng-accent) 14%, transparent), transparent 70%);
+    overflow: hidden;
+  }
+
+  .fms-ng__score {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2em;
+    font-variant-numeric: tabular-nums;
+
+    b {
+      font-size: clamp(2.2em, 9cqw, 3.2em);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--ng-accent);
+    }
+
+    span {
+      font-weight: 700;
+      color: var(--primary-medium);
+    }
+  }
+
+  .fms-ng__droite {
+    display: grid;
+    gap: 0.45em;
+    min-width: 0;
+  }
+
+  .fms-ng__etoiles {
+    display: inline-flex;
+    gap: 0.05em;
+    line-height: 1;
+
+    i {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--ng-or) var(--r), color-mix(in srgb, var(--primary) 18%, transparent) var(--r));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    &.--grandes {
+      font-size: clamp(1.5em, 6cqw, 2.1em);
+      gap: 0.1em;
+
+      i {
+        transform: scale(0.3);
+        opacity: 0;
+        transition:
+          transform 0.45s cubic-bezier(0.3, 1.8, 0.5, 1),
+          opacity 0.2s;
+        transition-delay: calc(0.3s + var(--i) * 0.24s);
+      }
+    }
+  }
+
+  .fms-ng__jauge {
+    display: block;
+    height: 0.5em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 10%, transparent);
+    overflow: hidden;
+
+    i {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--ng-accent) 55%, transparent), var(--ng-accent));
+      transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
+    }
+  }
+
+  .fms-ng__verdict {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 0.15em;
+    margin-top: 0.3em;
+    opacity: 0;
+    transform: scale(1.6);
+    transition:
+      transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) var(--ng-t-verdict),
+      opacity 0.3s var(--ng-t-verdict);
+
+    b {
+      font-size: clamp(1.15em, 5cqw, 1.6em);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ng-accent);
+    }
+
+    span {
+      font-size: 0.9em;
+      color: var(--primary-high);
+    }
+  }
+
+  // génération dorée : reflet et éclats
+  .fms-ng.--doree .fms-ng__verdict b {
+    background: linear-gradient(100deg, var(--ng-or) 35%, var(--ng-or-clair) 50%, var(--ng-or) 65%) 0 0 / 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .fms-ng.--doree.--joue .fms-ng__verdict b {
+    animation: fms-ng-reflet 2.4s linear calc(var(--ng-t-verdict) + 0.4s) infinite;
+  }
+
+  .fms-ng__eclats {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    i {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 0.5em;
+      height: 0.5em;
+      background: var(--ng-or-clair);
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      opacity: 0;
+    }
+  }
+
+  .fms-ng.--joue .fms-ng__eclats i {
+    animation: fms-ng-eclat 1.6s ease-out calc(var(--ng-t-verdict) + var(--i) * 0.12s) 2;
+  }
+
+  // --- cartes
+  .fms-ng__grille {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: clamp(8px, 2.4cqw, 14px);
+    max-width: calc(var(--cols) * 190px);
+    margin: 0 auto;
+    padding: clamp(12px, 3.5cqw, 18px);
+    box-sizing: border-box;
+  }
+
+  .fms-ng__carte {
+    perspective: 900px;
+  }
+
+  .fms-ng__inner {
+    position: relative;
+    display: grid;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.3, 0.1, 0.2, 1);
+    transition-delay: calc(var(--ng-t-cartes) + var(--i) * 0.4s);
+  }
+
+  .fms-ng__carte.--pepite .fms-ng__inner {
+    transition-duration: 1s;
+    transition-delay: calc(var(--ng-t-cartes) + var(--i) * 0.4s + 0.6s);
+  }
+
+  .fms-ng__dos,
+  .fms-ng__face {
+    grid-area: 1 / 1;
+    border-radius: 0.55em;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  .fms-ng__dos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    border: 0.1rem solid var(--fv-bord);
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 0.5em, transparent 0.5em 1em),
+      linear-gradient(160deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 35%, #000));
+    color: #fff;
+
+    b {
+      font-size: 3em;
+      font-weight: 900;
+      opacity: 0.5;
+    }
+
+    img {
+      width: 3.2em !important;
+      height: 3.2em !important;
+      object-fit: contain;
+      opacity: 0.85;
+    }
+
+    span {
+      font-size: 0.72em;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+  }
+
+  .fms-ng__carte.--pepite .fms-ng__dos {
+    border-color: var(--ng-or);
+    background:
+      repeating-linear-gradient(45deg, rgba(255, 224, 138, 0.1) 0 0.5em, transparent 0.5em 1em),
+      linear-gradient(160deg, #6b4c00, #1d1400);
+    box-shadow: 0 0 1.2em color-mix(in srgb, var(--ng-or) 35%, transparent);
+  }
+
+  .fms-ng__face {
+    display: flex;
+    flex-direction: column;
+    border: 0.1rem solid var(--fv-bord);
+    background: color-mix(in srgb, var(--primary) 3%, var(--secondary));
+    transform: rotateY(180deg);
+  }
+
+  .fms-ng__carte.--pepite .fms-ng__face {
+    border: 0.15rem solid var(--ng-or);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ng-or) 16%, var(--secondary)), var(--secondary) 60%);
+    box-shadow: 0 0 1.2em color-mix(in srgb, var(--ng-or) 30%, transparent);
+  }
+
+  .fms-ng__visuel {
+    position: relative;
+    aspect-ratio: 1;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--fv-fond) 70%, #fff 0%), color-mix(in srgb, var(--fv-fond) 40%, #000));
+
+    > img {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none;
+      object-fit: cover;
+      object-position: top;
+    }
+  }
+
+  .fms-ng__initiales {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 2.4em;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .fms-ng__drapeau {
+    position: absolute;
+    top: 0.4em;
+    left: 0.4em;
+
+    img {
+      display: block;
+      width: 1.5em !important;
+      height: 1.5em !important;
+      filter: drop-shadow(0 0.1em 0.2em rgba(0, 0, 0, 0.5));
+    }
+  }
+
+  .fms-ng__poste {
+    position: absolute;
+    top: 0.45em;
+    right: 0.45em;
+    padding: 0.15em 0.45em;
+    border-radius: 0.3em;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+
+  .fms-ng__ruban {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 50%);
+    padding: 0.2em 0.8em;
+    border-radius: 1em;
+    background: linear-gradient(100deg, var(--ng-or), var(--ng-or-clair), var(--ng-or));
+    color: #2a1d00;
+    font-size: 0.72em;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 0.2em 0.5em rgba(0, 0, 0, 0.35);
+  }
+
+  .fms-ng__infos {
+    display: grid;
+    gap: 0.3em;
+    padding: 0.7em 0.65em 0.75em;
+  }
+
+  .fms-ng__carte.--pepite .fms-ng__infos {
+    padding-top: 1em;
+  }
+
+  .fms-ng__nom {
+    font-size: 1em;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+
+    img {
+      width: 1.1em !important;
+      height: 1.1em !important;
+      vertical-align: -0.15em;
+    }
+  }
+
+  .fms-ng__age {
+    margin-top: -0.2em;
+    font-size: 0.8em;
+    color: var(--primary-medium);
+  }
+
+  .fms-ng__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 0.4em;
+    font-size: 0.78em;
+
+    > span {
+      font-weight: 700;
+      color: var(--primary-high);
+    }
+
+    .fms-ng__etoiles {
+      font-size: 1.15em;
+    }
+
+    &.--act .fms-ng__etoiles i {
+      background: linear-gradient(90deg, #b9c2cc var(--r), color-mix(in srgb, var(--primary) 18%, transparent) var(--r));
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+
+  .fms-ng__texte {
+    margin: 0.15em 0 0;
+    font-size: 0.78em;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--primary-high);
+  }
+
+  .fms-ng__pied {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 clamp(12px, 3.5cqw, 18px) clamp(10px, 3cqw, 14px);
+  }
+
+  .fms-ng__rejouer {
+    padding: 0.3em 0.7em;
+    font-size: 0.8em;
+    color: var(--primary-medium);
+  }
+
+  // --- état révélé
+  .fms-ng.--joue {
+    .fms-ng__etoiles.--grandes i {
+      transform: none;
+      opacity: 1;
+    }
+
+    .fms-ng__jauge i {
+      width: var(--p);
+    }
+
+    .fms-ng__verdict {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fms-ng__inner {
+      transform: rotateY(180deg);
+    }
+  }
+
+  // le bouton Rejouer remet tout en place d'un coup
+  .fms-ng:not(.--joue) * {
+    transition-delay: 0s !important;
+    transition-duration: 0s !important;
+  }
+
+  @keyframes fms-ng-reflet {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -150% 0;
+    }
+  }
+
+  @keyframes fms-ng-eclat {
+    0% {
+      opacity: 0;
+      transform: scale(0) rotate(0);
+    }
+    30% {
+      opacity: 1;
+      transform: scale(1.4) rotate(45deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(0.2) rotate(120deg) translateY(-1.5em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-ng *,
+    .fms-ng *::before {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  @container fmsng (max-width: 540px) {
+    .fms-ng__grille {
+      --cols: 2 !important;
+    }
+
+    .fms-ng__niveau {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+
+    .fms-ng__droite {
+      width: 100%;
+    }
+  }
+}

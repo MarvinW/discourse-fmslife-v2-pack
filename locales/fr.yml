@@ -100,3 +100,6 @@ fr:
   merch:
     bouton: "Insérer le top des ventes de maillots"
     exemple: "2050/51\nPrénom Nom | 10 | 12 450\nPrénom Nom | 7 | 9 800"
+  newgens:
+    bouton: "Insérer une révélation de newgens"
+    exemple: "Génération | 4\nPrénom Nom | 15 | MC | :portugal: | 4.5 | 2 | Une phrase sur le jeune\nPrénom Nom | 16 | DC | :portugal: | 3.5 | 2"

@@ -52,6 +52,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_affluence` | `scss/affluence.scss`, `javascripts/discourse/api-initializers/fms-affluence.js`, `locales/` | suivi des spectateurs saison par saison à partir de la balise `[wrap=affluence]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_maillots` | `scss/maillots.scss`, `javascripts/discourse/api-initializers/fms-maillots.js`, `locales/` | galerie des maillots par saison à partir de la balise `[wrap=maillots]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_merch` | `scss/merch.scss`, `javascripts/discourse/api-initializers/fms-merch.js`, `locales/` | maillots les plus vendus par saison à partir de la balise `[wrap=merch]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_newgens` | `scss/newgens.scss`, `javascripts/discourse/api-initializers/fms-newgens.js`, `locales/` | révélation animée d'une promotion de jeunes à partir de la balise `[wrap=newgens]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -774,6 +775,25 @@ Javi Corral | 7 | 11 000 | Corral | ![dos maison](upload://…)
 - `Total | nombre` : total des ventes de la saison, pour la part de chaque joueur (sinon la somme des lignes).
 - Nombres : `12 450`, `12.450`, `12450`, `12,4k`.
 - Attributs : `club`, `couleur`, `texte`, `titre` (« Top ventes maillots »), `ordre="recent"`, `max`.
+
+## Newgens (`module_newgens`)
+```text
+[wrap=newgens club="Vianense" annee="2051"]
+:vianense:
+Génération | 5 | La meilleure promotion de l'histoire du club
+Diogo Mata | 15 | MC | :portugal: | 5 | 2 | Vision de jeu hors norme
+Rui Pinto | 16 | BU | :portugal: | 4 | 2.5 | Finisseur
+Kofi Mensah | 15 | DC | :ghana: | 3.5 | 2
+[/wrap]
+```
+
+- `Génération | étoiles | [commentaire]` : niveau de la promotion (0,5 à 5, demi-étoiles comprises : `4.5`, `4,5` ou `★★★★½`). Verdict automatique : dorée (4,5 et plus), très belle (3,5), bonne cuvée (2,5), moyenne (1,5), décevante. Sans cette ligne : moyenne des trois meilleurs potentiels.
+- Une ligne par jeune : `nom | âge | poste | drapeau | potentiel | actuel | description`. Tout est facultatif sauf le nom ; le drapeau peut être n'importe où.
+- Photo ou facepack : sur la ligne du jeune, ou seule sur la ligne suivante. Sans photo : initiales.
+- Un emoji seul avant les jeunes : blason (aussi au dos des cartes).
+- Le meilleur potentiel est la pépite : carte dorée, retournée en dernier.
+- Animation quand le bloc arrive à l'écran : la jauge et les étoiles se remplissent, le verdict tombe (avec reflet et éclats pour une génération dorée), puis les cartes se retournent une à une. Bouton « Rejouer ». Les lecteurs qui ont réduit les animations dans leur système voient directement le résultat.
+- Attributs : `club`, `annee`, `titre` (« Promotion des jeunes »), `verdict` (remplace le verdict automatique).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
