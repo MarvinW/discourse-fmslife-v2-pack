@@ -11,3 +11,9 @@ fr:
   calendrier:
     bouton: "Insérer un calendrier"
     exemple: "12/08 | Championnat | Adversaire | 2-0 | Buteur x2\n19/08 | Coupe | @ Adversaire | 1-1 tab 4-3\n26/08 | Championnat | Adversaire | 21h00"
+  effectif:
+    bouton: "Insérer un effectif"
+    exemple: "GB | :portugal: | Gardien | 24 | 45 M€ | 80 k€ | 2028 | 4 | 4.5 | !capitaine\nDC | :portugal: :brazil: | Jeune défenseur | 18 | 12 M€ | 9 k€ | 2027 | 2.5 | 4.5 | !pepite !u19\nBU | :portugal: | Buteur | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise"
+  recompenses:
+    bouton: "Insérer un podium / des récompenses"
+    exemple: "Premier | :portugal: Club | 32\nDeuxième | Club | 27\nTroisième | Club | 25\nQuatrième | Club | 21"

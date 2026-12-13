@@ -79,8 +79,18 @@ module_calendrier:
   default: true
   description: "Calendrier : balise [wrap=calendrier] (victoire, nul, défaite colorés seuls, bilan), et bouton dans l'éditeur"
 
+module_effectif:
+  type: bool
+  default: true
+  description: "Effectif : balise [wrap=effectif] (postes, drapeaux, étoiles de niveau et potentiel, franchise player, pépites, PRO/U19), et bouton dans l'éditeur"
+
+module_recompenses:
+  type: bool
+  default: true
+  description: "Récompenses : balise [wrap=recompenses] (podium or/argent/bronze avec photos, puis classement), et bouton dans l'éditeur"
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days"
-  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol » ni « calendar-days » : boutons Compo tactique, Score, Classement et Calendrier de l'éditeur)"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal"
+  description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users » ni « medal » : boutons Compo tactique, Score, Classement, Calendrier, Effectif et Récompenses de l'éditeur)"

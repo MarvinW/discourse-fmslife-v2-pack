@@ -1,0 +1,293 @@
+// Module « récompenses » : podium + classement dessinés par
+// javascripts/discourse/api-initializers/fms-recompenses.js
+// Podium 2e / 1er / 3e : visage en rond cerclé du métal, médaille, nom, club,
+// valeur, puis une marche (or la plus haute). Les suivants en liste.
+// Couleurs du bloc : scss/fms-visuels.scss (--fv-*).
+@if $module_recompenses == "true" {
+
+  .d-wrap.fms-recompenses-source > p {
+    display: none;
+  }
+
+  .d-wrap.fms-recompenses-source {
+    container: fmsrecompenses / inline-size;
+  }
+
+  .fms-recompenses__marche {
+    &.--or { --metal: #f5c542; --metal-fonce: #b8860b; --haut: 4.6em; }
+    &.--argent { --metal: #d5dbe3; --metal-fonce: #8d99a6; --haut: 3.3em; }
+    &.--bronze { --metal: #d98c4a; --metal-fonce: #8b5a2b; --haut: 2.3em; }
+  }
+
+  .fms-recompenses {
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.6em 0.6em 0.8em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        color-mix(in srgb, #f5c542 12%, transparent),
+        transparent 60%
+      ),
+      var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-recompenses__tete {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.8em;
+  }
+
+  .fms-recompenses__titre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.15em 0.8em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.7em;
+    color: var(--fv-accent);
+    font-weight: 800;
+
+    img.emoji {
+      width: 1.3em !important;
+      height: 1.3em !important;
+    }
+  }
+
+  // --- podium
+  .fms-recompenses__podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    column-gap: clamp(0.3em, 2cqw, 1em);
+
+    // un seul ou deux lauréats : centrés
+    &.--n1 {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 14em;
+      margin: 0 auto;
+    }
+
+    &.--n2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 28em;
+      margin: 0 auto;
+    }
+  }
+
+  .fms-recompenses__marche {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2em;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .fms-recompenses__visage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(52px, 15cqw, 100px);
+    height: clamp(52px, 15cqw, 100px);
+    border: 0.22em solid var(--metal, var(--fv-ligne));
+    border-radius: 50%;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--metal, var(--primary)) 18%, var(--secondary));
+    box-shadow: 0 0 0.8em color-mix(in srgb, var(--metal, transparent) 45%, transparent);
+    box-sizing: border-box;
+
+    .--or & {
+      width: clamp(64px, 19cqw, 128px);
+      height: clamp(64px, 19cqw, 128px);
+    }
+
+    img {
+      width: 100% !important;
+      height: 100% !important;
+      max-width: none;
+      object-fit: cover;
+    }
+
+    // logo du club ou émoji à la place d'une photo : contenu, pas recadré
+    &.--logo img {
+      width: 62% !important;
+      height: 62% !important;
+      object-fit: contain;
+    }
+
+    &.--initiales {
+      font-size: clamp(16px, 5cqw, 34px);
+      font-weight: 900;
+      color: var(--metal, var(--primary-high));
+    }
+
+    &.--petit {
+      width: 2em;
+      height: 2em;
+      border-width: 0.12em;
+      box-shadow: none;
+      font-size: inherit;
+
+      &.--initiales {
+        font-size: 0.75em;
+        width: 2.6em;
+        height: 2.6em;
+      }
+    }
+  }
+
+  // médaille posée sur le bas du visage
+  .fms-recompenses__medaille {
+    width: clamp(22px, 5.5cqw, 34px) !important;
+    height: clamp(22px, 5.5cqw, 34px) !important;
+    margin-top: calc(-1 * clamp(14px, 3.6cqw, 22px));
+    filter: drop-shadow(0 0.1em 0.15em rgba(0, 0, 0, 0.5));
+  }
+
+  .fms-recompenses__nom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    max-width: 100%;
+    font-weight: 800;
+    font-size: clamp(13px, 3.4cqw, 19px);
+    line-height: 1.15;
+    color: var(--primary);
+
+    > span {
+      overflow-wrap: anywhere;
+    }
+
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.1em !important;
+      height: 1.1em !important;
+    }
+
+    .--or & {
+      font-size: clamp(14px, 4cqw, 23px);
+    }
+  }
+
+  .fms-recompenses__club {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3em;
+    max-width: 100%;
+    font-size: clamp(11px, 2.6cqw, 14px);
+    color: var(--primary-medium);
+
+    img,
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.3em !important;
+      height: 1.3em !important;
+      object-fit: contain;
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .fms-recompenses__valeur {
+    font-weight: 900;
+    font-size: clamp(15px, 4.2cqw, 26px);
+    font-variant-numeric: tabular-nums;
+    color: var(--metal, var(--fv-accent));
+  }
+
+  .fms-recompenses__detail {
+    font-size: clamp(10px, 2.4cqw, 13px);
+    color: var(--primary-medium);
+  }
+
+  // marche du podium
+  .fms-recompenses__socle {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--haut);
+    margin-top: 0.4em;
+    border-radius: 0.5em 0.5em 0 0;
+    background: linear-gradient(180deg, var(--metal), var(--metal-fonce));
+    font-size: clamp(18px, 5cqw, 30px);
+    font-weight: 900;
+    color: rgba(0, 0, 0, 0.55);
+  }
+
+  // --- suivants
+  .fms-recompenses__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 0.7em;
+  }
+
+  .fms-recompenses__ligne {
+    display: grid;
+    grid-template-columns: 2em 2.6em minmax(0, 1fr) minmax(0, 0.8fr) auto;
+    align-items: center;
+    column-gap: 0.5em;
+    padding: 0.25em 0.6em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.6em;
+
+    .fms-recompenses__nom,
+    .fms-recompenses__club {
+      justify-content: flex-start;
+      font-size: 0.95em;
+    }
+
+    .fms-recompenses__club {
+      font-size: 0.85em;
+    }
+
+    .fms-recompenses__valeur {
+      font-size: 1em;
+    }
+  }
+
+  .fms-recompenses__rang {
+    text-align: center;
+    font-weight: 800;
+    color: var(--primary-high);
+  }
+
+  .fms-recompenses__droite {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.15;
+  }
+
+  // mobile : le club passe sous le nom dans la liste
+  @container fmsrecompenses (max-width: 520px) {
+    .fms-recompenses__ligne {
+      grid-template-columns: 1.6em 2.4em minmax(0, 1fr) auto;
+      grid-template-areas:
+        "rang vis nom droite"
+        "rang vis club droite";
+
+      .fms-recompenses__rang { grid-area: rang; }
+      .fms-recompenses__visage { grid-area: vis; }
+      .fms-recompenses__nom { grid-area: nom; }
+      .fms-recompenses__club { grid-area: club; }
+      .fms-recompenses__droite { grid-area: droite; }
+    }
+
+    .fms-recompenses__club > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}

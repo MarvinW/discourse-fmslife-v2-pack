@@ -11,3 +11,9 @@ en:
   calendrier:
     bouton: "Insert fixtures"
     exemple: "12/08 | League | Opponent | 2-0 | Scorer x2\n19/08 | Cup | @ Opponent | 1-1 tab 4-3\n26/08 | League | Opponent | 9pm"
+  effectif:
+    bouton: "Insert a squad list"
+    exemple: "GK | :portugal: | Goalkeeper | 24 | €45M | €80k | 2028 | 4 | 4.5 | !capitaine\nDC | :portugal: :brazil: | Young defender | 18 | €12M | €9k | 2027 | 2.5 | 4.5 | !pepite !u19\nST | :portugal: | Striker | 27 | €80M | €150k | 2029 | 5 | 5 | !franchise"
+  recompenses:
+    bouton: "Insert a podium / awards"
+    exemple: "First | Club | 32\nSecond | Club | 27\nThird | Club | 25\nFourth | Club | 21"

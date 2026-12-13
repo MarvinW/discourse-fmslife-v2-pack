@@ -1,0 +1,305 @@
+// Module « effectif » : liste de joueurs dessinée par
+// javascripts/discourse/api-initializers/fms-effectif.js
+// Une ligne par joueur ; liseré gauche et pastille du poste à la couleur de la
+// famille (gardien, défenseur, milieu, attaquant, buteur). Étoiles de niveau et
+// de potentiel colorées selon la note (neutre, bronze, argent, or, diamant).
+// Couleurs du bloc : scss/fms-visuels.scss (--fv-*).
+@if $module_effectif == "true" {
+
+  .d-wrap.fms-effectif-source > p {
+    display: none;
+  }
+
+  .d-wrap.fms-effectif-source {
+    container: fmseffectif / inline-size;
+  }
+
+  // familles de postes (couleurs façon FM)
+  .fms-effectif__ligne {
+    &.--g { --poste: #f5c518; }
+    &.--d { --poste: #3b82f6; }
+    &.--m { --poste: #22c55e; }
+    &.--a { --poste: #ef4444; }
+    &.--b { --poste: #ec4899; }
+  }
+
+  // couleurs des notes
+  .fms-effectif__etoiles {
+    &.--neutre { --etoile: #8a8f98; }
+    &.--bronze { --etoile: #cd7f32; }
+    &.--argent { --etoile: #c9d1db; }
+    &.--or { --etoile: #f5c542; }
+    &.--diamant { --etoile: #7fe7ff; }
+  }
+
+  .fms-effectif {
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.5em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  .fms-effectif__tete {
+    display: flex;
+    margin-bottom: 0.5em;
+  }
+
+  .fms-effectif__titre {
+    padding: 0.1em 0.7em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.7em;
+    color: var(--fv-accent);
+    font-weight: 700;
+    font-size: 0.9em;
+  }
+
+  .fms-effectif__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .fms-effectif__ligne {
+    display: grid;
+    grid-template-columns: 1.7em 2.6em 3.3em minmax(0, 1fr) 2.2em 3.4em 5.2em 5.2em;
+    grid-template-areas:
+      "ico cat nat nom age pos niv pot"
+      "ico cat nat infos age pos niv pot";
+    align-items: center;
+    column-gap: 0.4em;
+    min-height: 2.2em;
+    padding: 0.2em 0.5em 0.2em 0.4em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.35em solid var(--poste, var(--fv-ligne));
+    border-radius: 0.6em;
+    box-sizing: border-box;
+    transition: background-color 0.15s;
+
+    &:not(.--entete):hover {
+      background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    }
+
+    // franchise player : légère teinte dorée
+    &.--franchise {
+      background: color-mix(in srgb, #f5c542 12%, transparent);
+    }
+
+    &.--entete {
+      min-height: 0;
+      padding-top: 0;
+      padding-bottom: 0.1em;
+      border-color: transparent;
+      font-size: 0.8em;
+      font-weight: 700;
+      color: var(--primary-medium);
+
+      > span {
+        grid-row: 1;
+        text-align: center;
+      }
+
+      .fms-effectif__nom {
+        text-align: left;
+      }
+    }
+  }
+
+  .fms-effectif__ico {
+    grid-area: ico;
+    display: flex;
+    justify-content: center;
+
+    img.emoji {
+      width: 1.3em !important;
+      height: 1.3em !important;
+    }
+  }
+
+  // PRO / U19 : petit encadré
+  .fms-effectif__cat {
+    grid-area: cat;
+    justify-self: center;
+    padding: 0 0.35em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.4em;
+    font-size: 0.65em;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--primary-medium);
+
+    .--jeune & {
+      border-color: #22c55e;
+      color: #22c55e;
+    }
+
+    .--entete & {
+      border: none;
+    }
+  }
+
+  .fms-effectif__nat {
+    grid-area: nat;
+    display: flex;
+    justify-content: center;
+    gap: 0.15em;
+
+    img,
+    img.emoji {
+      width: 1.3em !important;
+      height: 1.3em !important;
+      object-fit: contain;
+    }
+  }
+
+  .fms-effectif__nom {
+    grid-area: nom;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    min-width: 0;
+    font-weight: 700;
+    color: var(--primary);
+
+    img.emoji {
+      flex-shrink: 0;
+      width: 1.1em !important;
+      height: 1.1em !important;
+    }
+  }
+
+  .fms-effectif__joueur {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fms-effectif__capitaine {
+    flex-shrink: 0;
+    width: 1.25em;
+    height: 1.25em;
+    border-radius: 50%;
+    background: var(--fv-accent);
+    color: var(--secondary);
+    font-size: 0.7em;
+    font-weight: 900;
+    line-height: 1.25em;
+    text-align: center;
+  }
+
+  .fms-effectif__infos {
+    grid-area: infos;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    font-size: 0.78em;
+    color: var(--primary-medium);
+
+    > span + span::before {
+      content: "·";
+      margin-right: 0.5em;
+    }
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .fms-effectif__age {
+    grid-area: age;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary-high);
+  }
+
+  .fms-effectif__pos {
+    grid-area: pos;
+    justify-self: center;
+    padding: 0 0.4em;
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--poste, var(--fv-ligne)) 25%, transparent);
+    border: 0.1rem solid var(--poste, var(--fv-ligne));
+    font-size: 0.75em;
+    font-weight: 800;
+    white-space: nowrap;
+    color: var(--primary);
+
+    .--entete & {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+  }
+
+  .fms-effectif__niv {
+    grid-area: niv;
+  }
+
+  .fms-effectif__pot {
+    grid-area: pot;
+  }
+
+  .fms-effectif__etoiles {
+    justify-self: center;
+    white-space: nowrap;
+  }
+
+  // 5 étoiles remplies jusqu'à --pct (demi-étoiles comprises)
+  .fms-effectif__note {
+    font-size: 1em;
+    letter-spacing: -0.04em;
+    background: linear-gradient(
+      90deg,
+      var(--etoile) var(--pct),
+      color-mix(in srgb, var(--primary) 18%, transparent) var(--pct)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    .--diamant & {
+      filter: drop-shadow(0 0 0.25em color-mix(in srgb, #7fe7ff 60%, transparent));
+    }
+  }
+
+  .fms-effectif__pied {
+    margin-top: 0.5em;
+    font-size: 0.8em;
+    color: var(--primary-medium);
+  }
+
+  // mobile / colonne étroite : chaque joueur sur trois lignes
+  @container fmseffectif (max-width: 520px) {
+    .fms-effectif__ligne {
+      grid-template-columns: 1.7em 3em minmax(0, 1fr) auto;
+      grid-template-areas:
+        "ico nat nom age"
+        "ico cat infos infos"
+        "ico pos niv pot";
+      row-gap: 0.15em;
+      padding: 0.35em 0.5em 0.35em 0.4em;
+
+      &.--entete {
+        display: none;
+      }
+    }
+
+    .fms-effectif__nat {
+      justify-content: flex-start;
+    }
+
+    .fms-effectif__cat,
+    .fms-effectif__pos {
+      justify-self: start;
+    }
+
+    .fms-effectif__niv {
+      justify-self: start;
+    }
+  }
+}

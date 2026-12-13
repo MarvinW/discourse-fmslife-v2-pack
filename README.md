@@ -4,7 +4,7 @@ C'est le composant Discourse unique de FMSLife.fr. Il regroupe les 12 anciens co
 
 ## Activer ou désactiver un module
 Dans Discourse : Admin → Personnaliser → Composants → **V2 FMSLife_Pack** → **Réglages**, puis cocher ou décocher `module_…`.
-Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique, le score, le classement et le calendrier).
+Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement JavaScript pour la compo tactique, le score, le classement, le calendrier, l'effectif et les récompenses).
 
 | Réglage | Fichier(s) | Rôle | Ancien composant |
 |---|---|---|---|
@@ -24,6 +24,8 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_score` | `scss/score.scss`, `javascripts/discourse/api-initializers/fms-score.js`, `locales/` | score de match à partir de la balise `[wrap=score]`, et bouton 🏆 dans l'éditeur | nouveau (V2) |
 | `module_classement` | `scss/classement.scss`, `javascripts/discourse/api-initializers/fms-classement.js`, `locales/` | classement à partir de la balise `[wrap=classement]`, zones colorées selon le championnat, et bouton dans l'éditeur | nouveau (V2) |
 | `module_calendrier` | `scss/calendrier.scss`, `javascripts/discourse/api-initializers/fms-calendrier.js`, `locales/` | calendrier et résultats à partir de la balise `[wrap=calendrier]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_effectif` | `scss/effectif.scss`, `javascripts/discourse/api-initializers/fms-effectif.js`, `locales/` | liste d'effectif à partir de la balise `[wrap=effectif]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_recompenses` | `scss/recompenses.scss`, `javascripts/discourse/api-initializers/fms-recompenses.js`, `locales/` | podium et classement de récompenses à partir de la balise `[wrap=recompenses]`, et bouton dans l'éditeur | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
@@ -115,6 +117,37 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 - Le score est centré verticalement sur toute la hauteur de la ligne.
 - Bilan en bas (V, N, D, buts) dès qu'un match est joué ; `bilan=non` pour le masquer. `titre` et `equipe` facultatifs.
 - Sur mobile, chaque match devient une petite carte.
+
+## Effectif (`module_effectif`)
+```text
+[wrap=effectif titre="Effectif 2044/45"]
+GB | :portugal: | Diogo Costa | 24 | 45 M€ | 80 k€ | 2028 | 4 | 4.5 | !capitaine
+DC | :portugal: :brazil: | Quansah | 18 | 12 M€ | 9 k€ | 2027 | 2.5 | 4.5 | !pepite !u19
+BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
+[/wrap]
+```
+
+- Une ligne par joueur : `poste | nationalités | nom | âge | valeur | salaire | contrat | niveau | potentiel`. Sans colonne contrat (8 champs), la fin de contrat n'est pas affichée.
+- Poste (FR ou EN : GB, DC, DD, MDC, MC, MOC, AD, AG, BU, ST…) : il donne l'icône de début de ligne et la couleur du liseré gauche : gardien 🧤 jaune, défenseur 🛡️ bleu, milieu 🧭 vert, attaquant ⚡ rouge, buteur 🎯 rose.
+- Nationalités : un ou deux drapeaux en émoji.
+- Niveau et potentiel : 0 à 5 étoiles, demi-étoiles acceptées (`3.5`, `3,5`, `3½`). Couleur selon la note : neutre (< 2), bronze (2), argent (3), or (4), diamant (5).
+- Marqueurs n'importe où dans la ligne : `!franchise` (👑, ligne légèrement dorée), `!pepite` (💎), `!capitaine` (C), `!pret` (🔁 prêté) ; `!u19`, `!u21`, `!u23` ou `!reserve` remplacent l'encadré PRO.
+- Pied : nombre de joueurs et âge moyen. Sur mobile, chaque joueur tient sur trois lignes.
+
+## Récompenses (`module_recompenses`)
+```text
+[wrap=recompenses titre=":trophy: Ballon d'Or 2045" unite="pts"]
+![visage](upload://…) :portugal: S.Mata | :vianense: Vianense | 612 | 41 buts
+:portugal: Mamadú | :vianense: Vianense | 431
+:norway: Haaland | Man City | 398
+:france: Mbappé | Real Madrid | 255
+[/wrap]
+```
+
+- Une ligne par joueur, dans l'ordre du classement : `joueur | club | valeur | détail` (club, valeur et détail facultatifs).
+- Joueur : une photo envoyée (facultative, affichée en rond, cerclée or / argent / bronze) et/ou un drapeau, puis le nom. Sans photo : le logo du club s'il y en a un, sinon les initiales.
+- `unite` s'ajoute après chaque valeur (buts, passes, pts…). `titre` accepte les émojis.
+- Les 3 premiers montent sur le podium (2e, 1er, 3e, avec médailles et marches), les suivants sont listés en dessous.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`, et les couleurs de zone (`--zone`, classes `--zone-…`). Dans un bloc jelly, le cadre du bloc est masqué : seul celui du visuel reste. `--fv-ligne` (contour des lignes ordinaires) vaut la couleur du thème hors jelly et un gris neutre dans un jelly ; `--fv-moi` est le fond de la ligne de l'équipe du joueur. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
