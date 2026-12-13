@@ -1,0 +1,349 @@
+// Module « finances » : bilan financier, construit par
+// javascripts/discourse/api-initializers/fms-finances.js
+@if $module_finances == "true" {
+
+  .d-wrap.fms-finances-source > p,
+  .d-wrap.fms-finances-source > ul,
+  .d-wrap.fms-finances-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-finances-source {
+    container: fmsfinances / inline-size;
+  }
+
+  .fms-finances {
+    --fi-vert: #22c55e;
+    --fi-rouge: #ef4444;
+    --fi-orange: #f59e0b;
+    max-width: 760px;
+    margin: 0.8em auto;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    overflow: hidden;
+    box-sizing: border-box;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // --- en-tête
+  .fms-finances__tete {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: clamp(10px, 3cqw, 16px);
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--fv-accent) 28%, transparent), transparent 60%),
+      linear-gradient(135deg, var(--fv-fond), color-mix(in srgb, var(--fv-fond) 40%, #000));
+    color: #fff;
+  }
+
+  .fms-finances__textes {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fms-finances__titre {
+    font-size: clamp(18px, 4.8cqw, 26px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+  }
+
+  .fms-finances__club {
+    opacity: 0.8;
+  }
+
+  .fms-finances__resultat {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.05;
+
+    b {
+      font-size: clamp(20px, 5.5cqw, 32px);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    span {
+      font-size: 0.7em;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.8;
+    }
+
+    &.--positif b {
+      color: #4ade80;
+    }
+
+    &.--negatif b {
+      color: #f87171;
+    }
+  }
+
+  // --- pistes et barres communes
+  .fms-finances__piste {
+    position: relative;
+    height: 0.55em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 9%, transparent);
+    overflow: hidden;
+  }
+
+  .fms-finances__barre {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 1em;
+    background: var(--fv-accent);
+  }
+
+  // --- revenus contre dépenses
+  .fms-finances__comparaison {
+    display: grid;
+    gap: 0.35em;
+    padding: 0.75em clamp(10px, 3cqw, 16px);
+    border-bottom: 0.1rem solid var(--fv-ligne);
+  }
+
+  .fms-finances__comp {
+    display: grid;
+    grid-template-columns: 5.5em minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6em;
+
+    b {
+      min-width: 5em;
+      text-align: right;
+      font-weight: 900;
+    }
+
+    &.--revenus .fms-finances__barre {
+      background: var(--fi-vert);
+    }
+
+    &.--depenses .fms-finances__barre {
+      background: var(--fi-rouge);
+    }
+  }
+
+  .fms-finances__comp-nom {
+    font-size: 0.8em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary-medium);
+  }
+
+  // --- indicateurs clés
+  .fms-finances__indicateurs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr));
+    gap: 0.5em;
+    padding: 0.75em clamp(10px, 3cqw, 16px);
+  }
+
+  .fms-finances__kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    padding: 0.6em 0.75em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.55em;
+    background: color-mix(in srgb, var(--fv-accent) 6%, var(--secondary));
+  }
+
+  .fms-finances__kpi-nom {
+    font-size: 0.75em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary-medium);
+
+    img.emoji {
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -0.2em;
+    }
+  }
+
+  .fms-finances__kpi-valeur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2em 0.45em;
+
+    b {
+      font-size: 1.45em;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    > span:not(.fms-finances__var) {
+      color: var(--primary-medium);
+      font-weight: 700;
+    }
+
+    &.--negatif b {
+      color: var(--fi-rouge);
+    }
+  }
+
+  .fms-finances__kpi-sous {
+    font-size: 0.78em;
+    color: var(--primary-medium);
+  }
+
+  .fms-finances__jauge {
+    position: relative;
+    height: 0.5em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 9%, transparent);
+    overflow: hidden;
+
+    span {
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-radius: 1em;
+    }
+
+    .--vert {
+      background: var(--fi-vert);
+    }
+
+    .--orange {
+      background: var(--fi-orange);
+    }
+
+    .--rouge {
+      background: var(--fi-rouge);
+    }
+  }
+
+  // --- variations
+  .fms-finances__var {
+    padding: 0.05em 0.45em;
+    border-radius: 1em;
+    font-size: 0.75em;
+    font-weight: 900;
+    white-space: nowrap;
+
+    &.--bon {
+      background: color-mix(in srgb, var(--fi-vert) 16%, transparent);
+      color: color-mix(in srgb, var(--fi-vert) 75%, var(--primary));
+    }
+
+    &.--mauvais {
+      background: color-mix(in srgb, var(--fi-rouge) 16%, transparent);
+      color: color-mix(in srgb, var(--fi-rouge) 75%, var(--primary));
+    }
+
+    &.--stable {
+      background: color-mix(in srgb, var(--primary) 8%, transparent);
+      color: var(--primary-medium);
+    }
+  }
+
+  // --- sections
+  .fms-finances__section {
+    padding: 0.7em clamp(10px, 3cqw, 16px) 0.8em;
+    border-top: 0.1rem solid var(--fv-ligne);
+
+    &.--revenus .fms-finances__barre {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--fi-vert) 60%, transparent), var(--fi-vert));
+    }
+
+    &.--depenses .fms-finances__barre {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--fi-rouge) 60%, transparent), var(--fi-rouge));
+    }
+
+    &.--revenus .fms-finances__section-tete b {
+      color: color-mix(in srgb, var(--fi-vert) 75%, var(--primary));
+    }
+
+    &.--depenses .fms-finances__section-tete b {
+      color: color-mix(in srgb, var(--fi-rouge) 75%, var(--primary));
+    }
+  }
+
+  .fms-finances__section-tete {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1em;
+    margin-bottom: 0.45em;
+    padding-bottom: 0.3em;
+    border-bottom: 0.1rem solid var(--fv-ligne);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+
+    b {
+      white-space: nowrap;
+    }
+  }
+
+  .fms-finances__ligne {
+    display: grid;
+    grid-template-columns: minmax(6em, 11em) minmax(3em, 1fr) auto 4.6em;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.25em 0;
+  }
+
+  .fms-finances__libelle {
+    min-width: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+
+    img.emoji {
+      width: 1.2em;
+      height: 1.2em;
+      vertical-align: -0.2em;
+    }
+  }
+
+  .fms-finances__valeur {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0.4em;
+    min-width: 6.5em;
+    white-space: nowrap;
+
+    b {
+      font-weight: 900;
+    }
+
+    small {
+      min-width: 2.6em;
+      text-align: right;
+      color: var(--primary-medium);
+      font-size: 0.75em;
+    }
+  }
+
+  .fms-finances__evol {
+    text-align: right;
+  }
+
+  // --- étroit : barre sous le libellé
+  @container fmsfinances (max-width: 480px) {
+    .fms-finances__ligne {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      row-gap: 0.25em;
+
+      .fms-finances__piste {
+        grid-row: 2;
+        grid-column: 1 / -1;
+      }
+    }
+
+    .fms-finances__evol:empty {
+      display: none;
+    }
+  }
+}

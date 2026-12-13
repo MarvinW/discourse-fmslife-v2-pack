@@ -67,3 +67,6 @@ en:
   carriere:
     bouton: "Insert a career timeline"
     exemple: "2041 – 2043 | :flag: Premier club #c8102e | D2 | 76 matchs · 41 V · Montée\nPremier poste, montée dès la deuxième saison.\n2043 – | :flag: Club actuel #2563eb | D1 | 120 matchs · 70 V · 2 titres"
+  finances:
+    bouton: "Insert a financial report"
+    exemple: "Solde bancaire | 48,2 M | 31 M\nBudget transferts | 12 M / 35 M\nRevenus\nDroits TV | 41 M | 36 M\nBilletterie | 22 M\nDépenses\nSalaires | 38 M | 33 M\nTransferts | 45 M"

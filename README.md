@@ -42,6 +42,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_interview` | `scss/interview.scss`, `javascripts/discourse/api-initializers/fms-interview.js`, `locales/` | interview question-réponse à partir de la balise `[wrap=interview]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_palmares` | `scss/palmares.scss`, `javascripts/discourse/api-initializers/fms-palmares.js`, `locales/` | vitrine de trophées à partir de la balise `[wrap=palmares]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_carriere` | `scss/carriere.scss`, `javascripts/discourse/api-initializers/fms-carriere.js`, `locales/` | frise de carrière à partir de la balise `[wrap=carriere]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_finances` | `scss/finances.scss`, `javascripts/discourse/api-initializers/fms-finances.js`, `locales/` | bilan financier à partir de la balise `[wrap=finances]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -522,6 +523,28 @@ Premier poste, montée dès la deuxième saison.
 - Période ouverte (`2045 –`, `2045 – aujourd'hui`, `en cours`) ou `!` devant : poste actuel, avec « En poste » et un point qui pulse.
 - Ligne sans `|` : note de l'étape précédente ; avant la première étape, introduction. Image seule en haut : portrait rond.
 - Attributs : `nom`, `role`, `titre` (« Carrière »). L'en-tête compte les clubs et les années.
+
+## Finances (`module_finances`)
+```text
+[wrap=finances club="Vianense" saison="2050/51"]
+Solde bancaire | 48,2 M | 31 M
+Budget transferts | 12 M / 35 M
+Masse salariale | 1,8 M / 2,1 M
+Revenus
+:tv: Droits TV | 41 M | 36 M
+:ticket: Billetterie | 22 M | +8 %
+Transferts | 30 M
+Dépenses
+Salaires | 38 M | 33 M
+Transferts | 45 M
+[/wrap]
+```
+
+- Avant la première section : indicateurs clés `libellé | valeur | valeur précédente ou variation %`. `12 M / 35 M` donne une jauge (utilisé / plafond, verte, orange au-delà de 75 %, rouge au-delà de 90 %).
+- Ligne sans `|` : section. `Revenus` (ou Recettes, Entrées) et `Dépenses` (ou Charges, Sorties) sont totalisées ; le résultat s'affiche dans l'en-tête avec la comparaison revenus / dépenses.
+- Lignes de section : barre proportionnelle, part de la section et variation (une hausse de dépense est en rouge).
+- Montants : `22 M`, `850 k€`, `1,2 Md`, `1 200 000`, `-3 M`.
+- Attributs : `club`, `saison`, `titre` (« Finances »), `devise` (« € » ; `devise="£"`, ou `devise=""` pour aucune).
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
