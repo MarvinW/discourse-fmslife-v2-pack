@@ -88,6 +88,7 @@ const TROPHEES = {
   mondial_clubs: ["coupe du monde des clubs", "mondial des clubs", "club world cup", "fifa club world cup"],
   intercontinentale: ["coupe intercontinentale", "intercontinentale", "intercontinental cup", "fifa intercontinental cup"],
   recopa: ["recopa", "recopa sudamericana"],
+  copa_america: ["copa america", "coupe d amerique du sud", "conmebol copa america"],
   premier_league: ["premier league", "championnat d angleterre"],
   liga: ["liga", "la liga", "laliga", "liga ea sports", "championnat d espagne"],
   serie_a: ["serie a", "scudetto", "championnat d italie"],

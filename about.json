@@ -269,7 +269,8 @@
     "trophee_community_shield": "assets/trophee_community_shield.png",
     "trophee_knvb": "assets/trophee_knvb.png",
     "trophee_taca_liga": "assets/trophee_taca_liga.png",
-    "trophee_efl_cup": "assets/trophee_efl_cup.png"
+    "trophee_efl_cup": "assets/trophee_efl_cup.png",
+    "trophee_copa_america": "assets/trophee_copa_america.png"
   },
   "color_schemes": {},
   "modifiers": {}

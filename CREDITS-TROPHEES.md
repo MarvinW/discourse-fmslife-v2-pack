@@ -50,3 +50,4 @@ Les images `assets/trophee_<compétition>.png` utilisées par le palmarès provi
 | `trophee_knvb.png` | Coupe des Pays-Bas (KNVB Beker) | MacMoreno | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [KNVB_Trophy.png](https://commons.wikimedia.org/wiki/File:KNVB_Trophy.png) |
 | `trophee_taca_liga.png` | Taça da Liga | VitorEmanuelCarvalhoPeixoto | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [Portuguese_League_Cup.svg](https://commons.wikimedia.org/wiki/File:Portuguese_League_Cup.svg) |
 | `trophee_efl_cup.png` | EFL Cup | MacMoreno | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) | [League_Cup_Trophy.png](https://commons.wikimedia.org/wiki/File:League_Cup_Trophy.png) |
+| `trophee_copa_america.png` | Copa América | LashCom | Domaine public | [Copa tr icon.png](https://commons.wikimedia.org/wiki/File:Copa_tr_icon.png) |
