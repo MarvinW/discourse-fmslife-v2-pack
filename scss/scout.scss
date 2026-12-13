@@ -276,22 +276,39 @@
       margin: 0;
     }
 
+    // titre et légende sur la même ligne, au-dessus du dessin
     .fms-radar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 0.6em;
       margin: 0;
-      padding: 0.4em 0.3em 0.3em;
+      padding: 0.4em 0.5em 0.3em;
       border: 0.1rem solid var(--fv-ligne);
       border-radius: 0.6em;
       background: color-mix(in srgb, var(--primary) 3%, transparent);
     }
 
     .fms-radar__titre {
-      font-size: 0.75em;
+      min-width: 0;
+      overflow: hidden;
+      font-size: 0.72em;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     .fms-radar__legende {
-      flex-wrap: wrap;
-      gap: 0.2em 0.9em;
-      font-size: 0.72em;
+      grid-row: 1;
+      grid-column: 2;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      font-size: 0.66em;
+      line-height: 1.3;
+    }
+
+    .fms-radar__figure {
+      grid-column: 1 / -1;
     }
   }
 

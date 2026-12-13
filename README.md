@@ -310,6 +310,7 @@ Mental | 16
 - Ligne et remplissage à la couleur d'accent : celle du thème, ou du jelly (`[jelly_…]` ou étiquette `jelly_…`).
 - Valeurs colorées selon le niveau : comme dans FM sur 20 : 15+ vert, 10-14 jaune, 6-9 orange, 1-5 rouge.
 - 3e colonne : un 2e joueur en pointillés, `legende="Joueur 1|Joueur 2"` pour la légende.
+- `court="oui"` : libellés courts façon carte de joueur (DÉF, PHY, VIT, VIS, ATT, TEC, AÉR, MEN…, sinon 3 premières lettres), nom complet au survol. Automatique dans un rapport de scout.
 
 ## Pizza chart (`module_pizza`)
 ```text
@@ -433,7 +434,7 @@ Un buteur prêt pour un grand club. Le prix est élevé, mais justifié.
 - Image seule sur une ligne : photo du joueur, à gauche de la fiche.
 - Lignes `Clé: valeur` : fiche ; `Poste` en pastille, `Niveau` et `Potentiel` en étoiles (0 à 5, demi-étoiles), `Connaissance` en jauge (%).
 - `Recommandation` : note A+ à E en cartouche dans le bandeau (texte libre après la note pour remplacer l'avis par défaut : `B+ : à surveiller`).
-- `[wrap=radar]…[/wrap]` dans le rapport : radar à droite de la carte (sous la fiche sur mobile). Avec une 2e colonne (joueur actuel au même poste), le joueur supervisé est en surbrillance ; sans `legende`, la légende devient « nom | Joueur actuel ».
+- `[wrap=radar]…[/wrap]` dans le rapport : radar à droite de la carte (sous la fiche sur mobile). Avec une 2e colonne (joueur actuel au même poste), le joueur supervisé est en surbrillance ; sans `legende`, la légende devient « nom | Joueur actuel ». Libellés courts (DÉF, PHY…) et radar à la hauteur de la fiche, comme la photo.
 - `Points forts`, `Points faibles`, `Avis` : titres de section, chaque ligne suivante (ou puce) en est un élément.
 - Attributs : `nom`, `recruteur`, `date` (signature), `titre` (« Rapport de recrutement »), `tampon` (« Confidentiel »).
 

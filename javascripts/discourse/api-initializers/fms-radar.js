@@ -63,6 +63,56 @@ function niveau(v, max) {
   return p >= 0.75 ? "vert" : p >= 0.5 ? "jaune" : p >= 0.3 ? "orange" : "rouge";
 }
 
+// libellés courts, façon carte de joueur (le nom complet reste au survol)
+const ABREVIATIONS = {
+  defense: "DÉF",
+  physique: "PHY",
+  vitesse: "VIT",
+  "vision du jeu": "VIS",
+  vision: "VIS",
+  attaque: "ATT",
+  technique: "TEC",
+  "jeu aerien": "AÉR",
+  mental: "MEN",
+  creativite: "CRÉ",
+  passe: "PAS",
+  passes: "PAS",
+  dribble: "DRI",
+  finition: "FIN",
+  tir: "TIR",
+  frappe: "TIR",
+  endurance: "END",
+  puissance: "PUI",
+  "jeu de tete": "TÊT",
+  tacle: "TAC",
+  marquage: "MAR",
+  placement: "PLA",
+  leadership: "LEA",
+  determination: "DÉT",
+  "reflexes": "RÉF",
+  "jeu au pied": "PIE",
+  "sorties aeriennes": "SOR",
+  "un contre un": "1C1",
+};
+
+function abreger(nom) {
+  const t = nom.trim();
+  if (t.length <= 4) {
+    return t;
+  }
+  const cle = t
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ");
+  if (ABREVIATIONS[cle]) {
+    return ABREVIATIONS[cle];
+  }
+  // sinon : 3 premières lettres du premier mot significatif
+  const mot = t.split(/[\s'’-]+/).find((m) => m.length > 2) || t;
+  return mot.slice(0, 3).toUpperCase();
+}
+
 const R = 100;
 
 // largeur estimée d'un texte (en unités du SVG) : sert à cadrer le dessin au
@@ -82,10 +132,19 @@ export function rendreRadar(bloc) {
     return;
   }
   const d = bloc.dataset;
+  // libellés courts : radar placé dans un rapport de scout (colonne étroite)
+  // ou court="oui"
+  const court =
+    /^(oui|1|true)$/i.test(d.court || "") || !!bloc.parentElement?.closest('[data-wrap="scout"]');
   const max = nombre(d.max) || 20;
   const axes = lireLignes(bloc)
     .filter((c) => c.length >= 2 && nombre(c[1]) !== null)
-    .map((c) => ({ nom: c[0], v: nombre(c[1]), v2: nombre(c[2]) }));
+    .map((c) => ({
+      nom: court ? abreger(c[0]) : c[0],
+      complet: c[0],
+      v: nombre(c[1]),
+      v2: nombre(c[2]),
+    }));
   if (axes.length < 3) {
     return;
   }
@@ -130,21 +189,28 @@ export function rendreRadar(bloc) {
     const [x, y] = pt(R + 12, i);
     const val = `<tspan class="fms-radar__valeur --${niveau(a.v, max)}">${echapper(String(a.v).replace(".", ","))}</tspan>`;
     const nom = `<tspan class="fms-radar__nom">${echapper(a.nom)}</tspan>`;
-    if (Math.abs(cx) < 0.3) {
+    if (court && Math.abs(cx) < 0.3) {
+      // libellés courts, en haut ou en bas : une seule ligne (gain de hauteur)
+      const haut = cy < 0;
+      const yy = y + (haut ? -2 : 4);
+      svg += `<text x="${x.toFixed(1)}" y="${yy.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${val} ${nom}<title>${echapper(a.complet)}</title></text>`;
+      const l = (largeurTexte(a.v, 12, true) + largeurTexte(` ${a.nom}`, 10.5)) / 2;
+      boites.push([x - l, yy - 8, x + l, yy + 8]);
+    } else if (Math.abs(cx) < 0.3) {
       // en haut ou en bas : deux lignes, la valeur près du radar
       const haut = cy < 0;
       svg += `<text x="${x.toFixed(1)}" y="${(y + (haut ? -14 : 4)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle">`;
       svg += haut
         ? `${nom.replace("<tspan", `<tspan x="${x.toFixed(1)}"`)}<tspan x="${x.toFixed(1)}" dy="14" class="fms-radar__valeur --${niveau(a.v, max)}">${echapper(String(a.v).replace(".", ","))}</tspan>`
         : `${val.replace("<tspan", `<tspan x="${x.toFixed(1)}"`)}<tspan x="${x.toFixed(1)}" dy="14" class="fms-radar__nom">${echapper(a.nom)}</tspan>`;
-      svg += "</text>";
+      svg += `<title>${echapper(a.complet)}</title></text>`;
       const l = Math.max(largeurTexte(a.nom, 10.5), largeurTexte(a.v, 12, true)) / 2;
       boites.push(haut ? [x - l, y - 21, x + l, y + 6] : [x - l, y - 3, x + l, y + 24]);
     } else {
       const droite = cx > 0;
       svg += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${droite ? "start" : "end"}" dominant-baseline="middle">`;
       svg += droite ? `${val} ${nom}` : `${nom} ${val}`;
-      svg += "</text>";
+      svg += `<title>${echapper(a.complet)}</title></text>`;
       const l = largeurTexte(a.v, 12, true) + largeurTexte(` ${a.nom}`, 10.5);
       boites.push(droite ? [x, y - 8, x + l, y + 8] : [x - l, y - 8, x, y + 8]);
     }
