@@ -19,6 +19,21 @@
 //  - pastilles colorées : titres et trophées en or, montée en vert,
 //    relégation et limogeage en rouge
 //  - attributs : nom, role, titre (« Carrière »)
+//
+// Variante style="stats" : bilan chiffré saison par saison
+//
+//   [wrap=carriere style="stats" nom="Groot" role="Entraîneur"]
+//   23/24 | :portugal: | :liga3: | :sporting: | 32 17 6 9 54 33
+//   24/25 | :portugal: | :campeonato: | :vianense: | 36 24 5 7 89 45 | Champion
+//   [/wrap]
+//
+//  - ligne « saison | logos | nombres | note » : 3 emojis = drapeau, ligue,
+//    club ; 2 = drapeau (emoji standard) ou ligue, puis club ; 1 = club
+//  - nombres entiers : matchs V N D buts pour, buts contre (matchs facultatif :
+//    3 ou 5 nombres = sans les matchs) ; %, différence et moyennes ignorés
+//    (recalculés) ; un texte après les nombres = note (titre, classement…)
+//  - saisons consécutives au même club groupées avec un sous-total
+//    (groupes="non" pour les couper), ordre="recent", records mis en avant
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -143,7 +158,7 @@ function lirePeriode(texte) {
 
 function typePastille(t) {
   const s = t.toLowerCase();
-  if (/titre|troph|champion|coupe|vainqueur|sacre/.test(s)) {
+  if (/titre|troph|champion|coupe|vainqueur|sacre|^1(er|re)\b|★/.test(s)) {
     return "--or";
   }
   if (/mont[ée]e|promu|promotion|qualif/.test(s)) {
@@ -155,11 +170,351 @@ function typePastille(t) {
   return "";
 }
 
+// ---------- variante stats ----------
+const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
+const fr = (x, n = 2) => x.toLocaleString("fr-FR", { minimumFractionDigits: n, maximumFractionDigits: n });
+const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const signe = (x) => (x > 0 ? `+${x}` : String(x));
+
+function nettoyerImg(img) {
+  ["width", "height", "style", "loading"].forEach((a) => img.removeAttribute(a));
+  return img;
+}
+
+function lireSaisonStats(champs) {
+  const imgs = [];
+  const ints = [];
+  let nom = "";
+  const notes = [];
+  champs.slice(1).forEach((c) => {
+    c.noeuds.forEach((n) => {
+      if (n.nodeName === "IMG") {
+        imgs.push(n);
+      } else {
+        n.querySelectorAll?.("img.emoji").forEach((i) => imgs.push(i));
+      }
+    });
+    const t = c.texte;
+    if (!t) {
+      return;
+    }
+    const jetons = t.split(/\s+/);
+    if (jetons.every((j) => /^[+-]?\d+([.,]\d+)?%?$/.test(j))) {
+      jetons.forEach((j) => /^\d+$/.test(j) && ints.push(Number(j)));
+    } else if (ints.length) {
+      notes.push(t);
+    } else {
+      nom = t;
+    }
+  });
+  if (ints.length < 3) {
+    return null;
+  }
+  let [mj, v, n, dd, bp, bc] = ints;
+  // 6 nombres ou plus : matchs en premier ; 4 : matchs V N D seulement s'ils
+  // concordent (sinon V N D et buts pour) ; 3 ou 5 : sans le nombre de matchs
+  if (!(ints.length >= 6 || (ints.length === 4 && mj === v + n + dd))) {
+    [v, n, dd, bp, bc] = ints;
+    mj = v + n + dd;
+  }
+  let drapeau = null;
+  let ligue = null;
+  let club = null;
+  const estStd = (i) => !i.classList.contains("emoji-custom");
+  if (imgs.length >= 3) {
+    [drapeau, ligue, club] = imgs;
+  } else if (imgs.length === 2) {
+    if (estStd(imgs[0])) {
+      [drapeau, club] = imgs;
+    } else {
+      [ligue, club] = imgs;
+    }
+  } else {
+    club = imgs[0] || null;
+  }
+  const cleClub = (club && (club.getAttribute("title") || club.getAttribute("src"))) || nom.toLowerCase();
+  return {
+    saison: champs[0].texte,
+    drapeau,
+    ligue,
+    club,
+    nom,
+    cleClub,
+    cleDrapeau: drapeau ? drapeau.getAttribute("title") || drapeau.getAttribute("src") : "",
+    notes,
+    mj,
+    v,
+    n,
+    d: dd,
+    bp: Number.isFinite(bp) ? bp : null,
+    bc: Number.isFinite(bc) ? bc : null,
+  };
+}
+
+function totaux(liste) {
+  const t = { mj: 0, v: 0, n: 0, d: 0, bp: 0, bc: 0, buts: liste.every((s) => s.bp !== null && s.bc !== null) };
+  liste.forEach((s) => {
+    ["mj", "v", "n", "d"].forEach((k) => (t[k] += s[k]));
+    t.bp += s.bp || 0;
+    t.bc += s.bc || 0;
+  });
+  return t;
+}
+
+function animerQuandVisible(racine) {
+  const jouer = () => racine.classList.add("--joue");
+  if (!("IntersectionObserver" in window) || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    jouer();
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (e) => {
+      if (e.some((x) => x.isIntersecting)) {
+        obs.disconnect();
+        jouer();
+      }
+    },
+    { threshold: 0.1 }
+  );
+  obs.observe(racine);
+}
+
+function rendreStats(bloc) {
+  const d = bloc.dataset;
+  let portrait = null;
+  const intro = [];
+  let saisons = [];
+  lireLignes(bloc).forEach((champs) => {
+    if (champs.length >= 2 && SAISON.test(champs[0].texte)) {
+      const s = lireSaisonStats(champs);
+      if (s) {
+        saisons.push(s);
+      }
+      return;
+    }
+    if (champs.length > 1) {
+      return; // ligne d'en-tête de tableau (« Saison | Pays | … »)
+    }
+    const c = champs[0];
+    if (!c.texte && c.photo) {
+      if (!portrait && !saisons.length) {
+        portrait = c.photo.nodeName === "IMG" ? c.photo : c.photo.querySelector("img");
+      }
+    } else if (c.texte && !saisons.length) {
+      intro.push(c.noeuds);
+    }
+  });
+  if (!saisons.length) {
+    return;
+  }
+  bloc.dataset.fmsCarriere = "ok";
+
+  // records (saisons d'au moins 10 matchs)
+  const eligibles = saisons.filter((s) => s.mj >= 10);
+  const meilleur = (f, plusPetit) =>
+    eligibles.reduce((m, s) => (m === null || (plusPetit ? f(s) < f(m) : f(s) > f(m)) ? s : m), null);
+  const records = new Map();
+  const marquer = (s, txt) => s && records.set(s, [...(records.get(s) || []), txt]);
+  if (eligibles.length > 1) {
+    marquer(meilleur((s) => s.v / s.mj), "Record % V");
+    if (eligibles.every((s) => s.bp !== null)) {
+      marquer(meilleur((s) => s.bp / s.mj), "Meilleure attaque");
+      marquer(meilleur((s) => s.bc / s.mj, true), "Meilleure défense");
+    }
+  }
+
+  const tot = totaux(saisons);
+  const clubs = new Set(saisons.map((s) => s.cleClub).filter(Boolean));
+  const pays = new Set(saisons.map((s) => s.cleDrapeau).filter(Boolean));
+  const maxMoy = Math.max(...saisons.map((s) => (s.bp !== null && s.mj ? s.bp / s.mj : 0)), 0.01);
+
+  const racine = creer("div", "fms-carriere fms-cs fms-visuel");
+
+  // --- en-tête
+  const tete = creer("div", "fms-carriere__tete");
+  if (portrait) {
+    const ph = creer("div", "fms-carriere__portrait");
+    ph.appendChild(nettoyerImg(portrait));
+    tete.appendChild(ph);
+  }
+  const textes = creer("div", "fms-carriere__textes");
+  textes.appendChild(creer("div", "fms-carriere__titre", d.titre || "Carrière en chiffres"));
+  if (d.nom) {
+    textes.appendChild(creer("div", "fms-carriere__nom", d.nom));
+  }
+  const sous = [d.role, `${saisons.length} saison${saisons.length > 1 ? "s" : ""} · ${saisons[0].saison} → ${saisons.at(-1).saison}`].filter(Boolean);
+  textes.appendChild(creer("div", "fms-carriere__role", sous.join(" · ")));
+  tete.appendChild(textes);
+  racine.appendChild(tete);
+
+  // --- totaux
+  const bande = creer("div", "fms-cs__totaux");
+  const carte = (val, lab, detail) => {
+    const c = creer("div", "fms-cs__total");
+    c.appendChild(creer("b", "", val));
+    c.appendChild(creer("span", "", lab));
+    if (detail) {
+      c.appendChild(creer("small", "", detail));
+    }
+    bande.appendChild(c);
+  };
+  carte(String(tot.mj), "matchs", `${tot.v} V · ${tot.n} N · ${tot.d} D`);
+  carte(`${pct(tot.v, tot.mj)} %`, "de victoires", `${fr((tot.v * 3 + tot.n) / tot.mj)} pts / match`);
+  if (tot.buts) {
+    carte(String(tot.bp), "buts marqués", `${fr(tot.bp / tot.mj)} / match · ${signe(tot.bp - tot.bc)}`);
+  }
+  carte(String(clubs.size), clubs.size > 1 ? "clubs" : "club", pays.size ? `${pays.size} pays` : "");
+  racine.appendChild(bande);
+
+  if (intro.length) {
+    const c = creer("div", "fms-carriere__intro");
+    intro.forEach((noeuds, i) => {
+      if (i) {
+        c.appendChild(document.createElement("br"));
+      }
+      noeuds.forEach((x) => c.appendChild(x));
+    });
+    racine.appendChild(c);
+  }
+
+  // --- légende
+  const leg = creer("div", "fms-cs__legende");
+  [["--v", "Victoires"], ["--n", "Nuls"], ["--d", "Défaites"]].forEach(([k, t]) => {
+    const x = creer("span", k, t);
+    leg.appendChild(x);
+  });
+  if (tot.buts) {
+    leg.appendChild(creer("span", "--moy", "Buts marqués par match"));
+  }
+  racine.appendChild(leg);
+
+  // --- groupes par passage dans un club
+  const grouper = sansAccentC(d.groupes || "") !== "non";
+  const groupes = [];
+  saisons.forEach((s) => {
+    const g = groupes.at(-1);
+    if (grouper && g && g.cle === s.cleClub && s.cleClub) {
+      g.saisons.push(s);
+    } else {
+      groupes.push({ cle: s.cleClub, saisons: [s] });
+    }
+  });
+  if (sansAccentC(d.ordre || "") === "recent") {
+    groupes.reverse().forEach((g) => g.saisons.reverse());
+  }
+
+  const liste = creer("div", "fms-cs__liste");
+  let i = 0;
+  groupes.forEach((g) => {
+    const bg = creer("section", "fms-cs__groupe");
+    const premier = g.saisons[0];
+    if (grouper) {
+      const gt = creer("div", "fms-cs__gtete");
+      if (premier.club) {
+        const l = creer("span", "fms-cs__gclub");
+        l.appendChild(nettoyerImg(premier.club.cloneNode(true)));
+        gt.appendChild(l);
+      }
+      const gn = creer("div", "fms-cs__gnom");
+      const nom = premier.nom || (premier.club?.getAttribute("title") || "").replace(/^:|:$/g, "").replace(/_/g, " ");
+      gn.appendChild(creer("b", "", nom));
+      const t = totaux(g.saisons);
+      const det = [
+        `${g.saisons.length} saison${g.saisons.length > 1 ? "s" : ""}`,
+        `${t.mj} matchs`,
+        `${pct(t.v, t.mj)} % V`,
+      ];
+      if (t.buts) {
+        det.push(`${signe(t.bp - t.bc)}`);
+      }
+      gn.appendChild(creer("span", "", det.join(" · ")));
+      gt.appendChild(gn);
+      bg.appendChild(gt);
+    }
+
+    g.saisons.forEach((s) => {
+      const r = creer("div", "fms-cs__saison");
+      r.style.setProperty("--i", i++);
+      const rec = records.get(s);
+      if (rec) {
+        r.classList.add("--record");
+      }
+      r.appendChild(creer("div", "fms-cs__an", s.saison));
+
+      const logos = creer("div", "fms-cs__logos");
+      [s.drapeau, s.ligue, grouper ? null : s.club].forEach((img, k) => {
+        if (img) {
+          const x = creer("span", ["--drapeau", "--ligue", "--club"][k]);
+          x.appendChild(nettoyerImg(img));
+          logos.appendChild(x);
+        }
+      });
+      r.appendChild(logos);
+
+      const corps = creer("div", "fms-cs__corps");
+      corps.appendChild(creer("div", "fms-cs__pct", `${pct(s.v, s.mj)} %`));
+      const barre = creer("div", "fms-cs__barre");
+      barre.title = `${s.mj} matchs : ${s.v} victoires, ${s.n} nuls, ${s.d} défaites`;
+      [["--v", s.v], ["--n", s.n], ["--d", s.d]].forEach(([k, x]) => {
+        const seg = creer("span", k, x ? String(x) : "");
+        seg.style.flexGrow = x;
+        if (x / s.mj < 0.09) {
+          seg.classList.add("--etroit");
+        }
+        barre.appendChild(seg);
+      });
+      corps.appendChild(barre);
+      corps.appendChild(creer("div", "fms-cs__mj", `${s.mj} m`));
+
+      if (s.bp !== null && s.bc !== null) {
+        const buts = creer("div", "fms-cs__buts");
+        buts.title = `${s.bp} buts marqués, ${s.bc} encaissés`;
+        buts.appendChild(creer("span", "", `${s.bp} – ${s.bc}`));
+        const diff = s.bp - s.bc;
+        buts.appendChild(creer("b", diff > 0 ? "--plus" : diff < 0 ? "--moins" : "", signe(diff)));
+        corps.appendChild(buts);
+
+        const moy = creer("div", "fms-cs__moy");
+        moy.title = "Buts marqués par match";
+        const j = creer("span", "fms-cs__jauge");
+        const rempli = creer("i");
+        rempli.style.width = `${Math.round(((s.bp / s.mj) / maxMoy) * 100)}%`;
+        j.appendChild(rempli);
+        moy.appendChild(j);
+        moy.appendChild(creer("b", "", fr(s.bp / s.mj)));
+        corps.appendChild(moy);
+      }
+
+      if (s.notes.length || rec) {
+        const nt = creer("div", "fms-cs__notes");
+        s.notes.forEach((t) => nt.appendChild(creer("span", typePastille(t), t)));
+        (rec || []).forEach((t) => nt.appendChild(creer("span", "--record", t)));
+        corps.appendChild(nt);
+      }
+      r.appendChild(corps);
+      bg.appendChild(r);
+    });
+    liste.appendChild(bg);
+  });
+  racine.appendChild(liste);
+
+  bloc.classList.add("fms-carriere-source");
+  bloc.appendChild(racine);
+  animerQuandVisible(racine);
+}
+
+const sansAccentC = (t) =>
+  (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
 export function rendreCarriere(bloc) {
   if (bloc.dataset.fmsCarriere === "ok") {
     return;
   }
   const d = bloc.dataset;
+  if (sansAccentC(d.style) === "stats") {
+    rendreStats(bloc);
+    return;
+  }
   const lignes = lireLignes(bloc);
 
   let portrait = null;

@@ -331,4 +331,398 @@
       font-size: 1em;
     }
   }
+
+  // =========================================================
+  // Variante style="stats" : bilan chiffré saison par saison
+  // =========================================================
+  .fms-cs {
+    --cs-v: #22c55e;
+    --cs-n: color-mix(in srgb, var(--primary) 32%, var(--secondary));
+    --cs-d: #ef4444;
+    --cs-or: #f5c542;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // --- totaux
+  .fms-cs__totaux {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr));
+    gap: 0.5em;
+    padding: clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 16px) 0;
+  }
+
+  .fms-cs__total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.55em 0.75em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-top: 0.2em solid var(--fv-accent);
+    border-radius: 0.55em;
+    background: color-mix(in srgb, var(--fv-accent) 6%, var(--secondary));
+    line-height: 1.15;
+
+    b {
+      font-size: clamp(20px, 5cqw, 28px);
+      font-weight: 900;
+    }
+
+    span {
+      font-size: 0.7em;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fv-accent);
+    }
+
+    small {
+      margin-top: 0.2em;
+      font-size: 0.75em;
+      color: var(--primary-medium);
+    }
+  }
+
+  // --- légende
+  .fms-cs__legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1em;
+    padding: 0.8em clamp(10px, 3cqw, 16px) 0;
+    font-size: 0.75em;
+    color: var(--primary-medium);
+
+    span::before {
+      content: "";
+      display: inline-block;
+      width: 0.8em;
+      height: 0.8em;
+      margin-right: 0.35em;
+      border-radius: 0.2em;
+      vertical-align: -0.08em;
+    }
+
+    .--v::before { background: var(--cs-v); }
+    .--n::before { background: var(--cs-n); }
+    .--d::before { background: var(--cs-d); }
+    .--moy::before { background: var(--fv-accent); border-radius: 1em; height: 0.4em; vertical-align: 0.1em; }
+  }
+
+  // --- liste
+  .fms-cs__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    padding: 0.7em clamp(10px, 3cqw, 16px) clamp(10px, 3cqw, 16px);
+  }
+
+  .fms-cs__groupe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+  }
+
+  .fms-cs__gtete {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+    padding: 0.15em 0 0.3em;
+    border-bottom: 0.1rem solid var(--fv-ligne);
+  }
+
+  .fms-cs__gclub img {
+    display: block;
+    width: 2em !important;
+    height: 2em !important;
+    object-fit: contain;
+  }
+
+  .fms-cs__gnom {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+
+    b {
+      font-size: 1.02em;
+      font-weight: 900;
+      text-transform: capitalize;
+    }
+
+    span {
+      font-size: 0.78em;
+      color: var(--primary-medium);
+    }
+  }
+
+  .fms-cs__saison {
+    display: grid;
+    grid-template-columns: 4.2em auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.4em 0.6em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.55em;
+    background: color-mix(in srgb, var(--primary) 3%, var(--secondary));
+    transition: background 0.2s;
+
+    &:hover {
+      background: color-mix(in srgb, var(--fv-accent) 8%, var(--secondary));
+    }
+
+    &.--record {
+      border-color: color-mix(in srgb, var(--cs-or) 65%, transparent);
+      box-shadow: 0 0 0.9em color-mix(in srgb, var(--cs-or) 18%, transparent);
+    }
+  }
+
+  .fms-cs__an {
+    font-weight: 900;
+    font-size: 1.02em;
+    white-space: nowrap;
+  }
+
+  .fms-cs__logos {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+
+    img {
+      display: block;
+      width: 1.7em !important;
+      height: 1.7em !important;
+      object-fit: contain;
+    }
+
+    .--drapeau img {
+      width: 1.35em !important;
+      height: 1.35em !important;
+    }
+  }
+
+  .fms-cs__corps {
+    display: grid;
+    grid-template-columns: 3.1em minmax(5em, 1fr) 2.7em 6.2em 5.4em;
+    align-items: center;
+    gap: 0.6em;
+    min-width: 0;
+  }
+
+  .fms-cs__pct {
+    font-size: 1.05em;
+    font-weight: 900;
+    text-align: right;
+  }
+
+  .fms-cs__barre {
+    display: flex;
+    height: 1.35em;
+    border-radius: 0.4em;
+    overflow: hidden;
+    transform-origin: left center;
+
+    span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      overflow: hidden;
+      color: #fff;
+      font-size: 0.75em;
+      font-weight: 900;
+      white-space: nowrap;
+
+      &.--etroit {
+        font-size: 0;
+      }
+    }
+
+    .--v { background: var(--cs-v); color: #052e14; }
+    .--n { background: var(--cs-n); color: var(--primary); }
+    .--d { background: var(--cs-d); }
+  }
+
+  .fms-cs__mj {
+    font-size: 0.78em;
+    color: var(--primary-medium);
+    white-space: nowrap;
+  }
+
+  .fms-cs__buts {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 0.4em;
+    white-space: nowrap;
+
+    span {
+      font-size: 0.88em;
+      color: var(--primary-high);
+    }
+
+    b {
+      min-width: 2.6em;
+      padding: 0.05em 0.35em;
+      border-radius: 0.35em;
+      background: color-mix(in srgb, var(--primary) 10%, var(--secondary));
+      font-size: 0.85em;
+      font-weight: 900;
+      text-align: center;
+
+      &.--plus { background: rgba(34, 197, 94, 0.16); color: color-mix(in srgb, #22c55e 75%, var(--primary)); }
+      &.--moins { background: rgba(239, 68, 68, 0.16); color: color-mix(in srgb, #ef4444 75%, var(--primary)); }
+    }
+  }
+
+  .fms-cs__moy {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+
+    b {
+      font-size: 0.85em;
+      font-weight: 900;
+    }
+  }
+
+  .fms-cs__jauge {
+    flex: 1;
+    height: 0.4em;
+    border-radius: 1em;
+    background: color-mix(in srgb, var(--primary) 12%, var(--secondary));
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--fv-accent);
+      transform-origin: left center;
+    }
+  }
+
+  .fms-cs__notes {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+
+    span {
+      padding: 0.05em 0.5em;
+      border: 0.08rem solid var(--fv-ligne);
+      border-radius: 1em;
+      background: color-mix(in srgb, var(--primary) 6%, var(--secondary));
+      font-size: 0.72em;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .--or,
+    .--record {
+      border-color: rgba(245, 197, 66, 0.6);
+      background: rgba(245, 197, 66, 0.16);
+      color: color-mix(in srgb, #f5c542 70%, var(--primary));
+    }
+
+    .--record::before {
+      content: "★ ";
+    }
+
+    .--vert {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.14);
+      color: color-mix(in srgb, #22c55e 70%, var(--primary));
+    }
+
+    .--rouge {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.14);
+      color: color-mix(in srgb, #ef4444 70%, var(--primary));
+    }
+  }
+
+  // --- apparition : lignes en cascade, barres qui se remplissent
+  .fms-cs .fms-cs__saison {
+    opacity: 0;
+    transform: translateY(0.4em);
+    transition: opacity 0.35s ease calc(var(--i) * 0.045s), transform 0.35s ease calc(var(--i) * 0.045s);
+  }
+
+  .fms-cs .fms-cs__barre,
+  .fms-cs .fms-cs__jauge i {
+    transform: scaleX(0);
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 0.045s + 0.15s);
+  }
+
+  .fms-cs.--joue {
+    .fms-cs__saison {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fms-cs__barre,
+    .fms-cs__jauge i {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-cs .fms-cs__saison,
+    .fms-cs .fms-cs__barre,
+    .fms-cs .fms-cs__jauge i {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  // --- étroit : la barre sur toute la largeur, chiffres dessous
+  @container fmscarriere (max-width: 560px) {
+    .fms-cs__saison {
+      grid-template-columns: 3.3em auto minmax(0, 1fr);
+      gap: 0.45em;
+      padding: 0.4em 0.5em;
+    }
+
+    .fms-cs__an {
+      font-size: 0.9em;
+    }
+
+    .fms-cs__logos {
+      flex-direction: column;
+      gap: 0.2em;
+
+      img {
+        width: 1.4em !important;
+        height: 1.4em !important;
+      }
+
+      .--drapeau img {
+        width: 1.1em !important;
+        height: 1.1em !important;
+      }
+    }
+
+    .fms-cs__corps {
+      grid-template-columns: 2.9em minmax(0, 1fr) auto;
+      row-gap: 0.3em;
+    }
+
+    .fms-cs__mj {
+      grid-column: 3;
+    }
+
+    .fms-cs__buts {
+      grid-column: 1 / 3;
+      justify-content: flex-start;
+    }
+
+    .fms-cs__moy {
+      grid-column: 3;
+      min-width: 4.6em;
+    }
+
+    .fms-cs__totaux {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 }

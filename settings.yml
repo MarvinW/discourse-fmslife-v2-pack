@@ -167,7 +167,7 @@ module_palmares:
 module_carriere:
   type: bool
   default: true
-  description: "Carrière : balise [wrap=carriere] (frise du parcours d'un entraîneur ou d'un joueur : périodes, clubs et couleurs, contexte, bilan, poste actuel), et bouton dans l'éditeur"
+  description: "Carrière : balise [wrap=carriere] (frise du parcours d'un entraîneur ou d'un joueur : périodes, clubs et couleurs, contexte, bilan, poste actuel ; variante style="stats" : bilan chiffré saison par saison), et bouton dans l'éditeur"
 
 module_finances:
   type: bool
