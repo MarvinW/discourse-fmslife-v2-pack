@@ -577,9 +577,9 @@ Premier poste, montée dès la deuxième saison.
 ```
 
 - Une ligne par saison : `saison | drapeau | ligue | club | matchs V N D buts pour buts contre | note`. Saison : `23/24`, `2034`, `2034/35`.
-- Logos : 3 emojis = drapeau, ligue, club ; 2 = drapeau (emoji standard) ou ligue (emoji du forum), puis club ; 1 = club. Un texte avant les nombres : nom du club (sinon tiré du nom de l'emoji).
-- Nombres : 6 nombres = matchs V N D BP BC ; 5 = V N D BP BC ; 4 = matchs V N D ; 3 = V N D. Séparés par des espaces ou des `|`. Les valeurs déjà calculées (`53%`, `+21`, `1.69`) sont ignorées : une ligne copiée d'un tableau complet marche telle quelle. Une ligne d'en-tête (`Saison | Pays | …`) est ignorée.
-- Calculé : % de victoires, barre V / N / D, différence de buts, buts marqués par match (jauge à l'échelle de la meilleure saison), totaux de carrière (matchs, % de victoires et points par match, buts, clubs et pays).
+- Logos dans n'importe quel ordre, chacun avec son nom ou non : `:botafogo: Botafogo | :serieabre: Brasileirao` marche comme `:portugal: | :liga3: | :sporting:`. Drapeau = emoji standard ou drapeau du forum ; ligue = reconnue à son nom ou à celui de son emoji (liga, ligue, league, serie, brasileirão, bundesliga, division, primeira, eredivisie, championship, campeonato, J1, MLS, süper lig…) ; le reste est le club. Sans nom reconnaissable, l'ordre écrit compte : ligue puis club.
+- Nombres étiquetés, dans n'importe quel ordre : `32 M, 17 V, 6N, 9D, 54 BP, 33 BC` (aussi `MJ`, `J`, `G`, `P`, `BM`, `BE`). Sinon : 6 nombres = matchs V N D BP BC ; 5 = V N D BP BC ; 4 = matchs V N D ; 3 = V N D. Séparés par des espaces ou des `|`. Les valeurs déjà calculées (`53%`, `+21`, `1.69`) sont ignorées : une ligne copiée d'un tableau complet marche telle quelle. Une ligne d'en-tête (`Saison | Pays | …`) est ignorée.
+- Calculé : % de victoires, barre V / N / D (contours vert, jaune, rouge), buts marqués (ballon) et encaissés (filet), différence de buts, buts marqués par match (jauge à l'échelle de la meilleure saison), totaux de carrière (matchs, % de victoires et points par match, buts, clubs et pays).
 - Saisons consécutives au même club groupées sous son logo, avec un sous-total (`groupes="non"` pour une liste simple, le club passe alors dans la ligne).
 - Records (saisons d'au moins 10 matchs) : meilleur % de victoires, meilleure attaque, meilleure défense ; ligne bordée d'or et pastille.
 - Note après les nombres : pastille (titre, coupe, `1er` en or ; montée, qualif en vert ; relégation, limogeage en rouge).

@@ -30,7 +30,10 @@
 //  - ligne « saison | logos | nombres | note » : 3 emojis = drapeau, ligue,
 //    club ; 2 = drapeau (emoji standard) ou ligue, puis club ; 1 = club
 //  - nombres entiers : matchs V N D buts pour, buts contre (matchs facultatif :
-//    3 ou 5 nombres = sans les matchs) ; %, différence et moyennes ignorés
+//    3 ou 5 nombres = sans les matchs), ou étiquetés dans n'importe quel ordre :
+//    « 32 M, 17 V, 6 N, 9 D, 54 BP, 33 BC »
+//  - logos dans n'importe quel ordre : drapeau, ligue (reconnue à son nom),
+//    club ; « :botafogo: Botafogo » donne aussi le nom du club ; %, différence et moyennes ignorés
 //    (recalculés) ; un texte après les nombres = note (titre, classement…)
 //  - saisons consécutives au même club groupées avec un sous-total
 //    (groupes="non" pour les couper), ordre="recent", records mis en avant
@@ -171,76 +174,131 @@ function typePastille(t) {
 }
 
 // ---------- variante stats ----------
+const sansAccentC = (t) =>
+  (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
 const fr = (x, n = 2) => x.toLocaleString("fr-FR", { minimumFractionDigits: n, maximumFractionDigits: n });
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
 const signe = (x) => (x > 0 ? `+${x}` : String(x));
+
+// petites icônes : ballon (buts marqués), filet (buts encaissés)
+const ICONE_BALLON =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2l4 2.9-1.5 4.7h-5L8 10.1z" fill="currentColor"/><path d="M12 2v5.2M16 10.1l5.3-1.7M14.5 14.8l3.2 4.5M9.5 14.8l-3.2 4.5M8 10.1L2.7 8.4" stroke="currentColor" stroke-width="1.6"/></svg>';
+const ICONE_FILET =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20V5h20v15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6.5 5v15M11 5v15M15.5 5v15M2 10h20M2 15h20" stroke="currentColor" stroke-width="1" opacity=".6"/></svg>';
 
 function nettoyerImg(img) {
   ["width", "height", "style", "loading"].forEach((a) => img.removeAttribute(a));
   return img;
 }
 
+// nombres étiquetés : « 32 M, 17 V, 6N, 9D, 54 BP, 33 BC » (aussi MJ, J, G, P,
+// BM, BE, W, D, L…)
+const ETIQUETTES = {
+  m: "mj", mj: "mj", j: "mj", matchs: "mj", match: "mj",
+  v: "v", g: "v", w: "v", victoires: "v",
+  n: "n", nuls: "n",
+  d: "d", p: "d", l: "d", defaites: "d",
+  bp: "bp", bm: "bp", buts: "bp",
+  bc: "bc", be: "bc", ba: "bc",
+};
+const RE_ETIQ = /(\d+)\s*(mj|matchs?|victoires|nuls|defaites|bp|bm|bc|be|ba|m|j|v|g|w|n|d|p|l)\b/g;
+
+// ligue reconnue à son nom ou à celui de son emoji
+const RE_LIGUE =
+  /(liga|ligue|league|serie|brasileir|bundesliga|division|divisie|premier|primeira|eredivisie|championship|campeonato|jleague|j1|mls|super ?lig|eliteserien|allsvenskan|ekstraklasa|superliga|pro ?league|nacional|segunda|betplay|ligamx|apertura|clausura|national)/;
+
+const estDrapeau = (i) =>
+  !i.classList.contains("emoji-custom") || /\/vb_emoji\//.test(i.getAttribute("src") || "");
+
 function lireSaisonStats(champs) {
-  const imgs = [];
+  const logos = []; // { img, texte du champ }
   const ints = [];
-  let nom = "";
+  const etiq = {};
+  let noms = [];
   const notes = [];
   champs.slice(1).forEach((c) => {
+    const imgsChamp = [];
     c.noeuds.forEach((n) => {
       if (n.nodeName === "IMG") {
-        imgs.push(n);
+        imgsChamp.push(n);
       } else {
-        n.querySelectorAll?.("img.emoji").forEach((i) => imgs.push(i));
+        n.querySelectorAll?.("img.emoji").forEach((i) => imgsChamp.push(i));
       }
     });
     const t = c.texte;
+    imgsChamp.forEach((img) => logos.push({ img, texte: t }));
     if (!t) {
       return;
     }
-    const jetons = t.split(/\s+/);
+    const s = sansAccentC(t);
+    const marques = [...s.matchAll(RE_ETIQ)];
+    if (marques.length >= 2) {
+      marques.forEach((m) => {
+        const k = ETIQUETTES[m[2]];
+        if (k && etiq[k] === undefined) {
+          etiq[k] = Number(m[1]);
+        }
+      });
+      return;
+    }
+    const jetons = t.split(/[\s,;]+/).filter(Boolean);
     if (jetons.every((j) => /^[+-]?\d+([.,]\d+)?%?$/.test(j))) {
       jetons.forEach((j) => /^\d+$/.test(j) && ints.push(Number(j)));
-    } else if (ints.length) {
+    } else if (ints.length || Object.keys(etiq).length) {
       notes.push(t);
     } else {
-      nom = t;
+      noms.push({ texte: t, logo: imgsChamp.length > 0 });
     }
   });
-  if (ints.length < 3) {
-    return null;
-  }
-  let [mj, v, n, dd, bp, bc] = ints;
-  // 6 nombres ou plus : matchs en premier ; 4 : matchs V N D seulement s'ils
-  // concordent (sinon V N D et buts pour) ; 3 ou 5 : sans le nombre de matchs
-  if (!(ints.length >= 6 || (ints.length === 4 && mj === v + n + dd))) {
-    [v, n, dd, bp, bc] = ints;
-    mj = v + n + dd;
-  }
-  let drapeau = null;
-  let ligue = null;
-  let club = null;
-  const estStd = (i) => !i.classList.contains("emoji-custom");
-  if (imgs.length >= 3) {
-    [drapeau, ligue, club] = imgs;
-  } else if (imgs.length === 2) {
-    if (estStd(imgs[0])) {
-      [drapeau, club] = imgs;
-    } else {
-      [ligue, club] = imgs;
-    }
+
+  let mj, v, n, dd, bp, bc;
+  if (etiq.v !== undefined && etiq.n !== undefined && etiq.d !== undefined) {
+    ({ v, n, d: dd, bp, bc } = etiq);
+    mj = etiq.mj ?? v + n + dd;
   } else {
-    club = imgs[0] || null;
+    if (ints.length < 3) {
+      return null;
+    }
+    [mj, v, n, dd, bp, bc] = ints;
+    // 6 nombres ou plus : matchs en premier ; 4 : matchs V N D seulement s'ils
+    // concordent (sinon V N D et buts pour) ; 3 ou 5 : sans le nombre de matchs
+    if (!(ints.length >= 6 || (ints.length === 4 && mj === v + n + dd))) {
+      [v, n, dd, bp, bc] = ints;
+      mj = v + n + dd;
+    }
   }
-  const cleClub = (club && (club.getAttribute("title") || club.getAttribute("src"))) || nom.toLowerCase();
+
+  // logos : drapeaux d'abord, puis la ligue (reconnue à son nom), puis le club
+  const drapeau = logos.find((l) => estDrapeau(l.img)) || null;
+  const autres = logos.filter((l) => l !== drapeau);
+  const estLigue = (l) =>
+    RE_LIGUE.test(sansAccentC(l.texte)) || RE_LIGUE.test(sansAccentC(l.img.getAttribute("title") || ""));
+  let ligue = autres.find(estLigue) || null;
+  let club = autres.find((l) => l !== ligue && !estLigue(l)) || null;
+  if (!ligue && !club && autres.length) {
+    club = autres.at(-1);
+  } else if (!ligue && autres.length >= 2) {
+    // sans nom reconnaissable : ordre écrit, ligue puis club
+    [ligue, club] = autres;
+  } else if (!club) {
+    club = autres.find((l) => l !== ligue) || null;
+  }
+  const textesLogos = new Set([ligue?.texte, drapeau?.texte].filter(Boolean));
+  const nomClub =
+    (club && club.texte && !textesLogos.has(club.texte) ? club.texte : "") ||
+    noms.map((x) => x.texte).find((x) => !RE_LIGUE.test(sansAccentC(x)) && !textesLogos.has(x)) ||
+    "";
+  const imgClub = club?.img || null;
+  const cleClub = (imgClub && (imgClub.getAttribute("title") || imgClub.getAttribute("src"))) || nomClub.toLowerCase();
   return {
     saison: champs[0].texte,
-    drapeau,
-    ligue,
-    club,
-    nom,
+    drapeau: drapeau?.img || null,
+    ligue: ligue?.img || null,
+    club: imgClub,
+    nom: nomClub,
     cleClub,
-    cleDrapeau: drapeau ? drapeau.getAttribute("title") || drapeau.getAttribute("src") : "",
+    cleDrapeau: drapeau ? drapeau.img.getAttribute("title") || drapeau.img.getAttribute("src") : "",
     notes,
     mj,
     v,
@@ -384,7 +442,15 @@ function rendreStats(bloc) {
     leg.appendChild(x);
   });
   if (tot.buts) {
-    leg.appendChild(creer("span", "--moy", "Buts marqués par match"));
+    {
+    const lb = creer("span", "--icone");
+    lb.innerHTML = ICONE_BALLON;
+    lb.appendChild(document.createTextNode("Buts marqués"));
+    const lc = creer("span", "--icone");
+    lc.innerHTML = ICONE_FILET;
+    lc.appendChild(document.createTextNode("Buts encaissés"));
+    leg.append(lb, lc, creer("span", "--moy", "Buts marqués par match"));
+  }
   }
   racine.appendChild(leg);
 
@@ -469,7 +535,13 @@ function rendreStats(bloc) {
       if (s.bp !== null && s.bc !== null) {
         const buts = creer("div", "fms-cs__buts");
         buts.title = `${s.bp} buts marqués, ${s.bc} encaissés`;
-        buts.appendChild(creer("span", "", `${s.bp} – ${s.bc}`));
+        const bp = creer("span", "fms-cs__but --pour");
+        bp.innerHTML = ICONE_BALLON;
+        bp.appendChild(document.createTextNode(String(s.bp)));
+        const bc = creer("span", "fms-cs__but --contre");
+        bc.innerHTML = ICONE_FILET;
+        bc.appendChild(document.createTextNode(String(s.bc)));
+        buts.append(bp, bc);
         const diff = s.bp - s.bc;
         buts.appendChild(creer("b", diff > 0 ? "--plus" : diff < 0 ? "--moins" : "", signe(diff)));
         corps.appendChild(buts);
@@ -503,8 +575,6 @@ function rendreStats(bloc) {
   animerQuandVisible(racine);
 }
 
-const sansAccentC = (t) =>
-  (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 
 export function rendreCarriere(bloc) {
   if (bloc.dataset.fmsCarriere === "ok") {

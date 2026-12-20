@@ -337,7 +337,7 @@
   // =========================================================
   .fms-cs {
     --cs-v: #22c55e;
-    --cs-n: color-mix(in srgb, var(--primary) 32%, var(--secondary));
+    --cs-n: #facc15;
     --cs-d: #ef4444;
     --cs-or: #f5c542;
     font-variant-numeric: tabular-nums;
@@ -361,6 +361,7 @@
     border-radius: 0.55em;
     background: color-mix(in srgb, var(--fv-accent) 6%, var(--secondary));
     line-height: 1.15;
+    text-align: left;
 
     b {
       font-size: clamp(20px, 5cqw, 28px);
@@ -401,9 +402,18 @@
       vertical-align: -0.08em;
     }
 
-    .--v::before { background: var(--cs-v); }
-    .--n::before { background: var(--cs-n); }
-    .--d::before { background: var(--cs-d); }
+    .--v::before { border: 0.13em solid var(--cs-v); background: color-mix(in srgb, var(--cs-v) 22%, transparent); box-sizing: border-box; }
+    .--n::before { border: 0.13em solid var(--cs-n); background: color-mix(in srgb, var(--cs-n) 22%, transparent); box-sizing: border-box; }
+    .--d::before { border: 0.13em solid var(--cs-d); background: color-mix(in srgb, var(--cs-d) 22%, transparent); box-sizing: border-box; }
+
+    .--icone::before { display: none; }
+
+    .--icone svg {
+      width: 1em;
+      height: 1em;
+      margin-right: 0.35em;
+      vertical-align: -0.15em;
+    }
     .--moy::before { background: var(--fv-accent); border-radius: 1em; height: 0.4em; vertical-align: 0.1em; }
   }
 
@@ -501,7 +511,7 @@
 
   .fms-cs__corps {
     display: grid;
-    grid-template-columns: 3.1em minmax(5em, 1fr) 2.7em 6.2em 5.4em;
+    grid-template-columns: 3.1em minmax(5em, 1fr) 2.7em 8.4em 5.4em;
     align-items: center;
     gap: 0.6em;
     min-width: 0;
@@ -513,32 +523,41 @@
     text-align: right;
   }
 
+  // segments à contour : victoires vert, nuls jaune, défaites rouge
   .fms-cs__barre {
     display: flex;
-    height: 1.35em;
-    border-radius: 0.4em;
-    overflow: hidden;
+    gap: 0.18em;
+    height: 1.45em;
     transform-origin: left center;
 
     span {
+      --c: var(--cs-v);
       display: flex;
       align-items: center;
       justify-content: center;
       min-width: 0;
       overflow: hidden;
-      color: #fff;
+      border: 0.13em solid var(--c);
+      border-radius: 0.45em;
+      background: color-mix(in srgb, var(--c) 16%, transparent);
+      color: color-mix(in srgb, var(--c) 80%, var(--primary));
       font-size: 0.75em;
       font-weight: 900;
       white-space: nowrap;
+      box-sizing: border-box;
+
+      &:empty {
+        display: none;
+      }
 
       &.--etroit {
         font-size: 0;
+        min-width: 0.6em;
       }
     }
 
-    .--v { background: var(--cs-v); color: #052e14; }
-    .--n { background: var(--cs-n); color: var(--primary); }
-    .--d { background: var(--cs-d); }
+    .--n { --c: var(--cs-n); }
+    .--d { --c: var(--cs-d); }
   }
 
   .fms-cs__mj {
@@ -554,9 +573,21 @@
     gap: 0.4em;
     white-space: nowrap;
 
-    span {
+    .fms-cs__but {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
       font-size: 0.88em;
-      color: var(--primary-high);
+      font-weight: 800;
+
+      svg {
+        width: 1em;
+        height: 1em;
+        opacity: 0.85;
+      }
+
+      &.--pour svg { color: var(--cs-v); }
+      &.--contre svg { color: var(--cs-d); }
     }
 
     b {
