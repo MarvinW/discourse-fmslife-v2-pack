@@ -671,6 +671,38 @@
     }
   }
 
+  // --- couleur du club (« :botafogo: Botafogo #000000 »)
+  .fms-cs__groupe.--couleur .fms-cs__gtete {
+    border-bottom: 0.18em solid var(--cs-club);
+  }
+
+  .fms-cs__groupe.--couleur .fms-cs__gclub img {
+    filter: drop-shadow(0 0 0.35em color-mix(in srgb, var(--cs-club) 70%, transparent));
+  }
+
+  .fms-cs__groupe.--couleur .fms-cs__saison,
+  .fms-cs__saison.--couleur {
+    border-left: 0.35em solid var(--cs-club);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--cs-club) 16%, var(--secondary)), color-mix(in srgb, var(--primary) 3%, var(--secondary)) 45%);
+
+    &.--record {
+      border-left-color: var(--cs-club);
+    }
+  }
+
+  // saison sans match encore joué
+  .fms-cs__barre.--vide {
+    align-items: center;
+    padding: 0 0.6em;
+    border: 0.1rem dashed var(--fv-ligne);
+    border-radius: 0.45em;
+
+    em {
+      font-size: 0.75em;
+      color: var(--primary-medium);
+    }
+  }
+
   // --- apparition : lignes en cascade, barres qui se remplissent
   .fms-cs .fms-cs__saison {
     opacity: 0;

@@ -33,7 +33,8 @@
 //    3 ou 5 nombres = sans les matchs), ou étiquetés dans n'importe quel ordre :
 //    « 32 M, 17 V, 6 N, 9 D, 54 BP, 33 BC »
 //  - logos dans n'importe quel ordre : drapeau, ligue (reconnue à son nom),
-//    club ; « :botafogo: Botafogo » donne aussi le nom du club ; %, différence et moyennes ignorés
+//    club ; « :botafogo: Botafogo #000000 » donne aussi le nom et la couleur
+//    du club (filet du groupe, liseré des saisons) ; %, différence et moyennes ignorés
 //    (recalculés) ; un texte après les nombres = note (titre, classement…)
 //  - saisons consécutives au même club groupées avec un sous-total
 //    (groupes="non" pour les couper), ordre="recent", records mis en avant
@@ -179,6 +180,7 @@ const sansAccentC = (t) =>
 const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
 const fr = (x, n = 2) => x.toLocaleString("fr-FR", { minimumFractionDigits: n, maximumFractionDigits: n });
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+const div = (a, b) => (b ? a / b : 0);
 const signe = (x) => (x > 0 ? `+${x}` : String(x));
 
 // petites icônes : ballon (buts marqués), filet (buts encaissés)
@@ -217,6 +219,7 @@ function lireSaisonStats(champs) {
   const etiq = {};
   let noms = [];
   const notes = [];
+  let couleur = "";
   champs.slice(1).forEach((c) => {
     const imgsChamp = [];
     c.noeuds.forEach((n) => {
@@ -226,8 +229,13 @@ function lireSaisonStats(champs) {
         n.querySelectorAll?.("img.emoji").forEach((i) => imgsChamp.push(i));
       }
     });
-    const t = c.texte;
-    imgsChamp.forEach((img) => logos.push({ img, texte: t }));
+    // couleur du club : « :botafogo: Botafogo #000000 » ou « | #000000 | »
+    const hx = c.texte.match(/(^|\s)(#[0-9a-f]{3}([0-9a-f]{3})?)(?=\s|$)/i);
+    if (hx && !couleur) {
+      couleur = hx[2];
+    }
+    const t = hx ? c.texte.replace(hx[0], " ").replace(/\s+/g, " ").trim() : c.texte;
+    imgsChamp.forEach((img) => logos.push({ img, texte: t, couleur: hx ? hx[2] : "" }));
     if (!t) {
       return;
     }
@@ -297,6 +305,7 @@ function lireSaisonStats(champs) {
     ligue: ligue?.img || null,
     club: imgClub,
     nom: nomClub,
+    couleur: club?.couleur || couleur,
     cleClub,
     cleDrapeau: drapeau ? drapeau.img.getAttribute("title") || drapeau.img.getAttribute("src") : "",
     notes,
@@ -417,9 +426,9 @@ function rendreStats(bloc) {
     bande.appendChild(c);
   };
   carte(String(tot.mj), "matchs", `${tot.v} V · ${tot.n} N · ${tot.d} D`);
-  carte(`${pct(tot.v, tot.mj)} %`, "de victoires", `${fr((tot.v * 3 + tot.n) / tot.mj)} pts / match`);
+  carte(`${pct(tot.v, tot.mj)} %`, "de victoires", `${fr(div(tot.v * 3 + tot.n, tot.mj))} pts / match`);
   if (tot.buts) {
-    carte(String(tot.bp), "buts marqués", `${fr(tot.bp / tot.mj)} / match · ${signe(tot.bp - tot.bc)}`);
+    carte(String(tot.bp), "buts marqués", `${fr(div(tot.bp, tot.mj))} / match · ${signe(tot.bp - tot.bc)}`);
   }
   carte(String(clubs.size), clubs.size > 1 ? "clubs" : "club", pays.size ? `${pays.size} pays` : "");
   racine.appendChild(bande);
@@ -474,6 +483,11 @@ function rendreStats(bloc) {
   groupes.forEach((g) => {
     const bg = creer("section", "fms-cs__groupe");
     const premier = g.saisons[0];
+    const couleurGroupe = g.saisons.map((x) => x.couleur).find(Boolean);
+    if (grouper && couleurGroupe) {
+      bg.style.setProperty("--cs-club", couleurGroupe);
+      bg.classList.add("--couleur");
+    }
     if (grouper) {
       const gt = creer("div", "fms-cs__gtete");
       if (premier.club) {
@@ -501,6 +515,10 @@ function rendreStats(bloc) {
     g.saisons.forEach((s) => {
       const r = creer("div", "fms-cs__saison");
       r.style.setProperty("--i", i++);
+      if (!grouper && s.couleur) {
+        r.style.setProperty("--cs-club", s.couleur);
+        r.classList.add("--couleur");
+      }
       const rec = records.get(s);
       if (rec) {
         r.classList.add("--record");
@@ -518,8 +536,11 @@ function rendreStats(bloc) {
       r.appendChild(logos);
 
       const corps = creer("div", "fms-cs__corps");
-      corps.appendChild(creer("div", "fms-cs__pct", `${pct(s.v, s.mj)} %`));
-      const barre = creer("div", "fms-cs__barre");
+      corps.appendChild(creer("div", "fms-cs__pct", s.mj ? `${pct(s.v, s.mj)} %` : "–"));
+      const barre = creer("div", `fms-cs__barre${s.mj ? "" : " --vide"}`);
+      if (!s.mj) {
+        barre.appendChild(creer("em", "", "Pas encore de match"));
+      }
       barre.title = `${s.mj} matchs : ${s.v} victoires, ${s.n} nuls, ${s.d} défaites`;
       [["--v", s.v], ["--n", s.n], ["--d", s.d]].forEach(([k, x]) => {
         const seg = creer("span", k, x ? String(x) : "");
@@ -530,9 +551,9 @@ function rendreStats(bloc) {
         barre.appendChild(seg);
       });
       corps.appendChild(barre);
-      corps.appendChild(creer("div", "fms-cs__mj", `${s.mj} m`));
+      corps.appendChild(creer("div", "fms-cs__mj", s.mj ? `${s.mj} m` : ""));
 
-      if (s.bp !== null && s.bc !== null) {
+      if (s.bp !== null && s.bc !== null && s.mj) {
         const buts = creer("div", "fms-cs__buts");
         buts.title = `${s.bp} buts marqués, ${s.bc} encaissés`;
         const bp = creer("span", "fms-cs__but --pour");
