@@ -56,6 +56,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_vitrine` | `scss/vitrine.scss`, `javascripts/discourse/api-initializers/fms-vitrine.js`, `locales/` | série de dos de maillots mise en scène à partir de la balise `[wrap=vitrine]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_campagne` | `scss/campagne.scss`, `javascripts/discourse/api-initializers/fms-campagne.js`, `locales/` | matchs d'une grande compétition phase par phase à partir de la balise `[wrap=campagne]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_titre` | `scss/titre.scss`, `javascripts/discourse/api-initializers/fms-titre.js`, `locales/` | intertitre pour séparer un post en parties à partir de la balise `[wrap=titre]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_rumeurs` | `scss/rumeurs.scss`, `javascripts/discourse/api-initializers/fms-rumeurs.js`, `locales/` | candidats et pourcentage de crédibilité (classement, fiches, statuts) à partir de la balise `[wrap=rumeurs]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module

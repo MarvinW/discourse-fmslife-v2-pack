@@ -112,3 +112,6 @@ fr:
   titre:
     bouton: "Insérer un titre de partie"
     exemple: "Titre de la partie\nSous-titre facultatif"
+  rumeurs:
+    bouton: "Insérer des rumeurs (candidats et crédibilité)"
+    exemple: ":flag:\nLe chapô facultatif.\n## :flag: Premier candidat | 45 %\nÂge: 37 ans\nStatut: Libre\n\nPourquoi il tient la corde.\n## :flag: Deuxième candidat | 20 % | outsider\nPourquoi c'est moins probable."
