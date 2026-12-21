@@ -391,10 +391,8 @@ function rendrePhases(phases, conteneur, compteur) {
       if (iss && p.cle !== "finale") {
         fin.classList.add(`--${iss}`);
         fin.textContent = iss === "q" ? "Qualifié" : "Éliminé";
-      } else if (p.cle === "finale" && iss) {
-        fin.classList.add(iss === "q" ? "--or" : "--e");
-        fin.textContent = iss === "q" ? "Vainqueur" : "Finaliste";
       } else {
+        // finale : Vainqueur / Finaliste est déjà dans le verdict de la saison
         fin.classList.add("--vide");
       }
       carte.appendChild(fin);
@@ -547,19 +545,24 @@ export function rendreCampagne(bloc) {
 
   // --- en-tête
   const tete = creer("div", "fms-campagne__tete");
-  const visuel = creer("div", "fms-campagne__logo");
-  const trophee = !logoComp && d.competition ? imageTrophee(d.competition, settings.theme_uploads) : null;
+  // logo de la compétition, puis sa vraie coupe si elle est reconnue
+  const visuels = creer("div", "fms-campagne__visuels");
   if (logoComp) {
-    visuel.appendChild(nettoyerImg(logoComp));
-  } else if (trophee) {
+    const v = creer("div", "fms-campagne__logo");
+    v.appendChild(nettoyerImg(logoComp));
+    visuels.appendChild(v);
+  }
+  const trophee = d.competition ? imageTrophee(d.competition, settings.theme_uploads) : null;
+  if (trophee) {
+    const v = creer("div", "fms-campagne__logo --trophee");
     const img = document.createElement("img");
     img.src = trophee;
     img.alt = d.competition;
-    visuel.appendChild(img);
-    visuel.classList.add("--trophee");
+    v.appendChild(img);
+    visuels.appendChild(v);
   }
-  if (visuel.childNodes.length) {
-    tete.appendChild(visuel);
+  if (visuels.childNodes.length) {
+    tete.appendChild(visuels);
   }
   const textes = creer("div", "fms-campagne__textes");
   const saisonTete = plusieurs ? `${campagnes[0].saison} → ${campagnes.at(-1).saison}` : campagnes[0].saison || d.saison;
