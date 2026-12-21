@@ -244,6 +244,11 @@ module_rumeurs:
   default: true
   description: "Rumeurs : balise [wrap=rumeurs] (candidats à un poste ou cibles du mercato, classés par pourcentage de crédibilité, avec portrait, fiche, analyse et statut : favori, écarté, officiel…), et bouton dans l'éditeur"
 
+module_preparation:
+  type: bool
+  default: true
+  description: "Préparation : balise [wrap=preparation] (programme d'avant-saison : reprise, stage, objectif en tuiles, matchs amicaux avec victoire / nul / défaite, bilan calculé, commentaire du coach), et bouton dans l'éditeur"
+
 police_flocage:
   type: string
   default: ""
@@ -257,5 +262,5 @@ menu_story:
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark|ranking-star|timeline|star|user-group|people-group|shirt|bag-shopping|seedling|table-cells|earth-europe|heading|bullhorn"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark|ranking-star|timeline|star|user-group|people-group|shirt|bag-shopping|seedling|table-cells|earth-europe|heading|bullhorn|person-running"
   description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced », « binoculars », « microphone », « book-open », « award », « route », « coins », « kit-medical », « user-injured », « bookmark », « ranking-star », « timeline », « star », « user-group », « people-group », « shirt », « bag-shopping », « seedling » ni « table-cells » : bouton Story et boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel, Rapport de scout, Interview, Palmarès, Carrière, Finances, Infirmerie, Annonce de blessure, Chapitre, Statistiques du récit, Historique des compétitions, Joueur de la saison, Rivalité, Affluence, Maillots, Merch, Newgens, Vitrine de l'éditeur)"

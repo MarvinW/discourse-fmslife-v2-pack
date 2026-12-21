@@ -115,3 +115,6 @@ en:
   rumeurs:
     bouton: "Insert rumours (candidates and credibility)"
     exemple: ":flag:\nLe chapô facultatif.\n## :flag: Premier candidat | 45 %\nÂge: 37 ans\nStatut: Libre\n\nPourquoi il tient la corde.\n## :flag: Deuxième candidat | 20 % | outsider\nPourquoi c'est moins probable."
+  preparation:
+    bouton: "Insert a pre-season programme"
+    exemple: ":flag:\nReprise: date · lieu\nStage: dates · :flag: lieu\nObjectif: l'objectif de la préparation\nMatchs\n4 juillet | :flag: Adversaire | 2-0 | lieu\n11 juillet | :flag: Adversaire | 1-1 | lieu\n18 juillet | :flag: Adversaire | | lieu\nLe commentaire du coach."

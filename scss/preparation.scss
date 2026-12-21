@@ -1,0 +1,267 @@
+// Module « preparation » : programme d'avant-saison, construit par
+// javascripts/discourse/api-initializers/fms-preparation.js
+// En-tête, tuiles d'infos (reprise, stage, objectif), liste des matchs
+// amicaux avec pastille V / N / D, bilan calculé, commentaire du coach.
+@if $module_preparation == "true" {
+
+  .d-wrap.fms-prepa-source > p,
+  .d-wrap.fms-prepa-source > ul,
+  .d-wrap.fms-prepa-source > ol {
+    display: none;
+  }
+
+  .d-wrap.fms-prepa-source {
+    container: fmsprepa / inline-size;
+  }
+
+  .fms-prepa {
+    --pr-v: #22c55e;
+    --pr-n: #eab308;
+    --pr-d: #ef4444;
+    --pr-gris: color-mix(in srgb, var(--primary) 40%, var(--secondary));
+
+    max-width: 760px;
+    margin: 0.8em auto;
+    padding: 0.8em;
+    border: 0.1rem solid var(--fv-bord);
+    border-radius: 0.7em;
+    background: var(--secondary);
+    box-sizing: border-box;
+  }
+
+  // --- en-tête
+  .fms-prepa__tete {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    margin-bottom: 0.7em;
+  }
+
+  .fms-prepa__logos {
+    display: flex;
+    gap: 0.3em;
+    flex-shrink: 0;
+  }
+
+  .fms-prepa__logos img.emoji {
+    width: 2.6em;
+    height: 2.6em;
+  }
+
+  .fms-prepa__surtitre {
+    color: var(--fv-accent);
+    font-size: 0.75em;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .fms-prepa__titre {
+    font-size: 1.2em;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .fms-prepa__saison {
+    color: var(--primary-medium);
+    font-size: 0.8em;
+  }
+
+  // --- tuiles
+  .fms-prepa__infos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+    gap: 0.4em;
+    margin-bottom: 0.8em;
+  }
+
+  .fms-prepa__info {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.5em 0.65em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-radius: 0.6em;
+  }
+
+  .fms-prepa__ico {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2em;
+    height: 2em;
+    border-radius: 0.5em;
+    background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    color: var(--fv-accent);
+  }
+
+  .fms-prepa__ico svg {
+    width: 1.1em;
+    height: 1.1em;
+  }
+
+  .fms-prepa__info-txt {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .fms-prepa__cle {
+    color: var(--primary-medium);
+    font-size: 0.72em;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .fms-prepa__valeur {
+    font-size: 0.92em;
+    font-weight: 700;
+  }
+
+  .fms-prepa__valeur img.emoji,
+  .fms-prepa__adv img.emoji {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: -0.2em;
+  }
+
+  // --- matchs
+  .fms-prepa__matchs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+  }
+
+  .fms-prepa__match {
+    --c: var(--pr-gris);
+
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr) auto 1.9em;
+    align-items: center;
+    gap: 0.6em;
+    padding: 0.4em 0.6em;
+    border: 0.1rem solid var(--fv-ligne);
+    border-left: 0.35em solid var(--c);
+    border-radius: 0.6em;
+  }
+
+  .fms-prepa__match.--v { --c: var(--pr-v); }
+  .fms-prepa__match.--n { --c: var(--pr-n); }
+  .fms-prepa__match.--d { --c: var(--pr-d); }
+
+  .fms-prepa__date {
+    color: var(--primary-medium);
+    font-size: 0.85em;
+  }
+
+  .fms-prepa__adv {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-weight: 700;
+  }
+
+  .fms-prepa__lieu {
+    color: var(--primary-medium);
+    font-size: 0.75em;
+    font-weight: 400;
+  }
+
+  .fms-prepa__score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fms-prepa__score b {
+    font-size: 1.1em;
+  }
+
+  .fms-prepa__score small {
+    color: var(--primary-medium);
+    font-size: 0.72em;
+  }
+
+  .fms-prepa__match.--avenir .fms-prepa__score {
+    color: var(--primary-medium);
+    font-size: 0.8em;
+    font-style: italic;
+  }
+
+  .fms-prepa__issue {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9em;
+    height: 1.9em;
+    border-radius: 0.45em;
+    background: var(--c);
+    color: #fff;
+    font-size: 0.8em;
+    font-weight: 900;
+  }
+
+  .fms-prepa__match.--avenir .fms-prepa__issue {
+    background: none;
+    border: 0.1rem dashed var(--pr-gris);
+  }
+
+  // --- bilan
+  .fms-prepa__bilan {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4em;
+    margin-top: 0.7em;
+  }
+
+  .fms-prepa__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.4em 0.2em;
+    border-radius: 0.6em;
+    background: color-mix(in srgb, var(--primary) 6%, transparent);
+  }
+
+  .fms-prepa__stat b {
+    font-size: 1.25em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fms-prepa__stat span {
+    color: var(--primary-medium);
+    font-size: 0.72em;
+    text-transform: uppercase;
+  }
+
+  .fms-prepa__stat.--v b { color: var(--pr-v); }
+  .fms-prepa__stat.--n b { color: var(--pr-n); }
+  .fms-prepa__stat.--d b { color: var(--pr-d); }
+
+  // --- commentaire
+  .fms-prepa__commentaire {
+    margin-top: 0.8em;
+    padding: 0.5em 0.8em;
+    border-left: 0.2em solid var(--fv-accent);
+    color: var(--primary-high);
+    font-style: italic;
+  }
+
+  // --- petit écran
+  @container fmsprepa (max-width: 480px) {
+    .fms-prepa__match {
+      grid-template-columns: minmax(0, 1fr) auto 1.9em;
+    }
+
+    .fms-prepa__date {
+      grid-column: 1 / -1;
+      font-size: 0.75em;
+    }
+
+    .fms-prepa__bilan {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
