@@ -144,6 +144,12 @@
       border-color: var(--cp-v);
       color: #b9f5cd;
     }
+
+    &.--gris {
+      border-color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.7);
+      border-style: dashed;
+    }
   }
 
   // --- bilan
@@ -460,6 +466,27 @@
     &.--argent { border-color: #c7ced8; }
     &.--rouge { border-color: var(--cp-d); color: color-mix(in srgb, #ef4444 75%, var(--primary)); }
     &.--vert { border-color: var(--cp-v); color: color-mix(in srgb, #22c55e 75%, var(--primary)); }
+    &.--gris { border-color: var(--primary-low-mid); color: var(--primary-medium); }
+  }
+
+  // saison sans participation : cadre grisé et pointillé
+  .fms-campagne__camp.--nq {
+    border-style: dashed;
+    border-color: var(--primary-low-mid);
+    background: color-mix(in srgb, var(--primary) 2%, var(--secondary));
+
+    .fms-campagne__camp-saison {
+      background: var(--primary-low-mid);
+    }
+
+    .fms-campagne__club {
+      opacity: 0.6;
+    }
+  }
+
+  .fms-campagne__avenir.--nq {
+    padding: 0.35em;
+    border: 0;
   }
 
   .fms-campagne__camp.--seule-finale > .fms-campagne__phase > .fms-campagne__phase-nom {

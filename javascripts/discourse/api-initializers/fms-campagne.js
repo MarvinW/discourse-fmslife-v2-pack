@@ -24,7 +24,9 @@
 //    une campagne (le club contrôlé peut changer) ; ou la saison en tête de
 //    chaque match : « 2051 | Finale | … » (sans phase : finale, pour les
 //    compétitions à match unique comme une supercoupe). Titres comptés par club.
-//  - campagne sans match : « Pas encore de match joué » (aussi un bloc vide)
+//  - campagne sans match : « Pas encore de match joué » (aussi un bloc vide) ;
+//    « 2027 | :club: Club | Non qualifié » (ou verdict="Non qualifié") : saison
+//    sans participation, cadre grisé
 //  - attributs : competition, couleur, club, saison, titre, verdict, ordre
 
 import { apiInitializer } from "discourse/lib/api";
@@ -291,6 +293,7 @@ function animerQuandVisible(racine) {
   obs.observe(racine);
 }
 
+const NON_QUALIFIE = /^(non|pas) qualifie|^nq$|^absent|^forfait/;
 const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
 const estPhaseConnue = (t) => !!t && !lirePhase(t).cle.startsWith("autre");
 const cleImg = (i) => i?.getAttribute("title") || i?.getAttribute("src") || "";
@@ -443,10 +446,12 @@ export function rendreCampagne(bloc) {
     if (SAISON.test(premier)) {
       const avecScore = champs.some((c, k) => k > 0 && /^\s*\d+\s*[-–:]\s*\d+/.test(c.texte));
       if (!avecScore) {
-        const reste = champs.slice(1);
+        // « 2027 | :vianense: Vianense | Non qualifié » : saison sans participation
+        const nq = champs.slice(1).filter((c) => NON_QUALIFIE.test(sansAccent(c.texte)));
+        const reste = champs.slice(1).filter((c) => !nq.includes(c));
         const img = reste.flatMap((c) => emojis(c.noeuds))[0] || null;
         const nom = reste.map((c) => c.texte).filter(Boolean).join(" ");
-        nouvelle(premier, img, nom);
+        nouvelle(premier, img, nom).nq = nq.length > 0;
         return;
       }
       if (!courante || courante.saison !== premier) {
@@ -504,6 +509,10 @@ export function rendreCampagne(bloc) {
     cp.nomClub ||= cp.club === club ? d.club || "" : "";
     cp.matchs.forEach((m) => (m.nous ||= cp.club));
     Object.assign(cp, analyser(cp.matchs, sansAccent(d.ordre || "") === "ecrit"));
+    if (!cp.matchs.length && (cp.nq || (campagnes.length === 1 && NON_QUALIFIE.test(sansAccent(d.verdict || ""))))) {
+      cp.nq = true;
+      cp.verdict = { texte: "Non qualifié", type: "gris" };
+    }
   });
   bloc.dataset.fmsCampagne = "ok";
   const plusieurs = campagnes.length > 1;
@@ -531,7 +540,7 @@ export function rendreCampagne(bloc) {
   });
   const nbTitres = [...titres.values()].reduce((a, t) => a + t.n, 0);
   const verdict = d.verdict
-    ? { texte: d.verdict, type: /vainqueur|champion|sacre|titre/i.test(d.verdict) ? "or" : "" }
+    ? { texte: d.verdict, type: /vainqueur|champion|sacre|titre/i.test(d.verdict) ? "or" : NON_QUALIFIE.test(sansAccent(d.verdict)) ? "gris" : "" }
     : plusieurs
       ? nbTitres
         ? { texte: `${nbTitres} titre${nbTitres > 1 ? "s" : ""}`, type: "or" }
@@ -624,7 +633,7 @@ export function rendreCampagne(bloc) {
   campagnes.forEach((cp) => {
     let cible = corps;
     if (plusieurs) {
-      const bc = creer("section", `fms-campagne__camp${cp.verdict.type === "or" ? " --sacre" : ""}`);
+      const bc = creer("section", `fms-campagne__camp${cp.verdict.type === "or" ? " --sacre" : ""}${cp.nq ? " --nq" : ""}`);
       // match unique (supercoupe…) : l'étiquette « Finale » ferait doublon
       if (cp.phases.length === 1 && cp.phases[0].cle === "finale" && cp.confs.length === 1) {
         bc.classList.add("--seule-finale");
@@ -638,7 +647,11 @@ export function rendreCampagne(bloc) {
       cible = bc;
     }
     if (!cp.matchs.length) {
-      cible.appendChild(creer("div", "fms-campagne__avenir", "Pas encore de match joué dans cette compétition."));
+      cible.appendChild(
+        cp.nq
+          ? creer("div", "fms-campagne__avenir --nq", "Pas qualifié pour cette édition.")
+          : creer("div", "fms-campagne__avenir", "Pas encore de match joué dans cette compétition.")
+      );
       return;
     }
     rendrePhases(cp.phases, cible, compteur);
