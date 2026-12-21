@@ -229,6 +229,11 @@ module_vitrine:
   default: true
   description: "Vitrine : balise [wrap=vitrine] (série de dos de maillots mise en scène : grille, zoom, retour à révéler, crossover à deux camps), et bouton dans l'éditeur"
 
+module_campagne:
+  type: bool
+  default: true
+  description: "Campagne : balise [wrap=campagne] (matchs d'une grande compétition phase par phase : couleur de la compétition, bilan, aller-retour, tirs au but, verdict calculé), et bouton dans l'éditeur"
+
 police_flocage:
   type: string
   default: ""
@@ -242,5 +247,5 @@ menu_story:
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark|ranking-star|timeline|star|user-group|people-group|shirt|bag-shopping|seedling|table-cells"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark|ranking-star|timeline|star|user-group|people-group|shirt|bag-shopping|seedling|table-cells|earth-europe"
   description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced », « binoculars », « microphone », « book-open », « award », « route », « coins », « kit-medical », « user-injured », « bookmark », « ranking-star », « timeline », « star », « user-group », « people-group », « shirt », « bag-shopping », « seedling » ni « table-cells » : bouton Story et boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel, Rapport de scout, Interview, Palmarès, Carrière, Finances, Infirmerie, Annonce de blessure, Chapitre, Statistiques du récit, Historique des compétitions, Joueur de la saison, Rivalité, Affluence, Maillots, Merch, Newgens, Vitrine de l'éditeur)"

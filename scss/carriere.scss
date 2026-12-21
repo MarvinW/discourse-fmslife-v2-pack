@@ -671,23 +671,39 @@
     }
   }
 
-  // --- couleur du club (« :botafogo: Botafogo #000000 »)
-  .fms-cs__groupe.--couleur .fms-cs__gtete {
-    border-bottom: 0.18em solid var(--cs-club);
-  }
+  // --- couleur du club (« :botafogo: Botafogo #000000 ») : tout le bloc du
+  // club est encadré et teinté à sa couleur
+  .fms-cs__groupe.--couleur {
+    padding: 0.55em 0.6em 0.6em;
+    border: 0.13em solid color-mix(in srgb, var(--cs-club) 75%, transparent);
+    border-radius: 0.75em;
+    background:
+      radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--cs-club) 26%, transparent), transparent 55%),
+      color-mix(in srgb, var(--cs-club) 7%, var(--secondary));
 
-  .fms-cs__groupe.--couleur .fms-cs__gclub img {
-    filter: drop-shadow(0 0 0.35em color-mix(in srgb, var(--cs-club) 70%, transparent));
-  }
-
-  .fms-cs__groupe.--couleur .fms-cs__saison,
-  .fms-cs__saison.--couleur {
-    border-left: 0.35em solid var(--cs-club);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--cs-club) 16%, var(--secondary)), color-mix(in srgb, var(--primary) 3%, var(--secondary)) 45%);
-
-    &.--record {
-      border-left-color: var(--cs-club);
+    .fms-cs__gtete {
+      border-bottom: 0;
+      padding-top: 0;
     }
+
+    .fms-cs__gclub img {
+      filter: drop-shadow(0 0 0.35em color-mix(in srgb, var(--cs-club) 70%, transparent));
+    }
+
+    .fms-cs__saison {
+      border-color: color-mix(in srgb, var(--cs-club) 30%, var(--fv-ligne));
+      background: color-mix(in srgb, var(--secondary) 82%, transparent);
+
+      &.--record {
+        border-color: color-mix(in srgb, var(--cs-or) 65%, transparent);
+      }
+    }
+  }
+
+  // sans regroupement : la saison elle-même prend le cadre
+  .fms-cs__saison.--couleur {
+    border: 0.13em solid color-mix(in srgb, var(--cs-club) 75%, transparent);
+    background: color-mix(in srgb, var(--cs-club) 10%, var(--secondary));
   }
 
   // saison sans match encore joué

@@ -106,3 +106,6 @@ en:
   vitrine:
     bouton: "Insert a shirt showcase"
     exemple: "Glissez vos images ici, une par ligne.\nLégende | ![maillot](upload://…)"
+  campagne:
+    bouton: "Insert a competition campaign"
+    exemple: "Groupes | :drapeau: :adversaire: Adversaire | 2-1 | Buteurs (12')\n1/8 | :drapeau: :adversaire: Adversaire | 1-0 / 1-1 | Buteurs\nFinale | :drapeau: :adversaire: Adversaire | 1-1 tab 4-3 | Buteurs"

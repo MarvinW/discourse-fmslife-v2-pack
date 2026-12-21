@@ -54,6 +54,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_merch` | `scss/merch.scss`, `javascripts/discourse/api-initializers/fms-merch.js`, `locales/` | maillots les plus vendus par saison à partir de la balise `[wrap=merch]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_newgens` | `scss/newgens.scss`, `javascripts/discourse/api-initializers/fms-newgens.js`, `locales/` | révélation animée d'une promotion de jeunes à partir de la balise `[wrap=newgens]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_vitrine` | `scss/vitrine.scss`, `javascripts/discourse/api-initializers/fms-vitrine.js`, `locales/` | série de dos de maillots mise en scène à partir de la balise `[wrap=vitrine]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_campagne` | `scss/campagne.scss`, `javascripts/discourse/api-initializers/fms-campagne.js`, `locales/` | matchs d'une grande compétition phase par phase à partir de la balise `[wrap=campagne]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -577,7 +578,7 @@ Premier poste, montée dès la deuxième saison.
 ```
 
 - Une ligne par saison : `saison | drapeau | ligue | club | matchs V N D buts pour buts contre | note`. Saison : `23/24`, `2034`, `2034/35`.
-- Couleur du club : `#hex` après son nom (`:botafogo: Botafogo #000000`) ou dans sa propre case ; elle souligne l'en-tête du groupe et borde ses saisons d'un liseré. Une saison à 0 match affiche « Pas encore de match ».
+- Couleur du club : `#hex` après son nom (`:botafogo: Botafogo #000000`) ou dans sa propre case ; tout le bloc du club (en-tête et saisons) est encadré et teinté à sa couleur. Une saison à 0 match affiche « Pas encore de match ».
 - Logos dans n'importe quel ordre, chacun avec son nom ou non : `:botafogo: Botafogo | :serieabre: Brasileirao` marche comme `:portugal: | :liga3: | :sporting:`. Drapeau = emoji standard ou drapeau du forum ; ligue = reconnue à son nom ou à celui de son emoji (liga, ligue, league, serie, brasileirão, bundesliga, division, primeira, eredivisie, championship, campeonato, J1, MLS, süper lig…) ; le reste est le club. Sans nom reconnaissable, l'ordre écrit compte : ligue puis club.
 - Nombres étiquetés, dans n'importe quel ordre : `32 M, 17 V, 6N, 9D, 54 BP, 33 BC` (aussi `MJ`, `J`, `G`, `P`, `BM`, `BE`). Sinon : 6 nombres = matchs V N D BP BC ; 5 = V N D BP BC ; 4 = matchs V N D ; 3 = V N D. Séparés par des espaces ou des `|`. Les valeurs déjà calculées (`53%`, `+21`, `1.69`) sont ignorées : une ligne copiée d'un tableau complet marche telle quelle. Une ligne d'en-tête (`Saison | Pays | …`) est ignorée.
 - Calculé : % de victoires, barre V / N / D (contours vert, jaune, rouge), buts marqués (ballon) et encaissés (filet), différence de buts, buts marqués par match (jauge à l'échelle de la meilleure saison), totaux de carrière (matchs, % de victoires et points par match, buts, clubs et pays).
@@ -906,6 +907,26 @@ Quand deux histoires se croisent.
   - `retour` : maillots floutés, révélés un par un au clic ou d'un coup avec « Tout révéler » ; la légende (par exemple `:benfica: → :vianense:`) apparaît avec le maillot ;
   - `crossover` : deux camps (`camps="A | B"`, `couleurs="#c1 | #c2"`), chaque maillot commence par `1` ou `2` (ou le nom du camp) ; numéro de chronologie en coin et compteur en haut.
 - Attributs : `titre` (bandeau « — Titre — »), `surtitre`, `style`, `camps`, `couleurs`.
+
+## Campagne (`module_campagne`)
+```text
+[wrap=campagne competition="Ligue des champions" couleur="#2652f3" club="Vianense" saison="2051/52"]
+:vianense:
+Groupes | :it: :juventus: Juventus Turin | 5-4 | M. Mané (43', 81')
+1/8 | :england: :man_utd: Manchester United | 2-1 / 1-1 | E. Adjei (37')
+Finale | :fr: :psg: Paris Saint-Germain | 1-1 tab 4-3 | F. Benaïssa (62')
+[/wrap]
+```
+
+- Ligne `phase | [notre logo] [drapeau] logo adversaire Nom | score | buteurs`. Le score est écrit de notre point de vue (nos buts d'abord). Trois logos = notre club, drapeau, adversaire (pour un changement de club en cours de compétition) ; deux = drapeau et adversaire ; un = adversaire. Notre club vient sinon de la ligne d'emojis du haut.
+- Phases reconnues et rangées dans l'ordre de la compétition : tours préliminaires, groupes / phase de ligue / poule / journée, barrages / play-off, 1/16, 1/8, 1/4, 1/2, finale. Les matchs de groupes restent sous le nom écrit. `ordre="ecrit"` garde l'ordre des lignes.
+- Score : `2-1`, `2-1 a.p.`, `1-1 tab 4-3` (ou `(4-3 tab)`), aller-retour `2-1 / 1-1` ou deux lignes de suite de la même phase contre le même adversaire. `qualifié` ou `éliminé` dans le score force l'issue.
+- Score coloré : vert (victoire), jaune (nul), rouge (défaite) ; aux tirs au but, la couleur suit l'issue. Aller-retour : score cumulé, détail aller / retour, badge Qualifié ou Éliminé, liseré vert ou rouge.
+- Verdict calculé dans l'en-tête : Vainqueur (doré), Finaliste, Éliminé en 1/4, En course… ; `verdict="…"` le remplace. Finale mise en avant, dorée avec un éclat si gagnée.
+- Bilan : matchs, victoires, nuls, défaites, buts marqués et encaissés (une séance de tirs au but compte comme un nul).
+- Ligne d'emojis seuls avant les matchs : notre club, puis le logo de la compétition (`:vianense: :grootchampions:`). Image seule : logo de la compétition. Sinon, la vraie coupe si la compétition est reconnue (mêmes 47 compétitions que le palmarès), sinon rien.
+- Texte seul avant les matchs : introduction.
+- Attributs : `competition`, `couleur` (`#hex`, couleur de l'en-tête, des étiquettes de phase et du contour ; par défaut celle du thème ou du jelly), `club`, `saison`, `titre` (surtitre, « Campagne »), `verdict`, `ordre`.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 
