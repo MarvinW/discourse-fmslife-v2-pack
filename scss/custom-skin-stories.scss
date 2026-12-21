@@ -9252,8 +9252,26 @@
     --d-nav-border-color--active: #e01e13;
     --topic-timeline-handle-color: #e01e13;
     --topic-timeline-border-color: #e01e13;
-    --primaryFM23: #e01e13;
-    --secondaryFM23: #ec3b30;
+    // !important : Lavender force ces deux variables en !important sur
+    // certaines catégories (dont Bordel Groot) et y écrit le gras en dur
+    --primaryFM23: #e01e13 !important;
+    --secondaryFM23: #ec3b30 !important;
+
+    .topic-post .cooked {
+      strong, b, h1, h2, h3 { color: #ec3b30; }
+      em, i { color: #ec3b30; }
+      a:not(.mention):not(.lightbox):not(.hashtag-cooked) { color: #ec3b30; }
+    }
+
+    // icônes des boutons ronds (frise, pied de sujet, menu admin) en blanc
+    // au lieu du gris-vert de la couleur tertiaire du thème
+    .timeline-container .btn .d-icon,
+    .timeline-footer-controls .d-icon,
+    .topic-admin-menu-button-container .d-icon,
+    #topic-footer-buttons .btn .d-icon,
+    .topic-footer-main-buttons .btn .d-icon {
+      color: #fff !important;
+    }
 
     .d-header {
       background-color: #040d15;
