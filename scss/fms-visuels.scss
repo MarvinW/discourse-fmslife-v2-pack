@@ -44,15 +44,11 @@
     --fv-moi: var(--fv-fond);
   }
 
-  // 1) Sujet qui porte une étiquette jelly_… : le thème a déjà mis la couleur
-  //    du jelly dans --tertiary (mais du blanc en 2e couleur)
-  body[class*="tag-jelly_"] .fms-visuel {
-    @include fv-couleurs-jelly(var(--tertiary));
-  }
-
-  // 2) Visuel placé dans un bloc [jelly_rouge]…[/jelly_rouge] (BBCode du module
-  //    electric_menu) : couleur du bloc. Prioritaire sur l'étiquette du sujet.
-  //    Liste tirée des bordures des blocs de scss/electric-menu.scss.
+  // Couleurs des jelly, tirées des bordures des blocs de scss/electric-menu.scss.
+  // Servent à deux règles :
+  //  1) sujet qui porte une étiquette jelly_… ;
+  //  2) visuel placé dans un bloc [jelly_rouge]…[/jelly_rouge] (BBCode du module
+  //     electric_menu), prioritaire sur l'étiquette du sujet.
   $fv-jelly: (
     "orange": var(--primaryUEL),
     "bleu": var(--grootBlue),
@@ -86,8 +82,19 @@
     "blanc": var(--grootBlanc),
   );
 
+  // 1) Sujet qui porte une étiquette jelly_… : couleur du jelly, prise dans la
+  //    liste ci-dessus (pas dans --tertiary, que tous les thèmes ne
+  //    définissent pas pour chaque étiquette : Jelly Curd par exemple)
   @each $nom, $couleur in $fv-jelly {
-    .jelly_#{$nom} .fms-visuel {
+    body.tag-jelly_#{$nom} .fms-visuel {
+      @include fv-couleurs-jelly($couleur);
+    }
+  }
+
+  // 2) Bloc [jelly_…] dans le message. Même spécificité que la règle
+  //    d'étiquette mais écrit après : le bloc l'emporte sur l'étiquette.
+  @each $nom, $couleur in $fv-jelly {
+    body .jelly_#{$nom} .fms-visuel {
       @include fv-couleurs-jelly($couleur);
     }
 
@@ -98,7 +105,8 @@
   }
 
   // le noir resterait invisible sur fond sombre : accent gris clair
-  .jelly_noir .fms-visuel {
+  body.tag-jelly_noir .fms-visuel,
+  body .jelly_noir .fms-visuel {
     --fv-accent: #d0d0d0;
     --fv-bord: #d0d0d0;
   }
