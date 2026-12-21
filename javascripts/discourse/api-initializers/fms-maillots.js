@@ -160,7 +160,50 @@ const SPONSORS = {
   "tim": ["TIM"],
   "jeep": ["Jeep"],
   pirelli: ["PIRELLI"],
+  boulanger: ["Boulanger"],
 };
+
+// styles de sponsor à la demande : « Boulanger [minuscules italique] »
+const STYLES_SPONSOR = {
+  minuscules: "minuscules",
+  minuscule: "minuscules",
+  majuscules: "majuscules",
+  majuscule: "majuscules",
+  capitales: "majuscules",
+  normal: "casse",
+  casse: "casse",
+  italique: "italique",
+  fin: "fin",
+  leger: "fin",
+  gras: "gras",
+  serif: "serif",
+  script: "script",
+  manuscrit: "script",
+  contour: "contour",
+  bandeau: "bandeau",
+  encadre: "encadre",
+  souligne: "souligne",
+  espace: "espace",
+  large: "espace",
+  serre: "serre",
+  condense: "serre",
+  grand: "grand",
+  petit: "petit",
+  haut: "haut",
+  bas: "bas",
+};
+
+function lireStyles(t) {
+  const m = (t || "").match(/\s*\[([^\]]*)\]\s*$/);
+  if (!m) {
+    return { texte: t, styles: [] };
+  }
+  const styles = m[1]
+    .split(/[\s,]+/)
+    .map((x) => STYLES_SPONSOR[sansAccent(x)])
+    .filter(Boolean);
+  return { texte: t.slice(0, m.index).trim(), styles };
+}
 
 // vrais logos fournis avec le thème (assets/kits, voir CREDITS-LOGOS.md) :
 // clé de l'asset kit_<nom> et rapport largeur / hauteur
@@ -211,13 +254,14 @@ function marquage(champ, type) {
     });
     return span;
   }
-  const t = champ.texte;
+  const { texte: t, styles } = lireStyles(champ.texte);
   if (!t) {
     return null;
   }
+  styles.forEach((x) => span.classList.add(`--s-${x}`));
   const k = cle(t);
   const logo = logoTheme(k);
-  if (logo) {
+  if (logo && !styles.length) {
     span.classList.add("--logo");
     span.setAttribute("role", "img");
     span.setAttribute("aria-label", t);
@@ -246,7 +290,7 @@ const initiales = (nom) =>
     .toUpperCase();
 
 // maillot plat, vu de face, dans l'esprit d'un rendu importé
-function maillotPlat({ couleurs: [c1, c2, motif], marque, sponsor }, blason, club) {
+function maillotPlat({ couleurs: [c1, c2, motif, c3], marque, sponsor }, blason, club) {
   const m = creer("div", `fms-ml__plat --${motif}`);
   m.setAttribute("role", "img");
   m.style.setProperty("--c1", c1);
@@ -259,6 +303,10 @@ function maillotPlat({ couleurs: [c1, c2, motif], marque, sponsor }, blason, clu
   } else if (motif !== "uni" && motif !== "manches") {
     const min = (x) => Math.min(contraste(x, c1), contraste(x, c2));
     ink = min("#ffffff") >= min("#111111") ? "#ffffff" : "#111111";
+  }
+  // troisième couleur : marquages (sponsor, équipementier) imposés
+  if (c3) {
+    ink = c3;
   }
   m.style.setProperty("--encre", ink);
   if (lum(ink) < 0.2) {
@@ -348,7 +396,8 @@ export function rendreMaillots(bloc) {
     const c1 = hex(c[1]?.texte);
     if (c1 && !c[1].photos.length) {
       const c2 = hex(c[2]?.texte);
-      let i = c2 ? 3 : 2;
+      const c3 = c2 ? hex(c[3]?.texte) : null;
+      let i = c3 ? 4 : c2 ? 3 : 2;
       let motif = "uni";
       if (c[i] && MOTIFS.includes(sansAccent(c[i].texte).replace("moitié", "moitie"))) {
         motif = sansAccent(c[i].texte);
@@ -356,7 +405,7 @@ export function rendreMaillots(bloc) {
       }
       saison.maillots.push({
         nom: libelle,
-        couleurs: [c1, c2 || (lum(c1) > 0.45 ? "#111111" : "#ffffff"), motif],
+        couleurs: [c1, c2 || (lum(c1) > 0.45 ? "#111111" : "#ffffff"), motif, c3],
         marque: c[i] || null,
         sponsor: c[i + 1] || null,
       });
@@ -414,6 +463,8 @@ export function rendreMaillots(bloc) {
       [s.marque, s.sponsor].filter(Boolean).forEach((x) => {
         const e = creer("span");
         x.noeuds.forEach((n) => e.appendChild(n.cloneNode(true)));
+        // sans les styles « [italique …] » dans l'en-tête
+        e.lastChild && e.lastChild.nodeType === Node.TEXT_NODE && (e.lastChild.textContent = e.lastChild.textContent.replace(/\s*\[[^\]]*\]\s*$/, ""));
         h.appendChild(e);
       });
       sec.appendChild(h);

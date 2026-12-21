@@ -491,6 +491,54 @@
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
+    &.--boulanger b {
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    // styles à la demande : « Boulanger [minuscules italique] »
+    &.--s-minuscules :is(b, small) { text-transform: lowercase; }
+    &.--s-majuscules :is(b, small) { text-transform: uppercase; }
+    &.--s-casse :is(b, small) { text-transform: none; }
+    &.--s-italique b { font-style: italic; }
+    &.--s-fin b { font-weight: 300; }
+    &.--s-gras b { font-weight: 900; }
+    &.--s-serif :is(b, small) { font-family: Georgia, "Times New Roman", serif; }
+    &.--s-script b { font-family: "Brush Script MT", "Segoe Script", cursive; font-weight: 400; text-transform: none; letter-spacing: 0; }
+    &.--s-espace b { letter-spacing: 0.16em; font-size: min(11cqw, calc(92cqw / var(--l))); }
+    &.--s-majuscules b { font-size: min(13cqw, calc(108cqw / var(--l))); }
+    &.--s-majuscules.--s-espace b { font-size: min(10cqw, calc(84cqw / var(--l))); }
+    &.--s-serre b { letter-spacing: -0.05em; }
+    &.--s-grand b { font-size: min(18cqw, calc(160cqw / var(--l))); }
+    &.--s-petit b { font-size: min(10cqw, calc(85cqw / var(--l))); }
+    &.--s-haut { top: 32%; }
+    &.--s-bas { top: 50%; }
+
+    &.--s-contour b {
+      color: transparent;
+      -webkit-text-stroke: 0.045em var(--encre);
+      text-shadow: none;
+    }
+
+    &.--s-souligne b {
+      padding-bottom: 0.08em;
+      border-bottom: 0.09em solid var(--encre);
+    }
+
+    &.--s-encadre b {
+      padding: 0.08em 0.3em;
+      border: 0.08em solid var(--encre);
+      border-radius: 0.15em;
+    }
+
+    // texte en réserve dans un pavé à la couleur des marquages
+    &.--s-bandeau b {
+      padding: 0.1em 0.35em;
+      border-radius: 0.12em;
+      background: var(--encre);
+      color: var(--c1);
+      text-shadow: none;
+    }
   }
 
   // vrais logos : silhouette du logo, à la couleur des marquages

@@ -836,7 +836,8 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 - Ligne de saison : `saison | [équipementier] | [sponsor]`, valables pour tous les maillots de la saison.
 - Grille : 3 colonnes jusqu'à 3 maillots (une place reste libre s'il n'y en a que deux), 4 au-delà ; 3 par rangée sur mobile. Maillots générés et images au format du gabarit DF11 (4/5), cadre sombre avec ombre.
 - Maillot en image : `nom | image`, ou plusieurs images sur une ligne (leur texte alternatif sert de nom). Un clic agrandit l'image.
-- Maillot plat généré : `nom | #couleur | [#couleur 2] | [motif] | [équipementier] | [sponsor]` (les deux derniers remplacent ceux de la saison). La deuxième couleur fait le col et le motif ; sans elle, blanc ou noir selon la couleur principale.
+- Maillot plat généré : `nom | #couleur | [#couleur 2] | [#couleur 3] | [motif] | [équipementier] | [sponsor]` (les deux derniers remplacent ceux de la saison). La deuxième couleur fait le col et le motif ; sans elle, blanc ou noir selon la couleur principale. La troisième couleur impose celle des marquages (sponsor, équipementier) ; sans elle, choisie automatiquement pour rester lisible.
+- Style du sponsor, entre crochets à la fin de son nom (sur la ligne de saison ou du maillot) : `Boulanger [minuscules italique]`. Casse : `minuscules`, `majuscules`, `normal` ; graisse : `fin`, `gras` ; police : `serif`, `script`, `italique` ; espacement : `espace`, `serre` ; taille : `grand`, `petit` ; position : `haut`, `bas` ; habillage : `contour` (lettres détourées), `souligne`, `encadre`, `bandeau` (texte en réserve dans un pavé à la couleur des marquages). Les styles se combinent ; avec un style, un sponsor à vrai logo passe en texte.
 - Équipementier et sponsor : du texte, ou un emoji / une image (ton propre logo, par exemple un emoji du forum).
 
 ### Couvert nativement, sans rien importer
@@ -854,9 +855,9 @@ Third | #00965e | #ffffff | rayures | Nike | Spotify
 | `cerceau` | une large bande horizontale sur la poitrine, le sponsor posé dessus |
 | `centre` | bande verticale centrale |
 
-| Équipementiers (14) | Sponsors (12) |
+| Équipementiers (14) | Sponsors (13) |
 |---|---|
-| adidas ✔, Nike ✔, Puma ✔, Kappa ✔, Macron ✔, Umbro ✔, Joma ✔, Hummel ✔, New Balance ✔, Le Coq Sportif ✔, Erreà ✔, Lotto ✔, Mizuno ✔, Castore | Emirates ✔, Fly Emirates ✔, Betano ✔, Etihad ✔ (Etihad Airways), Qatar Airways ✔, Jeep ✔, Spotify ✔, Rakuten ✔, bwin ✔, TIM ✔, Pirelli ✔, Visit Rwanda |
+| adidas ✔, Nike ✔, Puma ✔, Kappa ✔, Macron ✔, Umbro ✔, Joma ✔, Hummel ✔, New Balance ✔, Le Coq Sportif ✔, Erreà ✔, Lotto ✔, Mizuno ✔, Castore | Emirates ✔, Fly Emirates ✔, Betano ✔, Etihad ✔ (Etihad Airways), Qatar Airways ✔, Jeep ✔, Spotify ✔, Rakuten ✔, bwin ✔, TIM ✔, Pirelli ✔, Visit Rwanda, Boulanger |
 
 Tout autre nom fonctionne aussi, dans un style neutre en capitales. `Texte / Sous-texte` met un sponsor sur deux lignes (`Banco Minho / Seguros`).
 
