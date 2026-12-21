@@ -385,9 +385,8 @@ function rendrePhases(phases, conteneur, compteur) {
       if (tab || toutes.some((m) => m.ap)) {
         sc.appendChild(creer("small", "", tab ? `tab ${tab.pour}-${tab.contre}` : "a.p."));
       }
-      carte.appendChild(sc);
-
-      // case d'issue toujours présente : les scores restent alignés à droite
+      // case d'issue toujours présente, avant le score : le score reste la
+      // dernière information, alignée à droite d'une carte à l'autre
       const fin = creer("div", "fms-campagne__issue");
       if (iss && p.cle !== "finale") {
         fin.classList.add(`--${iss}`);
@@ -399,6 +398,7 @@ function rendrePhases(phases, conteneur, compteur) {
         fin.classList.add("--vide");
       }
       carte.appendChild(fin);
+      carte.appendChild(sc);
       sec.appendChild(carte);
     });
     conteneur.appendChild(sec);
@@ -494,6 +494,12 @@ export function rendreCampagne(bloc) {
       return;
     }
     nouvelle(d.saison || "", null, ""); // compétition pas encore commencée
+  }
+  // plusieurs saisons qui donnent chacune leur club : l'emoji seul du haut est
+  // le logo de la compétition, pas notre club
+  if (club && !logoComp && campagnes.every((cp) => cp.club)) {
+    logoComp = club;
+    club = null;
   }
   campagnes.forEach((cp) => {
     cp.club ||= club;

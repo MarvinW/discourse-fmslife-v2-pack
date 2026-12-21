@@ -924,11 +924,11 @@ Finale | :fr: :psg: Paris Saint-Germain | 1-1 tab 4-3 | F. Benaïssa (62')
 - Score coloré : vert (victoire), jaune (nul), rouge (défaite) ; aux tirs au but, la couleur suit l'issue. Aller-retour : score cumulé, détail aller / retour, badge Qualifié ou Éliminé, liseré vert ou rouge.
 - Verdict calculé dans l'en-tête : Vainqueur (doré), Finaliste, Éliminé en 1/4, En course… ; `verdict="…"` le remplace. Finale mise en avant, dorée avec un éclat si gagnée.
 - Bilan : matchs, victoires, nuls, défaites, buts marqués et encaissés (une séance de tirs au but compte comme un nul).
-- Ligne d'emojis seuls avant les matchs : notre club, puis le logo de la compétition (`:vianense: :grootchampions:`). Image seule : logo de la compétition. Sinon, la vraie coupe si la compétition est reconnue (mêmes 47 compétitions que le palmarès), sinon rien.
+- Ligne d'emojis seuls avant les matchs : notre club, puis le logo de la compétition (`:vianense: :grootchampions:`). Quand chaque saison donne son club (`2051 | :vianense: Vianense`), un emoji seul en haut est le logo de la compétition. Image seule : logo de la compétition. Sinon, la vraie coupe si la compétition est reconnue (mêmes 47 compétitions que le palmarès), sinon rien.
 - Texte seul avant les matchs : introduction.
 - Plusieurs campagnes dans un bloc : une ligne `saison | :club: Club` ouvre une campagne (le club contrôlé peut changer d'une saison à l'autre), suivie de ses matchs. Pour une compétition à match unique (supercoupe), la saison peut aussi se mettre en tête du match : `2051 | :fr: :paris: PSG | 1-1 tab 3-4 | …` (sans phase, c'est une finale). En-tête : nombre de titres et pastille `club × n` par club contrôlé ; chaque saison a son cadre, son club et son verdict.
 - Campagne sans match (ligne de saison seule, ou bloc vide avec `competition`) : « Pas encore de match joué », verdict « À venir », bilan masqué.
-- Scores et badges d'issue sont dans des colonnes fixes : toujours alignés à droite, d'une carte à l'autre.
+- Badge d'issue puis score, dans des colonnes fixes : le score est toujours la dernière information à droite, aligné d'une carte à l'autre.
 - Attributs : `competition`, `couleur` (`#hex`, couleur de l'en-tête, des étiquettes de phase et du contour ; par défaut celle du thème ou du jelly), `club`, `saison`, `titre` (surtitre, « Campagne »), `verdict`, `ordre`.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
