@@ -9243,6 +9243,18 @@
   }
 
   .tag-fm27.tag-grootstory.tag-jelly_groot {
+    // rouge LOSC à la place de la couleur d'accent du thème (le parme de
+    // Lavender) : icônes, liens, gras et italique, frise, onglets actifs
+    --header_primary: #e01e13;
+    --tertiary-med-or-tertiary: #e01e13;
+    --d-link-color: #ec3b30;
+    --d-nav-color--active: #e01e13;
+    --d-nav-border-color--active: #e01e13;
+    --topic-timeline-handle-color: #e01e13;
+    --topic-timeline-border-color: #e01e13;
+    --primaryFM23: #e01e13;
+    --secondaryFM23: #ec3b30;
+
     .d-header {
       background-color: #040d15;
       background-image: none;
