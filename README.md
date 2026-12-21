@@ -55,6 +55,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_newgens` | `scss/newgens.scss`, `javascripts/discourse/api-initializers/fms-newgens.js`, `locales/` | révélation animée d'une promotion de jeunes à partir de la balise `[wrap=newgens]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_vitrine` | `scss/vitrine.scss`, `javascripts/discourse/api-initializers/fms-vitrine.js`, `locales/` | série de dos de maillots mise en scène à partir de la balise `[wrap=vitrine]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_campagne` | `scss/campagne.scss`, `javascripts/discourse/api-initializers/fms-campagne.js`, `locales/` | matchs d'une grande compétition phase par phase à partir de la balise `[wrap=campagne]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_titre` | `scss/titre.scss`, `javascripts/discourse/api-initializers/fms-titre.js`, `locales/` | intertitre pour séparer un post en parties à partir de la balise `[wrap=titre]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 
 ## Modifier un module
@@ -931,6 +932,22 @@ Finale | :fr: :psg: Paris Saint-Germain | 1-1 tab 4-3 | F. Benaïssa (62')
 - Saison sans participation : `2027 | :vianense: Vianense | Non qualifié` (avec ou sans le `|` ; aussi `Pas qualifié`, `NQ`, `Absent`, `Forfait`). Cadre grisé en pointillés, verdict « Non qualifié ». Bloc d'une seule saison : `verdict="Non qualifié"` sans match.
 - Badge d'issue (Qualifié / Éliminé ; rien sur la finale, déjà dans le verdict) puis score, dans des colonnes fixes : le score est toujours la dernière information à droite, aligné d'une carte à l'autre.
 - Attributs : `competition`, `couleur` (`#hex`, couleur de l'en-tête, des étiquettes de phase et du contour ; par défaut celle du thème ou du jelly), `club`, `saison`, `titre` (surtitre, « Campagne »), `verdict`, `ordre`, `trophee`.
+
+## Titre (`module_titre`)
+```text
+[wrap=titre]Suivi de l'affluence[/wrap]
+
+[wrap=titre surtitre="Partie 2" numero="02" couleur="#2fbf71"]
+:vianense:
+Suivi de l'affluence
+Saison par saison, le stade se remplit.
+[/wrap]
+```
+
+- Intertitre pour découper un post en parties, au-dessus d'une série de blocs. Bandeau arrondi, liseré de couleur à gauche, filet en dégradé dessous.
+- Une ligne : le titre. Plusieurs lignes : ligne d'emojis seuls = logos ; image seule = fond assombri ; première ligne de texte = titre ; lignes suivantes = sous-titre.
+- Attributs : `titre` (à la place de la première ligne), `surtitre`, `numero` (grand numéro détouré, « 02 »), `couleur` (`#hex`, sinon celle du thème ou du jelly), `align="centre"`, `taille="petit"` (sous-partie) ou `taille="grand"`.
+- Ancre automatique : `#titre-suivi-de-l-affluence` (suffixe `-2`, `-3` si le même titre revient), pour un lien `[Affluence](#titre-suivi-de-l-affluence)` dans un sommaire.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
 

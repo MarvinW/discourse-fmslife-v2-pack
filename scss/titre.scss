@@ -1,0 +1,171 @@
+// Module « titre » : intertitre visuel, construit par
+// javascripts/discourse/api-initializers/fms-titre.js
+@if $module_titre == "true" {
+
+  .d-wrap.fms-titre-source > p,
+  .d-wrap.fms-titre-source > .lightbox-wrapper {
+    display: none;
+  }
+
+  .d-wrap.fms-titre-source {
+    container: fmstitre / inline-size;
+  }
+
+  .fms-titre {
+    --tt: var(--fv-accent);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 2.5cqw, 16px);
+    max-width: 760px;
+    margin: 1.6em auto 0.6em;
+    padding: clamp(10px, 2.6cqw, 16px) clamp(12px, 3cqw, 20px);
+    border: 0.1rem solid color-mix(in srgb, var(--tt) 45%, transparent);
+    border-left: 0.35em solid var(--tt);
+    border-radius: 0.7em;
+    background:
+      radial-gradient(circle at 0% 50%, color-mix(in srgb, var(--tt) 30%, transparent), transparent 60%),
+      linear-gradient(100deg, color-mix(in srgb, var(--tt) 14%, var(--secondary)), var(--secondary) 75%);
+    box-sizing: border-box;
+    overflow: hidden;
+    scroll-margin-top: 5em;
+    text-align: left; // les jellies justifient le texte : un titre s'étirerait
+  }
+
+  // filet qui prolonge le titre vers la droite
+  .fms-titre::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 0.12em;
+    background: linear-gradient(90deg, var(--tt), transparent 70%);
+    opacity: 0.7;
+  }
+
+  .fms-titre.--fond {
+    background:
+      linear-gradient(100deg, color-mix(in srgb, var(--tt) 35%, rgba(8, 8, 12, 0.92)) 0%, rgba(8, 8, 12, 0.75) 55%, rgba(8, 8, 12, 0.45)),
+      var(--tt-fond) center / cover;
+    color: #fff;
+
+    .fms-titre__sous {
+      color: rgba(255, 255, 255, 0.78);
+    }
+  }
+
+  .fms-titre__numero {
+    flex: none;
+    font-size: clamp(30px, 8cqw, 48px);
+    font-weight: 900;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 0.04em var(--tt);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .fms-titre__logos {
+    flex: none;
+    display: flex;
+    gap: 0.35em;
+
+    img {
+      width: clamp(30px, 7cqw, 42px) !important;
+      height: clamp(30px, 7cqw, 42px) !important;
+      max-width: none !important;
+      object-fit: contain;
+      filter: drop-shadow(0 0.15em 0.35em rgba(0, 0, 0, 0.35));
+    }
+  }
+
+  .fms-titre__corps {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fms-titre__surtitre {
+    margin-bottom: 0.15em;
+    font-size: 0.72em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, var(--tt) 70%, var(--primary));
+  }
+
+  .fms-titre__titre {
+    font-size: clamp(18px, 4.6cqw, 26px);
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+
+    img.emoji {
+      width: 1em !important;
+      height: 1em !important;
+      vertical-align: -0.1em;
+    }
+  }
+
+  .fms-titre__sous {
+    margin-top: 0.25em;
+    font-size: 0.92em;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--primary-medium);
+  }
+
+  // variantes
+  .fms-titre.--centre {
+    justify-content: center;
+    text-align: center;
+
+    .fms-titre__corps {
+      flex: 0 1 auto;
+    }
+
+    &::after {
+      background: linear-gradient(90deg, transparent, var(--tt), transparent);
+    }
+  }
+
+  .fms-titre.--petit {
+    margin-top: 1.1em;
+    padding-top: 0.5em;
+    padding-bottom: 0.5em;
+
+    .fms-titre__titre {
+      font-size: clamp(15px, 3.6cqw, 19px);
+    }
+
+    .fms-titre__numero {
+      font-size: clamp(22px, 5.5cqw, 32px);
+    }
+
+    .fms-titre__logos img {
+      width: 1.6em !important;
+      height: 1.6em !important;
+    }
+  }
+
+  .fms-titre.--grand {
+    padding-top: clamp(16px, 4cqw, 26px);
+    padding-bottom: clamp(16px, 4cqw, 26px);
+
+    .fms-titre__titre {
+      font-size: clamp(22px, 6cqw, 34px);
+    }
+
+    .fms-titre__numero {
+      font-size: clamp(40px, 11cqw, 64px);
+    }
+  }
+
+  @container fmstitre (max-width: 420px) {
+    .fms-titre__sous {
+      font-size: 0.85em;
+    }
+  }
+}
