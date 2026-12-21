@@ -294,6 +294,7 @@ function animerQuandVisible(racine) {
 }
 
 const NON_QUALIFIE = /^(non|pas) qualifie|^nq$|^absent|^forfait/;
+const NQ_EN_FIN = /\s*[-–—,(]?\s*\b((non|pas)\s+qualifi[ée]e?s?|nq|absente?s?|forfait)\)?\s*$/i;
 const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
 const estPhaseConnue = (t) => !!t && !lirePhase(t).cle.startsWith("autre");
 const cleImg = (i) => i?.getAttribute("title") || i?.getAttribute("src") || "";
@@ -450,8 +451,13 @@ export function rendreCampagne(bloc) {
         const nq = champs.slice(1).filter((c) => NON_QUALIFIE.test(sansAccent(c.texte)));
         const reste = champs.slice(1).filter((c) => !nq.includes(c));
         const img = reste.flatMap((c) => emojis(c.noeuds))[0] || null;
-        const nom = reste.map((c) => c.texte).filter(Boolean).join(" ");
-        nouvelle(premier, img, nom).nq = nq.length > 0;
+        let nom = reste.map((c) => c.texte).filter(Boolean).join(" ");
+        // aussi sans « | » : « 2027 | :vianense: Vianense Non qualifié »
+        const fin = nom.match(NQ_EN_FIN);
+        if (fin) {
+          nom = nom.slice(0, fin.index).trim();
+        }
+        nouvelle(premier, img, nom).nq = nq.length > 0 || !!fin;
         return;
       }
       if (!courante || courante.saison !== premier) {

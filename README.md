@@ -928,7 +928,7 @@ Finale | :fr: :psg: Paris Saint-Germain | 1-1 tab 4-3 | F. Benaïssa (62')
 - Texte seul avant les matchs : introduction.
 - Plusieurs campagnes dans un bloc : une ligne `saison | :club: Club` ouvre une campagne (le club contrôlé peut changer d'une saison à l'autre), suivie de ses matchs. Pour une compétition à match unique (supercoupe), la saison peut aussi se mettre en tête du match : `2051 | :fr: :paris: PSG | 1-1 tab 3-4 | …` (sans phase, c'est une finale). En-tête : nombre de titres et pastille `club × n` par club contrôlé ; chaque saison a son cadre, son club et son verdict.
 - Campagne sans match (ligne de saison seule, ou bloc vide avec `competition`) : « Pas encore de match joué », verdict « À venir », bilan masqué.
-- Saison sans participation : `2027 | :vianense: Vianense | Non qualifié` (aussi `Pas qualifié`, `NQ`, `Absent`, `Forfait`). Cadre grisé en pointillés, verdict « Non qualifié ». Bloc d'une seule saison : `verdict="Non qualifié"` sans match.
+- Saison sans participation : `2027 | :vianense: Vianense | Non qualifié` (avec ou sans le `|` ; aussi `Pas qualifié`, `NQ`, `Absent`, `Forfait`). Cadre grisé en pointillés, verdict « Non qualifié ». Bloc d'une seule saison : `verdict="Non qualifié"` sans match.
 - Badge d'issue (Qualifié / Éliminé ; rien sur la finale, déjà dans le verdict) puis score, dans des colonnes fixes : le score est toujours la dernière information à droite, aligné d'une carte à l'autre.
 - Attributs : `competition`, `couleur` (`#hex`, couleur de l'en-tête, des étiquettes de phase et du contour ; par défaut celle du thème ou du jelly), `club`, `saison`, `titre` (surtitre, « Campagne »), `verdict`, `ordre`.
 
