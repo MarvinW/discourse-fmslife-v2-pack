@@ -151,7 +151,10 @@ function mentionDe(v) {
   if (v >= 35) {
     return { cle: "outsider", libelle: "Crédible" };
   }
-  if (v >= 15) {
+  if (v >= 20) {
+    return { cle: "outsider", libelle: "Possible" };
+  }
+  if (v >= 10) {
     return { cle: "faible", libelle: "Peu probable" };
   }
   return { cle: "faible", libelle: "Improbable" };
