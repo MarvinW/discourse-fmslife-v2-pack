@@ -9291,20 +9291,20 @@
 
       &::before {
         left: 0;
-        background-image: url($groot-fm27-motifs-gauche), url($groot-fm27-course-gauche), url($groot-fm27-lignes-gauche);
+        background-image: url($groot-fm27-eclats-gauche), url($groot-fm27-motifs-gauche), url($groot-fm27-course-gauche), url($groot-fm27-lignes-gauche);
         -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent);
         mask-image: linear-gradient(90deg, #000 45%, transparent);
       }
 
       &::after {
         right: 0;
-        background-image: url($groot-fm27-motifs-droite), url($groot-fm27-course-droite), url($groot-fm27-lignes-droite);
+        background-image: url($groot-fm27-eclats-droite), url($groot-fm27-motifs-droite), url($groot-fm27-course-droite), url($groot-fm27-lignes-droite);
         -webkit-mask-image: linear-gradient(270deg, #000 45%, transparent);
         mask-image: linear-gradient(270deg, #000 45%, transparent);
       }
     }
 
-    // sans les impulsions pour qui réduit les animations
+    // sans impulsions ni grésillements pour qui réduit les animations
     @media (prefers-reduced-motion: reduce) {
       .ember-application::before {
         background-image: url($groot-fm27-motifs-gauche), url($groot-fm27-lignes-gauche);
