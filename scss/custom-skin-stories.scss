@@ -9245,6 +9245,7 @@
   .tag-fm27.tag-grootstory.tag-jelly_groot {
     // rouge LOSC à la place de la couleur d'accent du thème (le parme de
     // Lavender) : icônes, liens, gras et italique, frise, onglets actifs
+    --tertiary: #e01e13;
     --header_primary: #e01e13;
     --tertiary-med-or-tertiary: #e01e13;
     --d-link-color: #ec3b30;
@@ -9356,8 +9357,10 @@
       margin-left: 0px;
     }
 
+    // cadre rouge des messages, comme les jelly
     .topic-post {
-      border: none;
+      border: 0.1rem solid #e01e13;
+      border-radius: 1em;
     }
   }
 }
