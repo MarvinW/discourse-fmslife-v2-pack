@@ -780,6 +780,7 @@ Révélation de la saison, il a gagné sa place chez les pros.
 - Lignes `libellé | valeur` : statistiques en tuiles (une valeur emoji, comme un drapeau, s'affiche en grand). Une ligne `Note` ou `Moyenne` devient un badge doré sur la photo.
 - Autres lignes : texte de présentation.
 - Attributs : `joueur`, `numero`, `nom` (nom au dos), `poste`, `saison`, `club`, `titre` (« Joueur de la saison » ; « Révélation de l'année »…), `couleur` (maillot, `#hex`), `texte` (couleur du nom et du numéro ; sinon blanc ou noir selon le maillot).
+- Carte « à venir » (trop tôt dans le récit) : sans `joueur`, ou `joueur="?"` (aussi `À venir`, `À désigner`). Silhouette avec un « ? », dos de maillot `???` grisé, « Joueur à désigner / À venir », `attente="…"` pour remplacer « Verdict en fin de saison ». Sans statistiques : tuiles vides Apparitions, Buts, Passes, Note moyenne. Une ligne `Buts |` sans valeur donne aussi une tuile vide (« – »), avec ou sans joueur.
 
 ## Rivalité (`module_rivalite`)
 ```text

@@ -322,4 +322,83 @@
       grid-column: 1 / -1;
     }
   }
+
+  // =========================================================
+  // Carte « à venir » : joueur pas encore désigné, infos vides
+  // =========================================================
+  .fms-js__silhouette {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: color-mix(in srgb, var(--js-maillot) 35%, var(--primary-low-mid));
+
+    // le corps en bas, le « ? » fait office de tête
+    svg {
+      position: absolute;
+      bottom: 0;
+      left: 14%;
+      width: 72%;
+      height: auto;
+      opacity: 0.55;
+    }
+
+    b {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(34px, 9cqw, 60px);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0.1em 0.4em rgba(0, 0, 0, 0.5);
+      animation: fms-js-attente 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes fms-js-attente {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+
+  .fms-js.--avenir {
+    .fms-js__photo {
+      border-style: dashed;
+    }
+
+    .fms-js__dos {
+      filter: saturate(0.35) brightness(0.8);
+    }
+
+    .fms-js__nom b {
+      color: color-mix(in srgb, var(--js-maillot) 45%, var(--primary));
+    }
+  }
+
+  .fms-js__attente {
+    margin: -0.1em 0 0.5em;
+    font-size: 0.85em;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--primary-medium);
+  }
+
+  .fms-js__stat.--vide {
+    border-style: dashed;
+
+    b {
+      color: var(--primary-low-mid);
+    }
+  }
+
+  .fms-js__note.--vide {
+    filter: grayscale(1);
+    opacity: 0.7;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fms-js__silhouette b {
+      animation: none;
+    }
+  }
 }

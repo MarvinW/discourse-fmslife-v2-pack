@@ -135,6 +135,11 @@ function flocage(nom, numero) {
 }
 
 const NOTE = /note|moyenne|rating/i;
+// joueur pas encore désigné (trop tôt dans le récit)
+const A_VENIR = /^(\?+|a venir|à venir|a designer|à désigner|tbd|inconnu|mystere|mystère)$/i;
+const STATS_A_VENIR = ["Apparitions", "Buts", "Passes", "Note moyenne"];
+const SILHOUETTE =
+  '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 64c2-14 12-22 24-22s22 8 24 22z" fill="currentColor"/></svg>';
 
 export function rendreJoueurSaison(bloc) {
   if (bloc.dataset.fmsJoueursaison === "ok") {
@@ -162,13 +167,18 @@ export function rendreJoueurSaison(bloc) {
     }
     texte.push(c.noeuds.filter((n) => !estPhoto(n)));
   });
-  if (!d.joueur && !stats.length) {
+  // sans joueur (ou joueur="?") : carte « à venir », infos encore vides
+  const avenir = !d.joueur || A_VENIR.test(d.joueur.trim()) || /^(a venir|avenir)$/i.test((d.etat || "").trim());
+  if (!d.joueur && !stats.length && !d.saison && !d.club && !d.etat) {
     return;
   }
   bloc.dataset.fmsJoueursaison = "ok";
+  if (avenir && !stats.length) {
+    STATS_A_VENIR.forEach((lib) => stats.push([{ texte: lib, noeuds: [document.createTextNode(lib)], emojis: [] }, { texte: "", noeuds: [], emojis: [] }]));
+  }
 
   const couleur = d.couleur || "";
-  const racine = creer("div", "fms-js fms-visuel");
+  const racine = creer("div", `fms-js fms-visuel${avenir ? " --avenir" : ""}`);
   if (couleur) {
     racine.style.setProperty("--js-maillot", couleur);
     racine.style.setProperty("--js-texte", d.texte || contraste(couleur));
@@ -202,8 +212,12 @@ export function rendreJoueurSaison(bloc) {
   // photo
   const cadre = creer("div", "fms-js__photo");
   const photo = photos[0] ? imageDe(photos[0]) : null;
-  if (photo) {
+  if (photo && !avenir) {
     cadre.appendChild(nettoyer(photo));
+  } else if (avenir) {
+    const sil = creer("span", "fms-js__silhouette");
+    sil.innerHTML = `${SILHOUETTE}<b>?</b>`;
+    cadre.appendChild(sil);
   } else {
     cadre.appendChild(
       creer(
@@ -220,8 +234,8 @@ export function rendreJoueurSaison(bloc) {
   }
   const note = stats.find((s) => NOTE.test(s[0].texte));
   if (note) {
-    const b = creer("span", "fms-js__note");
-    b.appendChild(creer("b", "", note[1].texte));
+    const b = creer("span", `fms-js__note${note[1].texte ? "" : " --vide"}`);
+    b.appendChild(creer("b", "", note[1].texte || "–"));
     b.appendChild(creer("small", "", note[0].texte));
     cadre.appendChild(b);
   }
@@ -233,7 +247,9 @@ export function rendreJoueurSaison(bloc) {
   // dos de maillot
   const dos = creer("div", "fms-js__dos");
   const image = photos[1] ? imageDe(photos[1]) : null;
-  if (image) {
+  if (avenir) {
+    dos.appendChild(flocage(d.nom || "???", d.numero || "?"));
+  } else if (image) {
     dos.classList.add("--image");
     dos.appendChild(nettoyer(image));
   } else {
@@ -244,7 +260,13 @@ export function rendreJoueurSaison(bloc) {
 
   // identité et statistiques
   const info = creer("div", "fms-js__info");
-  if (d.joueur) {
+  if (avenir) {
+    const nom = creer("div", "fms-js__nom");
+    nom.appendChild(creer("span", "fms-js__prenom", "Joueur à désigner"));
+    nom.appendChild(creer("b", "", "À venir"));
+    info.appendChild(nom);
+    info.appendChild(creer("div", "fms-js__attente", d.attente || "Verdict en fin de saison"));
+  } else if (d.joueur) {
     const mots = d.joueur.trim().split(/\s+/);
     const nom = creer("div", "fms-js__nom");
     if (mots.length > 1) {
@@ -261,6 +283,11 @@ export function rendreJoueurSaison(bloc) {
     .forEach((s) => {
       const t = creer("div", "fms-js__stat");
       const v = creer("b");
+      if (!s.slice(1).some((c) => c.texte || c.emojis?.length)) {
+        // valeur pas encore connue
+        t.classList.add("--vide");
+        v.textContent = "–";
+      }
       s.slice(1).forEach((c, i) => {
         if (i) {
           v.appendChild(document.createTextNode(" · "));
