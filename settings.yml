@@ -102,7 +102,7 @@ module_joueur:
 module_mercato:
   type: bool
   default: true
-  description: "Mercato : balise [wrap=mercato] (arrivées, départs, type de transfert, bilan financier), et bouton dans l'éditeur"
+  description: "Mercato : balise [wrap=mercato] (arrivées, départs, type de transfert, bilan financier ; variante style=records pour les records d'achats et de ventes du récit), et bouton dans l'éditeur"
 
 module_match:
   type: bool

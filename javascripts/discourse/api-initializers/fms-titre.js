@@ -140,6 +140,7 @@ export function rendreTitre(bloc) {
   }
   if (d.couleur && /^#?[0-9a-f]{3,8}$/i.test(d.couleur.trim())) {
     racine.style.setProperty("--tt", d.couleur.trim().replace(/^(?!#)/, "#"));
+    racine.classList.add("--perso");
   }
   if (fond) {
     racine.classList.add("--fond");

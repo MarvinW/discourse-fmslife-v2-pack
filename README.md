@@ -275,6 +275,22 @@ Départs
 - Bilan automatique : dépenses, recettes, solde (vert ou rouge) ; `bilan=non` pour le masquer ; `devise="£"` pour changer la devise.
 - Deux colonnes côte à côte, l'une sous l'autre sur mobile.
 
+### Variante records (`style="records"`)
+```text
+[wrap=mercato style="records" titre="Records du récit"]
+Achats
+:real_valladolid: :argentina: :it: Damian Muller | :arsenal: Arsenal CF | 18 M€ | 20 ans | 2051
+:real_valladolid: :brazil: Estêvão | :palmeiras: SE Palmeiras | 18 M€ | 20 ans | 2052
+Ventes
+:vianense: :es: Hugo Barrachina | :juventus: Juventus | 32 M€ | 23 ans | 2055
+[/wrap]
+```
+
+- Suivi des plus gros achats et ventes sur tout le récit (plusieurs saisons, plusieurs clubs). Sections `Achats` / `Ventes` (ou `Arrivées` / `Départs`).
+- Ligne : `[logo de notre club] drapeau(x) Nom | logo Club d'origine ou de destination | montant | âge | saison | détail`. Âge (`20 ans` ou `20`), saison (`2051`, `2051/52`) et détail dans n'importe quel ordre après le montant.
+- Rangé du plus cher au moins cher (`ordre="ecrit"` pour garder l'ordre), podium or / argent / bronze, jauge proportionnelle au record de la section, total par section. `limite="10"` n'affiche que les 10 premiers.
+- En-tête : période couverte (`2051 → 2055`) et, si plusieurs clubs, une pastille par club avec son nombre de transferts ; titre par défaut « Records du récit » (« Records du club » avec un seul club). Deux cartes en tête : record d'achat et record de vente.
+
 ## Feuille de match (`module_match`)
 ```text
 [wrap=match dom=":vianense: Vianense" ext=":benfica: Benfica #e2001a" score="3-1" competition="Liga Portugal · J14" lieu="Estádio do Minho" homme="S.Mata" note="9.1"]
@@ -946,7 +962,7 @@ Saison par saison, le stade se remplit.
 
 - Intertitre pour découper un post en parties, au-dessus d'une série de blocs. Bandeau arrondi, liseré de couleur à gauche, filet en dégradé dessous.
 - Une ligne : le titre. Plusieurs lignes : ligne d'emojis seuls = logos ; image seule = fond assombri ; première ligne de texte = titre ; lignes suivantes = sous-titre.
-- Attributs : `titre` (à la place de la première ligne), `surtitre`, `numero` (grand numéro détouré, « 02 »), `couleur` (`#hex`, sinon celle du thème ou du jelly), `align="centre"`, `taille="petit"` (sous-partie) ou `taille="grand"`.
+- Attributs : `titre` (à la place de la première ligne), `surtitre`, `numero` (grand numéro détouré, « 02 »), `couleur` (`#hex` ; sinon les mêmes couleurs que les autres blocs : celles du jelly ou du thème), `align="centre"`, `taille="petit"` (sous-partie) ou `taille="grand"`.
 - Ancre automatique : `#titre-suivi-de-l-affluence` (suffixe `-2`, `-3` si le même titre revient), pour un lien `[Affluence](#titre-suivi-de-l-affluence)` dans un sommaire.
 
 ## Couleurs communes des visuels (`scss/fms-visuels.scss`)
