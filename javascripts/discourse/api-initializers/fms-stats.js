@@ -160,17 +160,35 @@ export function rendreStats(bloc) {
     });
   });
 
-  if (!sections.some((s) => s.joueurs.length)) {
+  // trop tôt dans le récit : sections sans joueurs (ou aucune section) →
+  // classements « à venir », lignes vides en pointillés
+  const avenir = !sections.some((s) => s.joueurs.length);
+  if (avenir && !sections.length && !vitrine.length && !d.club && !d.periode && !d.titre) {
     return;
   }
   bloc.dataset.fmsStats = "ok";
+  if (avenir && !sections.length) {
+    const t = (x) => [document.createTextNode(x)];
+    sections.push({ titre: t("Joueurs les plus capés"), colonnes: [t("Matchs"), t("Buts"), t("Passes")], joueurs: [] });
+    sections.push({ titre: t("Meilleurs buteurs"), colonnes: [t("Buts"), t("Matchs")], joueurs: [] });
+  }
+  const nbVides = Math.min(Math.max(parseInt(d.lignes, 10) || 3, 1), 10);
+  sections.forEach((s) => {
+    if (!s.joueurs.length) {
+      s.avenir = true;
+      const n = s.colonnes ? s.colonnes.length : defaut.length;
+      for (let k = 0; k < nbVides; k++) {
+        s.joueurs.push({ clubs: [], nats: [], nom: null, stats: Array(n).fill("–"), vide: true });
+      }
+    }
+  });
 
-  const racine = creer("div", "fms-stats fms-visuel");
+  const racine = creer("div", `fms-stats fms-visuel${avenir ? " --avenir" : ""}`);
 
   // --- en-tête
   const tete = creer("div", "fms-stats__tete");
   tete.appendChild(creer("div", "fms-stats__titre", d.titre || "Statistiques du récit"));
-  const sous = [d.club, d.periode].filter(Boolean).join(" · ");
+  const sous = [d.club, d.periode, avenir ? "À venir" : ""].filter(Boolean).join(" · ");
   if (sous) {
     tete.appendChild(creer("div", "fms-stats__sous", sous));
   }
@@ -194,12 +212,15 @@ export function rendreStats(bloc) {
       while (cols.length < n) {
         cols.push([]);
       }
-      const sec = creer("div", "fms-stats__section");
+      const sec = creer("div", `fms-stats__section${s.avenir ? " --avenir" : ""}`);
       sec.style.setProperty("--st-n", n);
 
       if (s.titre.length) {
         const h = creer("div", "fms-stats__section-titre");
         s.titre.forEach((x) => h.appendChild(x));
+        if (s.avenir) {
+          h.appendChild(creer("span", "fms-stats__avenir", d.attente || "Classement à venir"));
+        }
         sec.appendChild(h);
       }
 
@@ -216,7 +237,7 @@ export function rendreStats(bloc) {
 
       // tri sur la première colonne, rangs avec ex aequo
       const joueurs = [...s.joueurs];
-      if (d.tri !== "non") {
+      if (d.tri !== "non" && !s.avenir) {
         joueurs.sort((a, b) => valeur(b.stats[0] || "0") - valeur(a.stats[0] || "0"));
       }
       const max = Math.max(...joueurs.map((j) => valeur(j.stats[0] || "0")), 1);
@@ -224,16 +245,16 @@ export function rendreStats(bloc) {
       let precedent = null;
       joueurs.forEach((j, i) => {
         const v = valeur(j.stats[0] || "0");
-        if (d.tri === "non" || v !== precedent) {
+        if (d.tri === "non" || s.avenir || v !== precedent) {
           rang = i + 1;
         }
         precedent = v;
 
-        const li = creer("div", "fms-stats__ligne");
+        const li = creer("div", `fms-stats__ligne${j.vide ? " --vide" : ""}`);
         if (rang <= 3) {
           li.classList.add(`--podium`, `--r${rang}`);
         }
-        li.style.setProperty("--st-p", `${(v / max) * 100}%`);
+        li.style.setProperty("--st-p", j.vide ? "0%" : `${(v / max) * 100}%`);
         li.appendChild(creer("span", "fms-stats__rang", String(rang)));
 
         const joueur = creer("span", "fms-stats__joueur");
@@ -248,7 +269,9 @@ export function rendreStats(bloc) {
           joueur.appendChild(c);
         }
         const nom = creer("span", "fms-stats__nom");
-        if (j.nom) {
+        if (j.vide) {
+          nom.appendChild(creer("span", "fms-stats__inconnu", "À désigner"));
+        } else if (j.nom) {
           // « Carlos Simões » : prénom puis NOM
           const t = j.nom.texte;
           const espace = t.indexOf(" ");

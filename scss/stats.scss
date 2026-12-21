@@ -313,4 +313,44 @@
       text-overflow: ellipsis;
     }
   }
+
+  // =========================================================
+  // Classements « à venir » (trop tôt dans le récit)
+  // =========================================================
+  .fms-stats__avenir {
+    display: inline-block;
+    white-space: nowrap;
+    margin-left: 0.6em;
+    padding: 0.05em 0.6em;
+    border: 0.1rem dashed var(--fv-bord);
+    border-radius: 2em;
+    font-size: 0.75em;
+    font-weight: 600;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--primary-medium);
+    vertical-align: middle;
+  }
+
+  .fms-stats__ligne.--vide {
+    outline: 0.1rem dashed var(--fv-ligne);
+    outline-offset: -0.1rem;
+    background: transparent;
+
+    .fms-stats__val {
+      color: var(--primary-low-mid);
+    }
+  }
+
+  .fms-stats__ligne.--vide.--podium .fms-stats__rang {
+    opacity: 0.55;
+  }
+
+  .fms-stats__inconnu {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--primary-medium);
+    opacity: 0.8;
+  }
 }

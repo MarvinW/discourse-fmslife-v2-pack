@@ -715,7 +715,8 @@ Meilleurs buteurs | Buts | Matchs
 - Section : ligne sans nombre. `Titre | Col 1 | Col 2` nomme les colonnes (texte ou emoji) ; la première sert au classement et à la barre de fond. Sans colonnes : celles de l'attribut `colonnes` (« Matchs, Buts, Passes »).
 - Joueur : `clubs | nationalités | Prénom Nom | nombres…`. Champs d'emojis avant le nom : emojis personnalisés = clubs (plusieurs se chevauchent), drapeaux = nationalités. Le premier mot du nom est le prénom (en italique), le reste le NOM.
 - Tri automatique sur la première colonne, ex aequo au même rang, médailles pour les trois premiers. `tri="non"` garde l'ordre écrit.
-- Attributs : `titre` (« Statistiques du récit »), `club`, `periode`, `colonnes`, `tri`.
+- Classements « à venir » (trop tôt dans le récit) : une section sans joueurs (`Meilleurs buteurs | Buts | Matchs` seule) affiche 3 lignes vides en pointillés, « À désigner », et l'étiquette « Classement à venir ». Bloc sans aucune section (juste `club`, `periode` ou des logos) : deux classements vides par défaut, Joueurs les plus capés et Meilleurs buteurs, et « À venir » dans l'en-tête. `lignes="5"` change le nombre de lignes vides (1 à 10), `attente="…"` le texte de l'étiquette.
+- Attributs : `titre` (« Statistiques du récit »), `club`, `periode`, `colonnes`, `tri`, `lignes`, `attente`.
 
 ## Historique des compétitions (`module_historique`)
 ```text
