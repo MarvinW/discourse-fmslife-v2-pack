@@ -171,6 +171,7 @@ export function rendreStats(bloc) {
     const t = (x) => [document.createTextNode(x)];
     sections.push({ titre: t("Joueurs les plus capés"), colonnes: [t("Matchs"), t("Buts"), t("Passes")], joueurs: [] });
     sections.push({ titre: t("Meilleurs buteurs"), colonnes: [t("Buts"), t("Matchs")], joueurs: [] });
+    sections.push({ titre: t("Meilleurs passeurs"), colonnes: [t("Passes"), t("Matchs")], joueurs: [] });
   }
   const nbVides = Math.min(Math.max(parseInt(d.lignes, 10) || 3, 1), 10);
   sections.forEach((s) => {
