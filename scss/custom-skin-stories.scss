@@ -9362,5 +9362,28 @@
       border: 0.1rem solid #e01e13;
       border-radius: 1em;
     }
+
+    // seuls les messages de l'auteur du récit gardent le rouge ; les réponses
+    // des autres membres passent en cadre et boutons gris, accents en blanc
+    .topic-post:not(.topic-owner) {
+      --tertiary: #5c5f66;
+      --header_primary: #fff;
+      --tertiary-med-or-tertiary: #fff;
+      --d-link-color: #fff;
+      --primaryFM23: #5c5f66 !important;
+      --secondaryFM23: #fff !important;
+      border-color: #5c5f66;
+
+      .cooked {
+        strong, b, h1, h2, h3, em, i,
+        a:not(.mention):not(.lightbox):not(.hashtag-cooked) { color: #fff; }
+      }
+
+      nav.post-controls .d-icon,
+      nav.post-controls .d-button-label,
+      .btn .d-icon {
+        color: #fff !important;
+      }
+    }
   }
 }
