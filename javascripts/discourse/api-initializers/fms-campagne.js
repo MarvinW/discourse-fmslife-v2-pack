@@ -27,7 +27,7 @@
 //  - campagne sans match : « Pas encore de match joué » (aussi un bloc vide) ;
 //    « 2027 | :club: Club | Non qualifié » (ou verdict="Non qualifié") : saison
 //    sans participation, cadre grisé
-//  - attributs : competition, couleur, club, saison, titre, verdict, ordre
+//  - attributs : competition, couleur, club, saison, titre, verdict, ordre, trophee
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -560,14 +560,16 @@ export function rendreCampagne(bloc) {
 
   // --- en-tête
   const tete = creer("div", "fms-campagne__tete");
-  // logo de la compétition, puis sa vraie coupe si elle est reconnue
+  // logo de la compétition ; la vraie coupe (si reconnue) seulement sans logo,
+  // ou à côté du logo avec trophee="oui"
   const visuels = creer("div", "fms-campagne__visuels");
   if (logoComp) {
     const v = creer("div", "fms-campagne__logo");
     v.appendChild(nettoyerImg(logoComp));
     visuels.appendChild(v);
   }
-  const trophee = d.competition ? imageTrophee(d.competition, settings.theme_uploads) : null;
+  const avecCoupe = !logoComp || /^(oui|yes|true|1)$/.test(sansAccent(d.trophee || ""));
+  const trophee = avecCoupe && d.competition ? imageTrophee(d.competition, settings.theme_uploads) : null;
   if (trophee) {
     const v = creer("div", "fms-campagne__logo --trophee");
     const img = document.createElement("img");
