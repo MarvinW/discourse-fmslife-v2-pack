@@ -9225,4 +9225,107 @@
   
       
     }
+
+  // ---- Récit FM27 « Dans l'ombre » (LOSC) : étiquettes fm27 + grootstory + jelly_groot
+  // Bannière symétrique à bords unis (#040d15) centrée, sans répétition ;
+  // fond néon fleur de lys en deux couches fixes : néons éteints (::before) et
+  // allumés (::after), dont seule l'opacité est animée (léger pour le navigateur).
+  @keyframes groot-fm27-neon {
+    0%   { opacity: 0.55; }
+    30%  { opacity: 0.9; }
+    31%  { opacity: 0.45; }
+    32%  { opacity: 0.9; }
+    33.5% { opacity: 0.5; }
+    35%  { opacity: 0.9; }
+    65%  { opacity: 0.7; }
+    100% { opacity: 0.55; }
+  }
+
+  .tag-fm27.tag-grootstory.tag-jelly_groot {
+    .d-header {
+      background-color: #040d15;
+      background-image: url($grootfm27_banniere);
+      background-position: 50% 50%;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+
+    .d-header a[href] {
+      color: #fff;
+    }
+
+    .ember-application {
+      background: #0a0b0d;
+      isolation: isolate;
+
+      &::before,
+      &::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-repeat: repeat;
+        background-position: 50% 0;
+        background-size: 560px;
+      }
+
+      &::before {
+        background-image: url($grootfm27_neon_off);
+      }
+
+      &::after {
+        background-image: url($grootfm27_neon_on);
+        opacity: 0.7;
+        animation: groot-fm27-neon 9s ease-in-out infinite;
+        will-change: opacity;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ember-application::after {
+        animation: none;
+      }
+    }
+
+    // zone de lecture : fond sombre uni, le néon reste sur les côtés
+    .topic-area {
+      background: rgba(10, 11, 13, 0.93);
+      border-radius: 1em;
+    }
+
+    // logo GrootStory, comme dans le récit d'Anibal
+    #site-logo.logo-big {
+      content: url($grootBigWhite);
+      max-height: 71px;
+    }
+
+    #site-logo.logo-small {
+      content: url($grootSmall);
+      max-height: 45px;
+    }
+
+    .d-header .logo-big {
+      display: block;
+    }
+
+    .d-header .title {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    #site-logo {
+      margin-left: 0 !important;
+      padding-left: 0 !important;
+    }
+
+    .d-header #site-logo {
+      padding-bottom: 0px !important;
+      margin-left: 0px;
+    }
+
+    .topic-post {
+      border: none;
+    }
+  }
 }
