@@ -9297,12 +9297,12 @@
         pointer-events: none;
         background-repeat: repeat;
         background-position: 50% 0;
-        background-size: 720px;
+        background-size: 360px;
       }
 
       &::before {
         background-image: linear-gradient(rgba(6, 8, 11, 0.8), rgba(6, 8, 11, 0.8)), url($grootfm27_neon_off);
-        background-size: auto, 720px;
+        background-size: auto, 360px;
       }
 
       &::after {
