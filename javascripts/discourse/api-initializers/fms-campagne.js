@@ -20,6 +20,11 @@
 //  - ligne d'emojis seuls avant les matchs : notre club, puis le logo de la
 //    compétition ; image seule : logo de la compétition (sinon la vraie coupe
 //    si la compétition est reconnue)
+//  - plusieurs campagnes dans un bloc : une ligne « saison | :club: Club » ouvre
+//    une campagne (le club contrôlé peut changer) ; ou la saison en tête de
+//    chaque match : « 2051 | Finale | … » (sans phase : finale, pour les
+//    compétitions à match unique comme une supercoupe). Titres comptés par club.
+//  - campagne sans match : « Pas encore de match joué » (aussi un bloc vide)
 //  - attributs : competition, couleur, club, saison, titre, verdict, ordre
 
 import { apiInitializer } from "discourse/lib/api";
@@ -286,51 +291,12 @@ function animerQuandVisible(racine) {
   obs.observe(racine);
 }
 
-export function rendreCampagne(bloc) {
-  if (bloc.dataset.fmsCampagne === "ok") {
-    return;
-  }
-  const d = bloc.dataset;
-  let club = null;
-  let logoComp = null;
-  const intro = [];
-  const matchs = [];
-  lireLignes(bloc).forEach((champs) => {
-    if (champs.length >= 3) {
-      const m = lireMatch(champs, club);
-      if (m) {
-        matchs.push(m);
-      }
-      return;
-    }
-    if (champs.length > 1) {
-      return;
-    }
-    const c = champs[0];
-    if (!c.texte && c.photo) {
-      logoComp ||= c.photo.nodeName === "IMG" ? c.photo : c.photo.querySelector("img");
-      return;
-    }
-    const imgs = emojis(c.noeuds);
-    if (!c.texte && imgs.length && !matchs.length) {
-      club ||= imgs[0];
-      if (imgs[1]) {
-        logoComp ||= imgs[1];
-      }
-      return;
-    }
-    if (c.texte && !matchs.length) {
-      intro.push(c.noeuds);
-    }
-  });
-  matchs.forEach((m) => (m.nous ||= club));
-  if (!matchs.length) {
-    return;
-  }
-  bloc.dataset.fmsCampagne = "ok";
+const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
+const estPhaseConnue = (t) => !!t && !lirePhase(t).cle.startsWith("autre");
+const cleImg = (i) => i?.getAttribute("title") || i?.getAttribute("src") || "";
 
-  // confrontations : deux matchs consécutifs d'une même phase à élimination
-  // contre le même adversaire = aller-retour
+// confrontations (aller-retour regroupés), phases rangées, verdict
+function analyser(matchs, ordreEcrit) {
   const confs = [];
   matchs.forEach((m) => {
     const p = confs.at(-1);
@@ -340,8 +306,6 @@ export function rendreCampagne(bloc) {
       confs.push({ phase: m.phase, phaseTexte: m.phaseTexte, cleAdv: m.cleAdv, matchs: [m] });
     }
   });
-
-  // phases, rangées dans l'ordre de la compétition
   const phases = [];
   confs.forEach((c) => {
     let p = phases.find((x) => x.cle === c.phase.cle);
@@ -351,94 +315,13 @@ export function rendreCampagne(bloc) {
     }
     p.confs.push(c);
   });
-  if (sansAccent(d.ordre || "") !== "ecrit") {
+  if (!ordreEcrit) {
     phases.sort((a, b) => a.rang - b.rang);
   }
+  return { confs, phases, verdict: matchs.length ? verdictAuto(confs) : { texte: "À venir", type: "" } };
+}
 
-  // bilan
-  const manches = matchs.flatMap((m) => m.score.manches);
-  const bilan = { j: manches.length, v: 0, n: 0, d: 0, bp: 0, bc: 0 };
-  manches.forEach((m) => {
-    bilan[resultat(m)]++;
-    bilan.bp += m.pour;
-    bilan.bc += m.contre;
-  });
-  const verdict = d.verdict ? { texte: d.verdict, type: /vainqueur|champion|sacre/i.test(d.verdict) ? "or" : "" } : verdictAuto(confs);
-
-  const racine = creer("div", "fms-campagne fms-visuel");
-  if (d.couleur && /^#?[0-9a-f]{3,8}$/i.test(d.couleur.trim())) {
-    racine.style.setProperty("--cp", d.couleur.trim().replace(/^(?!#)/, "#"));
-  }
-  if (verdict?.type === "or") {
-    racine.classList.add("--sacre");
-  }
-
-  // --- en-tête
-  const tete = creer("div", "fms-campagne__tete");
-  const visuel = creer("div", "fms-campagne__logo");
-  const trophee = !logoComp && d.competition ? imageTrophee(d.competition, settings.theme_uploads) : null;
-  if (logoComp) {
-    visuel.appendChild(nettoyerImg(logoComp));
-  } else if (trophee) {
-    const img = document.createElement("img");
-    img.src = trophee;
-    img.alt = d.competition;
-    visuel.appendChild(img);
-    visuel.classList.add("--trophee");
-  }
-  if (visuel.childNodes.length) {
-    tete.appendChild(visuel);
-  }
-  const textes = creer("div", "fms-campagne__textes");
-  textes.appendChild(creer("div", "fms-campagne__surtitre", [d.titre || "Campagne", d.saison].filter(Boolean).join(" · ")));
-  textes.appendChild(creer("div", "fms-campagne__comp", d.competition || "Compétition"));
-  if (club || d.club) {
-    const c = creer("div", "fms-campagne__club");
-    if (club) {
-      c.appendChild(nettoyerImg(club.cloneNode(true)));
-    }
-    if (d.club) {
-      c.appendChild(creer("span", "", d.club));
-    }
-    textes.appendChild(c);
-  }
-  tete.appendChild(textes);
-  if (verdict) {
-    tete.appendChild(creer("div", `fms-campagne__verdict${verdict.type ? ` --${verdict.type}` : ""}`, verdict.texte));
-  }
-  racine.appendChild(tete);
-
-  // --- bilan
-  const bande = creer("div", "fms-campagne__bilan");
-  [
-    [bilan.j, "matchs", ""],
-    [bilan.v, "victoires", "--v"],
-    [bilan.n, "nuls", "--n"],
-    [bilan.d, "défaites", "--d"],
-    [bilan.bp, "buts marqués", ""],
-    [bilan.bc, "buts encaissés", ""],
-  ].forEach(([x, lab, k]) => {
-    const c = creer("div", `fms-campagne__stat ${k}`);
-    c.appendChild(creer("b", "", String(x)));
-    c.appendChild(creer("span", "", lab));
-    bande.appendChild(c);
-  });
-  racine.appendChild(bande);
-
-  if (intro.length) {
-    const c = creer("div", "fms-campagne__intro");
-    intro.forEach((noeuds, i) => {
-      if (i) {
-        c.appendChild(document.createElement("br"));
-      }
-      noeuds.forEach((x) => c.appendChild(x));
-    });
-    racine.appendChild(c);
-  }
-
-  // --- phases et matchs
-  const corps = creer("div", "fms-campagne__phases");
-  let i = 0;
+function rendrePhases(phases, conteneur, compteur) {
   phases.forEach((p) => {
     const sec = creer("section", `fms-campagne__phase${p.cle === "finale" ? " --finale" : ""}`);
     const nom = p.cle === "groupes" ? p.texte : NOMS_PHASES[p.cle] || p.texte;
@@ -448,7 +331,7 @@ export function rendreCampagne(bloc) {
       const toutes = conf.matchs.flatMap((m) => m.score.manches);
       const iss = p.cle === "groupes" ? "" : issue(conf);
       const carte = creer("div", "fms-campagne__match");
-      carte.style.setProperty("--i", i++);
+      carte.style.setProperty("--i", compteur.i++);
       if (iss) {
         carte.classList.add(iss === "q" ? "--q" : "--e");
       } else if (toutes.length === 1) {
@@ -468,7 +351,7 @@ export function rendreCampagne(bloc) {
       [m0.drapeau, m0.adv].forEach((img, k) => {
         if (img) {
           const x = creer("span", k ? "--adv" : "--drapeau");
-          x.appendChild(nettoyerImg(img));
+          x.appendChild(nettoyerImg(img.cloneNode(true)));
           logos.appendChild(x);
         }
       });
@@ -488,33 +371,268 @@ export function rendreCampagne(bloc) {
       const sc = creer("div", "fms-campagne__score");
       if (toutes.length > 1) {
         const tot = toutes.reduce((a, m) => ({ pour: a.pour + m.pour, contre: a.contre + m.contre }), { pour: 0, contre: 0 });
-        const res = iss === "q" ? "v" : iss === "e" ? "d" : resultat(tot);
-        sc.classList.add(`--${res}`);
+        sc.classList.add(`--${iss === "q" ? "v" : iss === "e" ? "d" : resultat(tot)}`);
         sc.appendChild(creer("b", "", `${tot.pour} - ${tot.contre}`));
         const det = creer("div", "fms-campagne__manches");
         toutes.forEach((m, k) => det.appendChild(creer("span", `--${resultat(m)}`, `${k ? "R" : "A"} ${m.pour}-${m.contre}`)));
         sc.appendChild(det);
       } else {
         const m = toutes[0];
-        const res = m.tab && iss ? (iss === "q" ? "v" : "d") : resultat(m);
-        sc.classList.add(`--${res}`);
+        sc.classList.add(`--${m.tab && iss ? (iss === "q" ? "v" : "d") : resultat(m)}`);
         sc.appendChild(creer("b", "", `${m.pour} - ${m.contre}`));
       }
       const tab = toutes.map((m) => m.tab).filter(Boolean).at(-1);
-      const ap = toutes.some((m) => m.ap);
-      if (tab || ap) {
+      if (tab || toutes.some((m) => m.ap)) {
         sc.appendChild(creer("small", "", tab ? `tab ${tab.pour}-${tab.contre}` : "a.p."));
       }
       carte.appendChild(sc);
 
+      // case d'issue toujours présente : les scores restent alignés à droite
+      const fin = creer("div", "fms-campagne__issue");
       if (iss && p.cle !== "finale") {
-        carte.appendChild(creer("div", `fms-campagne__issue --${iss}`, iss === "q" ? "Qualifié" : "Éliminé"));
+        fin.classList.add(`--${iss}`);
+        fin.textContent = iss === "q" ? "Qualifié" : "Éliminé";
       } else if (p.cle === "finale" && iss) {
-        carte.appendChild(creer("div", `fms-campagne__issue --${iss === "q" ? "or" : "e"}`, iss === "q" ? "Vainqueur" : "Finaliste"));
+        fin.classList.add(iss === "q" ? "--or" : "--e");
+        fin.textContent = iss === "q" ? "Vainqueur" : "Finaliste";
+      } else {
+        fin.classList.add("--vide");
       }
+      carte.appendChild(fin);
       sec.appendChild(carte);
     });
-    corps.appendChild(sec);
+    conteneur.appendChild(sec);
+  });
+}
+
+function logoClub(img, nom) {
+  const c = creer("span", "fms-campagne__club");
+  if (img) {
+    c.appendChild(nettoyerImg(img.cloneNode(true)));
+  }
+  if (nom) {
+    c.appendChild(creer("span", "", nom));
+  }
+  return c;
+}
+
+export function rendreCampagne(bloc) {
+  if (bloc.dataset.fmsCampagne === "ok") {
+    return;
+  }
+  const d = bloc.dataset;
+  let club = null;
+  let logoComp = null;
+  const intro = [];
+  const campagnes = [];
+  let courante = null;
+  const nouvelle = (saison, img, nom) => {
+    const prec = courante;
+    courante = {
+      saison,
+      club: img || prec?.club || null,
+      nomClub: nom || (img ? "" : prec?.nomClub || ""),
+      matchs: [],
+    };
+    campagnes.push(courante);
+    return courante;
+  };
+
+  lireLignes(bloc).forEach((champs) => {
+    const premier = champs[0].texte;
+    // ligne qui commence par une saison : nouvelle campagne (« 2051 | :vianense: Vianense »)
+    // ou match d'une campagne (« 2051 | Finale | … » ; sans phase : finale)
+    if (SAISON.test(premier)) {
+      const avecScore = champs.some((c, k) => k > 0 && /^\s*\d+\s*[-–:]\s*\d+/.test(c.texte));
+      if (!avecScore) {
+        const reste = champs.slice(1);
+        const img = reste.flatMap((c) => emojis(c.noeuds))[0] || null;
+        const nom = reste.map((c) => c.texte).filter(Boolean).join(" ");
+        nouvelle(premier, img, nom);
+        return;
+      }
+      if (!courante || courante.saison !== premier) {
+        nouvelle(premier, null, "");
+      }
+      const rest = champs.slice(1);
+      const phaseChamp = estPhaseConnue(rest[0]?.texte) && !emojis(rest[0].noeuds).length ? rest.shift() : { texte: "Finale", noeuds: [] };
+      const m = lireMatch([phaseChamp, ...rest], courante.club || club);
+      if (m) {
+        courante.matchs.push(m);
+      }
+      return;
+    }
+    if (champs.length >= 3) {
+      const m = lireMatch(champs, courante?.club || club);
+      if (m) {
+        (courante || nouvelle(d.saison || "", null, "")).matchs.push(m);
+      }
+      return;
+    }
+    if (champs.length > 1) {
+      return;
+    }
+    const c = champs[0];
+    if (!c.texte && c.photo) {
+      logoComp ||= c.photo.nodeName === "IMG" ? c.photo : c.photo.querySelector("img");
+      return;
+    }
+    const imgs = emojis(c.noeuds);
+    if (!c.texte && imgs.length && !campagnes.length) {
+      club ||= imgs[0];
+      if (imgs[1]) {
+        logoComp ||= imgs[1];
+      }
+      return;
+    }
+    if (c.texte && !campagnes.length) {
+      intro.push(c.noeuds);
+    }
+  });
+  if (!campagnes.length) {
+    if (!d.competition) {
+      return;
+    }
+    nouvelle(d.saison || "", null, ""); // compétition pas encore commencée
+  }
+  campagnes.forEach((cp) => {
+    cp.club ||= club;
+    cp.nomClub ||= cp.club === club ? d.club || "" : "";
+    cp.matchs.forEach((m) => (m.nous ||= cp.club));
+    Object.assign(cp, analyser(cp.matchs, sansAccent(d.ordre || "") === "ecrit"));
+  });
+  bloc.dataset.fmsCampagne = "ok";
+  const plusieurs = campagnes.length > 1;
+  const tousMatchs = campagnes.flatMap((c) => c.matchs);
+
+  // bilan
+  const manches = tousMatchs.flatMap((m) => m.score.manches);
+  const bilan = { j: manches.length, v: 0, n: 0, d: 0, bp: 0, bc: 0 };
+  manches.forEach((m) => {
+    bilan[resultat(m)]++;
+    bilan.bp += m.pour;
+    bilan.bc += m.contre;
+  });
+
+  // titres par club (plusieurs campagnes)
+  const titres = new Map();
+  campagnes.forEach((cp) => {
+    if (cp.verdict.type === "or") {
+      const k = cleImg(cp.club) || cp.nomClub;
+      const t = titres.get(k) || { club: cp.club, nom: cp.nomClub, n: 0, saisons: [] };
+      t.n++;
+      t.saisons.push(cp.saison);
+      titres.set(k, t);
+    }
+  });
+  const nbTitres = [...titres.values()].reduce((a, t) => a + t.n, 0);
+  const verdict = d.verdict
+    ? { texte: d.verdict, type: /vainqueur|champion|sacre|titre/i.test(d.verdict) ? "or" : "" }
+    : plusieurs
+      ? nbTitres
+        ? { texte: `${nbTitres} titre${nbTitres > 1 ? "s" : ""}`, type: "or" }
+        : { texte: `${campagnes.length} campagnes`, type: "" }
+      : campagnes[0].verdict;
+
+  const racine = creer("div", `fms-campagne fms-visuel${plusieurs ? " --plusieurs" : ""}`);
+  if (d.couleur && /^#?[0-9a-f]{3,8}$/i.test(d.couleur.trim())) {
+    racine.style.setProperty("--cp", d.couleur.trim().replace(/^(?!#)/, "#"));
+  }
+
+  // --- en-tête
+  const tete = creer("div", "fms-campagne__tete");
+  const visuel = creer("div", "fms-campagne__logo");
+  const trophee = !logoComp && d.competition ? imageTrophee(d.competition, settings.theme_uploads) : null;
+  if (logoComp) {
+    visuel.appendChild(nettoyerImg(logoComp));
+  } else if (trophee) {
+    const img = document.createElement("img");
+    img.src = trophee;
+    img.alt = d.competition;
+    visuel.appendChild(img);
+    visuel.classList.add("--trophee");
+  }
+  if (visuel.childNodes.length) {
+    tete.appendChild(visuel);
+  }
+  const textes = creer("div", "fms-campagne__textes");
+  const saisonTete = plusieurs ? `${campagnes[0].saison} → ${campagnes.at(-1).saison}` : campagnes[0].saison || d.saison;
+  textes.appendChild(creer("div", "fms-campagne__surtitre", [d.titre || (plusieurs ? "Campagnes" : "Campagne"), saisonTete].filter(Boolean).join(" · ")));
+  textes.appendChild(creer("div", "fms-campagne__comp", d.competition || "Compétition"));
+  if (plusieurs && titres.size) {
+    // le club contrôlé mis en avant : ses titres, club par club
+    const pal = creer("div", "fms-campagne__palmares");
+    titres.forEach((t) => {
+      const x = logoClub(t.club, t.nom);
+      x.classList.add("--titres");
+      x.title = t.saisons.join(", ");
+      x.appendChild(creer("b", "", `× ${t.n}`));
+      pal.appendChild(x);
+    });
+    textes.appendChild(pal);
+  } else if (!plusieurs && (campagnes[0].club || campagnes[0].nomClub)) {
+    textes.appendChild(logoClub(campagnes[0].club, campagnes[0].nomClub));
+  }
+  tete.appendChild(textes);
+  if (verdict) {
+    tete.appendChild(creer("div", `fms-campagne__verdict${verdict.type ? ` --${verdict.type}` : ""}`, verdict.texte));
+  }
+  racine.appendChild(tete);
+
+  // --- bilan
+  if (bilan.j) {
+    const bande = creer("div", "fms-campagne__bilan");
+    [
+      [bilan.j, "matchs", ""],
+      [bilan.v, "victoires", "--v"],
+      [bilan.n, "nuls", "--n"],
+      [bilan.d, "défaites", "--d"],
+      [bilan.bp, "buts marqués", ""],
+      [bilan.bc, "buts encaissés", ""],
+    ].forEach(([x, lab, k]) => {
+      const c = creer("div", `fms-campagne__stat ${k}`);
+      c.appendChild(creer("b", "", String(x)));
+      c.appendChild(creer("span", "", lab));
+      bande.appendChild(c);
+    });
+    racine.appendChild(bande);
+  }
+
+  if (intro.length) {
+    const c = creer("div", "fms-campagne__intro");
+    intro.forEach((noeuds, k) => {
+      if (k) {
+        c.appendChild(document.createElement("br"));
+      }
+      noeuds.forEach((x) => c.appendChild(x));
+    });
+    racine.appendChild(c);
+  }
+
+  // --- campagnes
+  const corps = creer("div", "fms-campagne__phases");
+  const compteur = { i: 0 };
+  campagnes.forEach((cp) => {
+    let cible = corps;
+    if (plusieurs) {
+      const bc = creer("section", `fms-campagne__camp${cp.verdict.type === "or" ? " --sacre" : ""}`);
+      // match unique (supercoupe…) : l'étiquette « Finale » ferait doublon
+      if (cp.phases.length === 1 && cp.phases[0].cle === "finale" && cp.confs.length === 1) {
+        bc.classList.add("--seule-finale");
+      }
+      const ct = creer("div", "fms-campagne__camp-tete");
+      ct.appendChild(creer("b", "fms-campagne__camp-saison", cp.saison || "—"));
+      ct.appendChild(logoClub(cp.club, cp.nomClub));
+      ct.appendChild(creer("span", `fms-campagne__camp-verdict${cp.verdict.type ? ` --${cp.verdict.type}` : ""}`, cp.verdict.texte));
+      bc.appendChild(ct);
+      corps.appendChild(bc);
+      cible = bc;
+    }
+    if (!cp.matchs.length) {
+      cible.appendChild(creer("div", "fms-campagne__avenir", "Pas encore de match joué dans cette compétition."));
+      return;
+    }
+    rendrePhases(cp.phases, cible, compteur);
   });
   racine.appendChild(corps);
 
