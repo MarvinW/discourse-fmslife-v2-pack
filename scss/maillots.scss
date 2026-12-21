@@ -284,6 +284,153 @@
     z-index: 2;
   }
 
+  // --- cols
+  .fms-ml__col {
+    --col: var(--c2);
+    border-color: var(--col);
+  }
+
+  // col polo : encolure ronde et deux rabats en pointe, patte au milieu
+  .fms-ml__col.--polo {
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 62%;
+      width: 15cqw;
+      height: 11cqw;
+      background: var(--col);
+      box-shadow: 0 0.4cqw 0.8cqw rgba(0, 0, 0, 0.25);
+    }
+
+    &::before {
+      left: -0.5cqw;
+      clip-path: polygon(0 0, 100% 45%, 62% 100%);
+    }
+
+    &::after {
+      right: -0.5cqw;
+      clip-path: polygon(100% 0, 0 45%, 38% 100%);
+    }
+  }
+
+  // patte de boutonnage du polo, sous l'encolure
+  .fms-ml__plat:has(.fms-ml__col.--polo)::before {
+    background:
+      linear-gradient(90deg, transparent calc(50% - 0.7cqw), rgba(0, 0, 0, 0.18) calc(50% - 0.7cqw) calc(50% + 0.7cqw), transparent calc(50% + 0.7cqw)) 0 9cqw / 100% 9cqw no-repeat,
+      repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.045) 0 1.2cqw, transparent 1.2cqw 4cqw),
+      repeating-linear-gradient(-60deg, rgba(0, 0, 0, 0.05) 0 1.2cqw, transparent 1.2cqw 5cqw);
+  }
+
+  // équipementier lisible sur un chevron
+  .fms-ml__plat:has(.fms-ml__decor.--chevron) .fms-ml__marque {
+    text-shadow: 0 0 0.35em rgba(0, 0, 0, 0.75);
+  }
+
+  // col en V
+  .fms-ml__col.--v {
+    top: -1cqw;
+    width: 24cqw;
+    height: 15cqw;
+    border: 0;
+    border-radius: 0;
+    background: var(--col);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 2.6cqw 2.6cqw;
+      background: var(--fond-cadre);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+  }
+
+  // col montant (rond, plus haut, sans échancrure profonde)
+  .fms-ml__col.--montant {
+    top: -4cqw;
+    width: 28cqw;
+    height: 11cqw;
+  }
+
+  // --- décors superposés (chevron, côtés, vitrail, éclats, dégradé…)
+  .fms-ml__decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    // chevron de poitrine : bande en V, deux couleurs
+    &.--chevron::before,
+    &.--chevron::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &.--chevron::before {
+      background: var(--d1);
+      clip-path: polygon(0 11%, 50% 27%, 100% 11%, 100% 17%, 50% 33%, 0 17%);
+    }
+
+    &.--chevron::after {
+      background: var(--d2);
+      clip-path: polygon(0 17%, 50% 33%, 100% 17%, 100% 22%, 50% 38%, 0 22%);
+    }
+
+    // panneaux sur les côtés
+    &.--cotes {
+      background: linear-gradient(90deg, transparent 5%, var(--d1) 5% 11%, transparent 11% 89%, var(--d1) 89% 95%, transparent 95%);
+    }
+
+    // épaules et haut des manches
+    &.--epaules {
+      background: linear-gradient(180deg, var(--d1) 0 9%, transparent 9%);
+    }
+
+    // liserés fins sur les côtés
+    &.--liseres {
+      background: linear-gradient(90deg, transparent 8%, var(--d1) 8% 9.4%, transparent 9.4% 90.6%, var(--d1) 90.6% 92%, transparent 92%);
+    }
+
+    // vitrail : éclats géométriques sur le devant
+    &.--vitrail {
+      clip-path: inset(17% 9% 0 9% round 2cqw);
+      opacity: 0.55;
+      background:
+        linear-gradient(118deg, transparent 0 18%, var(--d1) 18% 27%, transparent 27% 41%, var(--d2) 41% 47%, transparent 47% 63%, var(--d1) 63% 71%, transparent 71%),
+        linear-gradient(62deg, transparent 0 12%, var(--d2) 12% 20%, transparent 20% 36%, var(--d1) 36% 44%, transparent 44% 58%, var(--d2) 58% 66%, transparent 66% 82%, var(--d1) 82% 90%, transparent 90%),
+        linear-gradient(170deg, transparent 0 30%, color-mix(in srgb, var(--d1) 60%, transparent) 30% 38%, transparent 38% 64%, color-mix(in srgb, var(--d2) 60%, transparent) 64% 72%, transparent 72%),
+        linear-gradient(10deg, transparent 0 22%, color-mix(in srgb, var(--d2) 50%, transparent) 22% 30%, transparent 30% 55%, color-mix(in srgb, var(--d1) 50%, transparent) 55% 61%, transparent 61%);
+    }
+
+    // éclats : traînées diagonales et semis de points
+    &.--eclats {
+      background:
+        linear-gradient(115deg, transparent 0 8%, color-mix(in srgb, var(--d1) 70%, transparent) 8% 20%, transparent 20% 58%, color-mix(in srgb, var(--d1) 60%, transparent) 58% 68%, transparent 68%),
+        radial-gradient(circle, color-mix(in srgb, var(--d2) 75%, transparent) 0.7cqw, transparent 0.9cqw) 0 0 / 3.4cqw 3.4cqw;
+      -webkit-mask: linear-gradient(115deg, #000 0 30%, transparent 40% 50%, #000 62% 80%, transparent 92%);
+      mask: linear-gradient(115deg, #000 0 30%, transparent 40% 50%, #000 62% 80%, transparent 92%);
+    }
+
+    // dégradé vers le bas
+    &.--degrade {
+      background: linear-gradient(180deg, transparent 30%, var(--d1));
+    }
+  }
+
+  // sponsor mot + symbole (emoji envoyé)
+  .fms-ml__sponsor.--mixte {
+    top: 36%;
+    gap: 1.4cqw;
+
+    img {
+      width: auto !important;
+      height: 15cqw !important;
+      max-width: 40cqw;
+      object-fit: contain;
+    }
+  }
+
   // équipementier à gauche, blason à droite
   .fms-ml__poitrine {
     position: absolute;
