@@ -295,9 +295,7 @@
     "kit_bwin": "assets/kits/bwin.png",
     "kit_tim": "assets/kits/tim.png",
     "kit_pirelli": "assets/kits/pirelli.png",
-    "grootfm27_banniere": "assets/grootfm27_banniere.webp",
-    "grootfm27_neon_off": "assets/grootfm27_neon_off.webp",
-    "grootfm27_neon_on": "assets/grootfm27_neon_on.webp"
+    "grootfm27_banniere": "assets/grootfm27_banniere.webp"
   },
   "color_schemes": {},
   "modifiers": {}

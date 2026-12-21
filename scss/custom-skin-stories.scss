@@ -9227,21 +9227,9 @@
     }
 
   // ---- Récit FM27 « Dans l'ombre » (LOSC) : étiquettes fm27 + grootstory + jelly_groot
-  // En-tête sobre (la bannière sert dans les bandeaux de chapitre) ;
-  // fond néon fleur de lys en deux couches fixes : néons éteints assombris
-  // (::before) et allumés (::after), visibles seulement sur les bords grâce à un
-  // masque ; seule l'opacité est animée (léger pour le navigateur).
-  @keyframes groot-fm27-neon {
-    0%   { opacity: 0.3; }
-    30%  { opacity: 0.55; }
-    31%  { opacity: 0.25; }
-    32%  { opacity: 0.55; }
-    33.5% { opacity: 0.3; }
-    35%  { opacity: 0.55; }
-    65%  { opacity: 0.42; }
-    100% { opacity: 0.3; }
-  }
-
+  // En-tête sobre (la bannière sert dans les bandeaux de chapitre) ; sur les
+  // côtés, deux panneaux fixes de lignes de néon parcourues par des impulsions,
+  // avec le dogue, la fleur de lys et LOSC en filigrane (tracés : fm27-neon.scss).
   .tag-fm27.tag-grootstory.tag-jelly_groot {
     // rouge LOSC à la place de la couleur d'accent du thème (le parme de
     // Lavender) : icônes, liens, gras et italique, frise, onglets actifs
@@ -9292,32 +9280,46 @@
       &::after {
         content: "";
         position: fixed;
-        inset: 0;
+        top: 0;
+        bottom: 0;
+        width: 400px;
         z-index: -1;
         pointer-events: none;
-        background-repeat: repeat;
-        background-position: 50% 0;
-        background-size: 360px;
+        background-repeat: repeat-y;
+        background-size: 400px 1200px;
       }
 
       &::before {
-        background-image: linear-gradient(rgba(6, 8, 11, 0.8), rgba(6, 8, 11, 0.8)), url($grootfm27_neon_off);
-        background-size: auto, 360px;
+        left: 0;
+        background-image: url($groot-fm27-motifs-gauche), url($groot-fm27-course-gauche), url($groot-fm27-lignes-gauche);
+        -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent);
+        mask-image: linear-gradient(90deg, #000 45%, transparent);
       }
 
       &::after {
-        background-image: url($grootfm27_neon_on);
-        opacity: 0.4;
-        -webkit-mask-image: linear-gradient(90deg, #000 0, #000 6%, transparent 26%, transparent 74%, #000 94%, #000 100%);
-        mask-image: linear-gradient(90deg, #000 0, #000 6%, transparent 26%, transparent 74%, #000 94%, #000 100%);
-        animation: groot-fm27-neon 9s ease-in-out infinite;
-        will-change: opacity;
+        right: 0;
+        background-image: url($groot-fm27-motifs-droite), url($groot-fm27-course-droite), url($groot-fm27-lignes-droite);
+        -webkit-mask-image: linear-gradient(270deg, #000 45%, transparent);
+        mask-image: linear-gradient(270deg, #000 45%, transparent);
       }
     }
 
+    // sans les impulsions pour qui réduit les animations
     @media (prefers-reduced-motion: reduce) {
+      .ember-application::before {
+        background-image: url($groot-fm27-motifs-gauche), url($groot-fm27-lignes-gauche);
+      }
+
       .ember-application::after {
-        animation: none;
+        background-image: url($groot-fm27-motifs-droite), url($groot-fm27-lignes-droite);
+      }
+    }
+
+    // pas de marge sur les petits écrans : pas de néon derrière le texte
+    @media (max-width: 900px) {
+      .ember-application::before,
+      .ember-application::after {
+        display: none;
       }
     }
 
