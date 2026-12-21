@@ -9323,6 +9323,22 @@
       }
     }
 
+    // éditeur de réponse replié : sans sa bordure, qui formait un trait en bas
+    #reply-control.closed {
+      border-width: 0 !important;
+      box-shadow: none;
+    }
+
+    // temps de chargement (visible des admins) : lisible, au lieu de rouge sur rouge
+    .profiler-results .profiler-button {
+      background: #14171b !important;
+
+      &,
+      * {
+        color: #fff !important;
+      }
+    }
+
     // zone de lecture : fond sombre uni, le néon reste sur les côtés
     .topic-area {
       background: rgba(10, 11, 13, 0.93);
