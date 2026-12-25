@@ -19,6 +19,10 @@ export default apiInitializer((api) => {
   }
 
   api.onToolbarCreate((toolbar) => {
+    // aucun module révélé (réglage boutons_reveles) : pas de bouton
+    if (!MODULES_STORY.length) {
+      return;
+    }
     toolbar.addButton({
       id: "fms_story",
       group: "extras",

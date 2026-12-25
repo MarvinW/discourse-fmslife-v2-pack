@@ -254,6 +254,12 @@ police_flocage:
   default: ""
   description: "Joueur de la saison : adresse d'un autre fichier de police (.ttf, .woff2) pour le flocage du dos de maillot. Vide : la police « La Liga 23 - 24 » fournie avec le thème."
 
+boutons_reveles:
+  type: list
+  list_type: simple
+  default: ""
+  description: "Modules visibles dans l'éditeur, à ajouter au fur et à mesure des annonces : le nom de la balise (score, compo, mercato, blessure…), un par ligne. « tous » les affiche tous. Vide : aucun bouton dans l'éditeur. Les blocs déjà écrits s'affichent dans tous les cas."
+
 menu_story:
   type: bool
   default: true

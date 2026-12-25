@@ -59,6 +59,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_rumeurs` | `scss/rumeurs.scss`, `javascripts/discourse/api-initializers/fms-rumeurs.js`, `locales/` | candidats et pourcentage de crédibilité (classement, fiches, statuts) à partir de la balise `[wrap=rumeurs]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_preparation` | `scss/preparation.scss`, `javascripts/discourse/api-initializers/fms-preparation.js`, `locales/` | programme d'avant-saison (reprise, stage, matchs amicaux, bilan) à partir de la balise `[wrap=preparation]`, et bouton dans l'éditeur | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
+| `boutons_reveles` | `javascripts/discourse/lib/fms-story.js` | modules qui ont un bouton dans l'éditeur, par nom de balise (`score`, `compo`, `blessure`…) ; `tous` pour tous, vide (par défaut) pour aucun. N'agit pas sur l'affichage des blocs | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.
