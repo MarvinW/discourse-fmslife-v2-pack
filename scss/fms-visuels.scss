@@ -33,6 +33,14 @@
     // rose : bien distinct de l'or du titre et de l'orange de la Ligue Europa
     .--zone-barrage { --zone: #e83e8c; }
     .--zone-relegation { --zone: var(--grootRed2, #ea1818); }
+    // phases : phase de championnat des coupes, poules, play-offs
+    .--zone-huitiemes,
+    .--zone-qualifie { --zone: #22c55e; }
+    .--zone-barrages-ko { --zone: #facc15; }
+    .--zone-elimine { --zone: var(--grootRed2, #ea1818); }
+    .--zone-po-titre { --zone: var(--grootOr, #e5ba41); }
+    .--zone-po-europe { --zone: #38bdf8; }
+    .--zone-po-maintien { --zone: #e83e8c; }
   }
 
   // couleurs par défaut : celles du thème

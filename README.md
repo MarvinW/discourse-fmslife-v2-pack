@@ -123,6 +123,10 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 
 - Une ligne par équipe, dans l'ordre : `logo nom | J G N P Bm Be`. Différence de buts et points (3/1/0) calculés ; un 7e nombre remplace les points (pénalité…).
 - `*` devant le nom, ou nom en gras (`**Vianense**`) : équipe du joueur, surlignée (couleur du thème ou du jelly). Survol d'une ligne : teinte de la couleur d'accent.
+- **Coupes d'Europe** : `championnat=ldc`, `le` ou `lec` colore la phase de championnat : 1-8 qualifiés en 1/8, 9-24 barrages, 25-36 éliminés.
+- **Plusieurs tableaux dans un bloc** : une ligne sans statistiques (`Play-offs titre`, `Groupe A`) ouvre un groupe. On peut lui donner ses zones et son premier rang : `Play-offs Europe | debut=7 | 7:lec`. Le rang continue d'un groupe à l'autre, mais repart à 1 pour `Groupe…`, `Poule…`, `Conférence…`.
+- **Zones de phase** pour `zones=` : `huitiemes` (Qualifié en 1/8), `qualifie`, `barrages-ko` (Barrages), `elimine`, `po-titre`, `po-europe`, `po-maintien`. Exemple de saison régulière avant play-offs : `zones="1-6:po-titre, 7-12:po-europe, 13-16:po-maintien"`.
+- Points divisés avant les play-offs : donnez le total en 7e nombre.
 - `championnat=` colore seul les places : titre, Ligue des champions, Ligue Europa, Ligue Conférence, Copa Libertadores, Copa Sudamericana, montée, barrages d'accession, barrage de relégation, relégation, avec une légende. 56 championnats couverts nativement (formats 2025-2026, phase régulière ; approximatif pour les ligues à play-offs). Majuscules, accents et espaces ignorés (`Liga Portugal` = `ligaportugal`). Liste `CHAMPIONNATS` et `ALIAS` dans `fms-classement.js` :
 
 | Pays | 1re division (code) | Divisions inférieures (code) | Autres noms acceptés |

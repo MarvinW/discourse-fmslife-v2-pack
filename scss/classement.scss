@@ -39,6 +39,33 @@
     font-size: 0.9em;
   }
 
+  // titre d'un groupe (play-offs, poule…), à la couleur de sa phase
+  .fms-classement__groupe {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: fit-content;
+    margin: 0.2em 0 0.4em;
+    padding: 0.15em 0.7em;
+    border-left: 0.25em solid var(--zone, var(--fv-accent));
+    border-radius: 0.35em;
+    background: color-mix(in srgb, var(--zone, var(--fv-accent)) 18%, var(--secondary));
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.9em;
+
+    .fms-classement__tableau + & {
+      margin-top: 1em;
+    }
+
+    img,
+    img.emoji {
+      width: 1.3em !important;
+      height: 1.3em !important;
+      object-fit: contain;
+    }
+  }
+
   .fms-classement__tableau {
     display: flex;
     flex-direction: column;
@@ -75,8 +102,13 @@
       border-color: transparent;
       border-left-color: transparent;
       color: var(--primary-medium);
-      font-size: 0.8em;
       font-weight: 700;
+
+      // taille réduite sur le texte seulement : les colonnes (en em) restent
+      // alignées avec celles des équipes
+      > span {
+        font-size: 0.8em;
+      }
     }
 
     // équipe du joueur (« * » ou nom en gras) : surlignée comme au survol,
