@@ -31,7 +31,10 @@
 //
 //   poste | club | nom | âge | valeur | sélections | buts | niveau | potentiel
 //  - club : écusson en émoji, nom, ou les deux ; le nom passe sous le joueur
-//  - avec 8 champs, il n'y a pas de valeur ; sélections et buts vides : « – »
+//  - valeur et potentiel facultatifs : on les retire de la ligne avec leur « | ».
+//    Un nombre seul après l'âge (« 32 ») est lu comme les sélections. Sans aucun
+//    potentiel dans le groupe, la colonne disparaît
+//  - sélections et buts vides : « – »
 //  - PRO disparaît, !u21… reste affiché après le nom, !forme est sans effet
 //  - !binational : cartouche avant l'âge ; un drapeau dans le même champ montre
 //    l'autre pays (« !binational :brazil: »)
@@ -334,8 +337,8 @@ function ligneJoueur(champs, selection) {
   const m = lireMarqueurs(champs);
   let poste, nat, nom, age, valeur, salaire, contrat, niveau, potentiel, sel, buts;
   if (selection) {
-    // 8 champs : pas de valeur
-    if (champs.length === 8) {
+    // ligne incomplète avec un nombre seul après l'âge : pas de valeur
+    if (champs.length < 9 && /^(\d+|[-–])$/.test(champs[4]?.texte || "")) {
       champs.splice(4, 0, null);
     }
     [poste, nat, nom, age, valeur, sel, buts, niveau, potentiel] = champs;
@@ -444,6 +447,7 @@ function ligneJoueur(champs, selection) {
     age: parseInt(age?.texte, 10),
     forme: m.forme,
     binational: selection && !!m.binational,
+    potentiel: lireEtoiles(potentiel?.texte) !== null,
     sel: nbSel,
     buts: nbButs,
   };
@@ -473,12 +477,14 @@ export function rendreEffectif(bloc) {
   const ages = [];
   let formes = 0;
   let binationaux = 0;
+  let potentiels = 0;
   let totalSel = 0;
   let totalButs = 0;
   lireLignes(bloc).forEach((champs) => {
     const joueur = ligneJoueur(champs, selection);
     const { row, age, forme, sel, buts } = joueur;
     binationaux += joueur.binational ? 1 : 0;
+    potentiels += joueur.potentiel ? 1 : 0;
     if (!isNaN(age)) {
       ages.push(age);
     }
@@ -487,6 +493,7 @@ export function rendreEffectif(bloc) {
     totalButs += buts || 0;
     liste.appendChild(row);
   });
+  racine.classList.toggle("--sans-potentiel", selection && !potentiels);
   // la colonne du cartouche n'existe que si elle sert
   liste.classList.toggle("--formes", formes > 0);
   racine.appendChild(liste);

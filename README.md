@@ -211,7 +211,7 @@ BU | :vianense: Vianense | S.Mata | 27 | 80 M€ | 104 | 61 | 5 | 5 | !franchise
 [/wrap]
 ```
 
-- Une ligne par joueur : `poste | club | nom | âge | valeur | sélections | buts | niveau | potentiel`. Sans la valeur (8 champs), elle n'est pas affichée.
+- Une ligne par joueur : `poste | club | nom | âge | valeur | sélections | buts | niveau | potentiel`. La **valeur** et le **potentiel** sont facultatifs : retirez-les de la ligne avec leur `|`. Si aucun joueur n'a de potentiel, la colonne disparaît.
 - **Club** : l'écusson en émoji, le nom, ou les deux ; le nom s'affiche sous le joueur.
 - Sélections ou buts laissés vides : « – ».
 - Mêmes marqueurs que l'effectif de club, sauf `!forme`, sans effet ici.

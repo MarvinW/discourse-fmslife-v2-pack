@@ -101,6 +101,14 @@
         "pos ico nat infos age sel buts niv pot";
     }
 
+    // sélection sans aucun potentiel : une colonne de moins
+    .--sans-potentiel & {
+      grid-template-columns: 3.4em 1.9em 3.3em minmax(0, 1fr) 2.2em 2.6em 2.6em 5.2em;
+      grid-template-areas:
+        "pos ico nat nom age sel buts niv"
+        "pos ico nat infos age sel buts niv";
+    }
+
     &.--entete {
       min-height: 0;
       padding-top: 0;
@@ -348,6 +356,10 @@
 
   .fms-effectif__pot {
     grid-area: pot;
+
+    .--sans-potentiel & {
+      display: none;
+    }
   }
 
   .fms-effectif__etoiles {
