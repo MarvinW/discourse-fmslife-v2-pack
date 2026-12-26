@@ -17,6 +17,10 @@
 //  - score : « 2-1 », « 2-1 a.p. », « 1-1 tab 4-3 », aller-retour « 2-1 / 1-1 »
 //    (ou deux lignes de la même phase contre le même adversaire) ; « qualifié »
 //    ou « éliminé » dans le score force l'issue
+//  - match à venir : « 1/4 | :es: :real: Real Madrid | à venir | 12 mars, 21h00 »
+//    (date et lieu libres, facultatifs ; « 1/2 | à venir » sans adversaire connu).
+//    Retour à jouer : « 2-1 / à venir » ou « 2-1 / 18 mars », ou deux lignes :
+//    pas d'issue tant qu'il n'est pas joué. Non compté dans le bilan
 //  - ligne d'emojis seuls avant les matchs : notre club, puis le logo de la
 //    compétition ; image seule : logo de la compétition (sinon la vraie coupe
 //    si la compétition est reconnue)
@@ -148,6 +152,21 @@ function lirePhase(t) {
 // --- score : « 2-1 », « 2-1 a.p. », « 1-1 tab 4-3 », « 2-1 / 1-1 »
 const RE_SCORE = /(\d+)\s*[-–:]\s*(\d+)/;
 
+// « à venir », « à venir 12 mars », « ? » à la place du score
+const RE_AVENIR = /^\s*(?:[àa] venir|[àa] jouer|\?+)(?=$|[\s:·,(–—-])\s*[:·,(–—-]?\s*/i;
+const estAvenir = (t) => RE_AVENIR.test(t || "");
+const dateAvenir = (t) => (t || "").replace(RE_AVENIR, "").replace(/^([^(]*)\)$/, "$1").trim();
+
+// match retour à jouer : « 2-1 / à venir », « 2-1 / 18 mars » (date, ou null)
+function lireRetour(t) {
+  const parts = (t || "").split(/\s*[\/;]\s*/);
+  const i = parts.findIndex((p, k) => k > 0 && p.trim() && !RE_SCORE.test(p));
+  if (i < 0 || (!estAvenir(parts[i]) && !/^\d/.test(parts[i]))) {
+    return null;
+  }
+  return dateAvenir(parts.slice(i).join("/"));
+}
+
 function lireScore(t) {
   const s = sansAccent(t);
   const force = /qualifi/.test(s) ? "q" : /elimin/.test(s) ? "e" : "";
@@ -176,11 +195,17 @@ const resultat = (m) => (m.pour > m.contre ? "v" : m.pour < m.contre ? "d" : "n"
 
 function lireMatch(champs, clubDefaut) {
   // le score : premier champ qui commence par « 2-1 »
-  const iScore = champs.findIndex((c, k) => k > 0 && /^\s*\d+\s*[-–:]\s*\d+/.test(c.texte));
+  let iScore = champs.findIndex((c, k) => k > 0 && /^\s*\d+\s*[-–:]\s*\d+/.test(c.texte));
+  const iAvenir = champs.findIndex((c, k) => k > 0 && estAvenir(c.texte));
+  const avenir = iAvenir > 0 && (iScore < 0 || iAvenir < iScore);
+  if (avenir) {
+    iScore = iAvenir;
+  }
   if (iScore < 0) {
     return null;
   }
-  const score = lireScore(champs[iScore].texte);
+  const texteScore = champs[iScore].texte;
+  const score = avenir ? { manches: [], force: "" } : lireScore(texteScore);
   if (!score) {
     return null;
   }
@@ -223,15 +248,24 @@ function lireMatch(champs, clubDefaut) {
     nom,
     cleAdv: sansAccent(nom) || adv?.getAttribute("title") || "",
     score,
+    avenir,
+    date: avenir ? dateAvenir(texteScore) : "",
+    retour: avenir ? null : lireRetour(texteScore),
     buteurs: buteurs.flatMap((c) => c.noeuds),
   };
 }
+
+// il reste un match à jouer dans la confrontation
+const enAttente = (conf) => conf.matchs.some((m) => m.avenir || m.retour !== null);
 
 // issue d'une confrontation (un match sec ou un aller-retour) : q / e / ""
 function issue(conf) {
   const forces = conf.matchs.map((m) => m.score.force).filter(Boolean);
   if (forces.length) {
     return forces.at(-1);
+  }
+  if (enAttente(conf)) {
+    return "";
   }
   const manches = conf.matchs.flatMap((m) => m.score.manches);
   const pour = manches.reduce((a, m) => a + m.pour, 0);
@@ -255,7 +289,11 @@ const NOMS_PHASES = {
   barrage: "Barrages",
 };
 
-function verdictAuto(confs) {
+function verdictAuto(toutes) {
+  // un tour reste à jouer : les tours suivants, déjà annoncés, ne comptent pas
+  const rangs = toutes.filter((c) => c.phase.ko && enAttente(c) && !issue(c)).map((c) => c.phase.rang);
+  const limite = Math.min(...rangs, Infinity);
+  const confs = toutes.filter((c) => c.phase.rang <= limite);
   const ko = confs.filter((c) => c.phase.ko);
   const finale = confs.find((c) => c.phase.cle === "finale");
   if (finale) {
@@ -271,6 +309,9 @@ function verdictAuto(confs) {
   const court = { demi: "en demi-finale", quart: "en quart de finale", huitieme: "en huitième de finale", seizieme: "en seizième de finale", barrage: "en barrages" }[derniere.phase.cle] || `en ${nom}`;
   if (i === "e") {
     return { texte: `Éliminé ${court}`, type: "rouge" };
+  }
+  if (enAttente(derniere) && !i) {
+    return { texte: court.charAt(0).toUpperCase() + court.slice(1), type: "vert" };
   }
   return { texte: i === "q" ? `Qualifié, prochain tour à venir` : `En course ${court}`, type: "vert" };
 }
@@ -299,12 +340,15 @@ const SAISON = /^(\d{2}\/\d{2}|\d{4}(\s*[\/–-]\s*\d{2,4})?)$/;
 const estPhaseConnue = (t) => !!t && !lirePhase(t).cle.startsWith("autre");
 const cleImg = (i) => i?.getAttribute("title") || i?.getAttribute("src") || "";
 
+// une ligne qui vaut un seul match, joué ou à venir
+const unMatch = (m) => m.avenir || (m.score.manches.length === 1 && m.retour === null);
+
 // confrontations (aller-retour regroupés), phases rangées, verdict
 function analyser(matchs, ordreEcrit) {
   const confs = [];
   matchs.forEach((m) => {
     const p = confs.at(-1);
-    if (p && m.phase.ko && p.phase.cle === m.phase.cle && p.cleAdv === m.cleAdv && p.matchs.length === 1 && p.matchs[0].score.manches.length === 1 && m.score.manches.length === 1) {
+    if (p && m.phase.ko && p.phase.cle === m.phase.cle && p.cleAdv === m.cleAdv && p.matchs.length === 1 && unMatch(p.matchs[0]) && unMatch(m) && (m.avenir || !p.matchs[0].avenir)) {
       p.matchs.push(m);
     } else {
       confs.push({ phase: m.phase, phaseTexte: m.phaseTexte, cleAdv: m.cleAdv, matchs: [m] });
@@ -334,10 +378,13 @@ function rendrePhases(phases, conteneur, compteur) {
       const m0 = conf.matchs[0];
       const toutes = conf.matchs.flatMap((m) => m.score.manches);
       const iss = p.cle === "groupes" ? "" : issue(conf);
+      const attente = !iss && enAttente(conf);
       const carte = creer("div", "fms-campagne__match");
       carte.style.setProperty("--i", compteur.i++);
       if (iss) {
         carte.classList.add(iss === "q" ? "--q" : "--e");
+      } else if (attente) {
+        carte.classList.add("--avenir");
       } else if (toutes.length === 1) {
         carte.classList.add(`--${resultat(toutes[0])}`);
       }
@@ -362,23 +409,52 @@ function rendrePhases(phases, conteneur, compteur) {
       carte.appendChild(logos);
 
       const info = creer("div", "fms-campagne__info");
-      info.appendChild(creer("div", "fms-campagne__adv", m0.nom || "Adversaire"));
-      conf.matchs.forEach((m) => {
+      info.appendChild(creer("div", "fms-campagne__adv", m0.nom || (m0.avenir ? "Adversaire à déterminer" : "Adversaire")));
+      const ligneDate = (texte, noeuds = []) => {
+        const l = creer("div", "fms-campagne__date", texte);
+        if (texte && noeuds.length) {
+          l.append(" · ");
+        }
+        l.append(...noeuds);
+        info.appendChild(l);
+      };
+      conf.matchs.forEach((m, k) => {
+        if (m.avenir) {
+          // aller-retour sur deux lignes : on précise lequel
+          const lequel = conf.matchs.length > 1 ? (k ? "Retour" : "Aller") : "";
+          const suite = m.buteurs.some((n) => (n.textContent || "").trim() || n.nodeName === "IMG") ? m.buteurs : [];
+          const texte = [lequel, m.date].filter(Boolean).join(" · ");
+          if (m.date || suite.length) {
+            ligneDate(texte, suite);
+          } else if (lequel) {
+            ligneDate(`${lequel} à venir`);
+          }
+          return;
+        }
         if (m.buteurs.some((n) => (n.textContent || "").trim() || n.nodeName === "IMG")) {
           const b = creer("div", "fms-campagne__buteurs");
           m.buteurs.forEach((n) => b.appendChild(n));
           info.appendChild(b);
         }
+        if (m.retour !== null) {
+          ligneDate(m.retour ? `Retour · ${m.retour}` : "Retour à venir");
+        }
       });
       carte.appendChild(info);
 
       const sc = creer("div", "fms-campagne__score");
-      if (toutes.length > 1) {
+      if (!toutes.length) {
+        sc.classList.add("--avenir");
+        sc.appendChild(creer("b", "", "À venir"));
+      } else if (toutes.length > 1 || attente) {
         const tot = toutes.reduce((a, m) => ({ pour: a.pour + m.pour, contre: a.contre + m.contre }), { pour: 0, contre: 0 });
         sc.classList.add(`--${iss === "q" ? "v" : iss === "e" ? "d" : resultat(tot)}`);
         sc.appendChild(creer("b", "", `${tot.pour} - ${tot.contre}`));
         const det = creer("div", "fms-campagne__manches");
         toutes.forEach((m, k) => det.appendChild(creer("span", `--${resultat(m)}`, `${k ? "R" : "A"} ${m.pour}-${m.contre}`)));
+        if (attente) {
+          det.appendChild(creer("span", "", "R ?"));
+        }
         sc.appendChild(det);
       } else {
         const m = toutes[0];
@@ -395,6 +471,9 @@ function rendrePhases(phases, conteneur, compteur) {
       if (iss && p.cle !== "finale") {
         fin.classList.add(`--${iss}`);
         fin.textContent = iss === "q" ? "Qualifié" : "Éliminé";
+      } else if (attente && toutes.length && p.cle !== "finale") {
+        fin.classList.add("--encours");
+        fin.textContent = "En course";
       } else {
         // finale : Vainqueur / Finaliste est déjà dans le verdict de la saison
         fin.classList.add("--vide");
@@ -446,10 +525,15 @@ export function rendreCampagne(bloc) {
     // ou match d'une campagne (« 2051 | Finale | … » ; sans phase : finale)
     if (SAISON.test(premier)) {
       const avecScore = champs.some((c, k) => k > 0 && /^\s*\d+\s*[-–:]\s*\d+/.test(c.texte));
-      if (!avecScore) {
+      // « 2028 | :vianense: Vianense | à venir » ouvre une saison ; avec une phase,
+      // deux emojis ou une saison déjà ouverte, c'est un match à venir
+      const matchAvenir =
+        champs.some((c, k) => k > 0 && estAvenir(c.texte)) &&
+        (courante?.saison === premier || estPhaseConnue(champs[1]?.texte) || champs.slice(1).flatMap((c) => emojis(c.noeuds)).length > 1);
+      if (!avecScore && !matchAvenir) {
         // « 2027 | :vianense: Vianense | Non qualifié » : saison sans participation
         const nq = champs.slice(1).filter((c) => NON_QUALIFIE.test(sansAccent(c.texte)));
-        const reste = champs.slice(1).filter((c) => !nq.includes(c));
+        const reste = champs.slice(1).filter((c) => !nq.includes(c) && !estAvenir(c.texte));
         const img = reste.flatMap((c) => emojis(c.noeuds))[0] || null;
         let nom = reste.map((c) => c.texte).filter(Boolean).join(" ");
         // aussi sans « | » : « 2027 | :vianense: Vianense Non qualifié »
@@ -471,7 +555,7 @@ export function rendreCampagne(bloc) {
       }
       return;
     }
-    if (champs.length >= 3) {
+    if (champs.length >= 3 || (champs.length === 2 && estAvenir(champs[1].texte))) {
       const m = lireMatch(champs, courante?.club || club);
       if (m) {
         (courante || nouvelle(d.saison || "", null, "")).matchs.push(m);

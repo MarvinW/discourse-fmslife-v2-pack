@@ -245,6 +245,15 @@
     &.--n { --res: var(--cp-n); }
     &.--e,
     &.--d { --res: var(--cp-d); }
+
+    // match à venir ou retour à jouer
+    &.--avenir {
+      --res: var(--cp);
+      border-style: dashed;
+      border-left-style: solid;
+      border-color: color-mix(in srgb, var(--cp) 60%, transparent);
+      border-left-color: var(--res);
+    }
   }
 
   .fms-campagne__logos {
@@ -298,6 +307,21 @@
     }
   }
 
+  // date et lieu d'un match à venir
+  .fms-campagne__date {
+    margin-top: 0.15em;
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--primary-high);
+
+    img.emoji {
+      width: 1.1em;
+      height: 1.1em;
+      vertical-align: -0.15em;
+    }
+  }
+
   .fms-campagne__score {
     --c: var(--cp-n);
     display: flex;
@@ -312,6 +336,18 @@
 
     &.--v { --c: var(--cp-v); }
     &.--d { --c: var(--cp-d); }
+
+    &.--avenir {
+      --c: var(--cp);
+      border-style: dashed;
+
+      b {
+        font-size: 0.78em;
+        line-height: 1.8;
+        text-transform: uppercase;
+        color: var(--primary);
+      }
+    }
 
     b {
       font-size: 1.2em;
@@ -364,6 +400,10 @@
       background: linear-gradient(135deg, #f8d66a, #c9961a);
       color: #2a1d00;
     }
+  }
+
+  .fms-campagne__issue.--encours {
+    background: color-mix(in srgb, var(--cp) 22%, transparent);
   }
 
   .fms-campagne__issue.--vide {
