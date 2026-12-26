@@ -20,6 +20,20 @@
 //    club » avant l'âge, à la couleur du thème ou du jelly) ; !u19, !u21, !u23 ou !reserve pour
 //    les jeunes / la réserve (sinon PRO)
 // Pied : nombre de joueurs, âge moyen et, s'il y en a, joueurs formés au club.
+// Le titre accepte des émojis (titre=":portugal: Portugal").
+//
+// Variante sélection nationale : club, sélections et buts à la place des
+// nationalités, du salaire et du contrat.
+//
+//   [wrap=effectif style="selection" titre=":portugal: Portugal · Euro 2044"]
+//   GB | :losc: LOSC | Diogo Costa | 24 | 45 M€ | 32 | 0 | 4 | 4.5 | !capitaine
+//   [/wrap]
+//
+//   poste | club | nom | âge | valeur | sélections | buts | niveau | potentiel
+//  - club : écusson en émoji, nom, ou les deux ; le nom passe sous le joueur
+//  - avec 8 champs, il n'y a pas de valeur ; sélections et buts vides : « – »
+//  - PRO disparaît, !u21… reste affiché après le nom, !forme est sans effet
+//  - pied : total des sélections et des buts à la place des formés au club
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -196,12 +210,21 @@ function etoiles(v, classe) {
   return el;
 }
 
-// Icônes dessinées au trait : Tabler Icons (licence MIT), « crown » et « diamond »
+// Icônes dessinées au trait : Tabler Icons (licence MIT), « crown », « diamond »,
+// « circle-letter-c » et « repeat »
 const TRACES = {
   couronne: ["M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4l4 -6"],
   diamant: [
     "M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5",
     "M10 12l-2 -2.2l.6 -1",
+  ],
+  capitaine: [
+    "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0",
+    "M14 10a2 2 0 1 0 -4 0v4a2 2 0 1 0 4 0",
+  ],
+  pret: [
+    "M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3",
+    "M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3",
   ],
 };
 function iconeTrait(nom, titre) {
@@ -219,9 +242,9 @@ const MARQUEURS = {
   franchise: { trait: "couronne", titre: "Franchise player" },
   pepite: { trait: "diamant", titre: "Jeune pépite" },
   "pépite": { trait: "diamant", titre: "Jeune pépite" },
-  capitaine: { lettre: "C", titre: "Capitaine" },
-  pret: { icone: "repeat", titre: "Prêté" },
-  "prêt": { icone: "repeat", titre: "Prêté" },
+  capitaine: { trait: "capitaine", titre: "Capitaine" },
+  pret: { trait: "pret", titre: "Prêté" },
+  "prêt": { trait: "pret", titre: "Prêté" },
 };
 const JEUNES = { u19: "U19", u21: "U21", u23: "U23", reserve: "RÉS", "réserve": "RÉS" };
 const FORME = /^form[ée]s?$/;
@@ -252,9 +275,21 @@ function lireMarqueurs(champs) {
   return trouves;
 }
 
-function ligneEntete() {
+function ligneEntete(selection) {
   const row = creer("div", "fms-effectif__ligne --entete");
-  [
+  const colonnes = selection
+    ? [
+        ["pos", "Poste"],
+        ["ico", ""],
+        ["nat", "Club"],
+        ["nom", "Joueur"],
+        ["age", "Âge"],
+        ["sel", "Sél."],
+        ["buts", "Buts"],
+        ["niv", "Niveau"],
+        ["pot", "Potentiel"],
+      ]
+    : [
     ["pos", "Poste"],
     ["ico", ""],
     ["cat", ""],
@@ -264,17 +299,34 @@ function ligneEntete() {
     ["age", "Âge"],
     ["niv", "Niveau"],
     ["pot", "Potentiel"],
-  ].forEach(([cl, t]) => row.appendChild(creer("span", `fms-effectif__${cl}`, t)));
+      ];
+  colonnes.forEach(([cl, t]) => row.appendChild(creer("span", `fms-effectif__${cl}`, t)));
   return row;
 }
 
-function ligneJoueur(champs) {
+// « 32 », « 32 sél. » → 32 ; null si ce n'est pas un nombre
+function nombre(champ) {
+  const v = parseInt(champ?.texte, 10);
+  return isNaN(v) ? null : v;
+}
+
+function ligneJoueur(champs, selection) {
   const m = lireMarqueurs(champs);
-  const sansContrat = champs.length === 8;
-  const [poste, nat, nom, age, valeur, salaire, ...reste] = champs;
-  const [contrat, niveau, potentiel] = sansContrat
-    ? [null, reste[0], reste[1]]
-    : reste;
+  let poste, nat, nom, age, valeur, salaire, contrat, niveau, potentiel, sel, buts;
+  if (selection) {
+    // 8 champs : pas de valeur
+    if (champs.length === 8) {
+      champs.splice(4, 0, null);
+    }
+    [poste, nat, nom, age, valeur, sel, buts, niveau, potentiel] = champs;
+    m.forme = false;
+  } else {
+    // 8 champs : pas de contrat
+    if (champs.length === 8) {
+      champs.splice(6, 0, null);
+    }
+    [poste, nat, nom, age, valeur, salaire, contrat, niveau, potentiel] = champs;
+  }
 
   const f = famille(poste?.texte);
   const row = creer(
@@ -290,7 +342,9 @@ function ligneJoueur(champs) {
   }
   row.appendChild(pos);
   row.appendChild(miniTerrain(poste?.texte, f));
-  row.appendChild(creer("span", "fms-effectif__cat", m.equipe));
+  if (!selection) {
+    row.appendChild(creer("span", "fms-effectif__cat", m.equipe));
+  }
 
   const drapeaux = creer("span", "fms-effectif__nat");
   (nat?.imgs || []).slice(0, 2).forEach((i) => {
@@ -300,7 +354,7 @@ function ligneJoueur(champs) {
     c.removeAttribute("style");
     drapeaux.appendChild(c);
   });
-  if (!nat?.imgs?.length && nat?.texte) {
+  if (!selection && !nat?.imgs?.length && nat?.texte) {
     drapeaux.appendChild(creer("span", "", nat.texte));
   }
   row.appendChild(drapeaux);
@@ -308,25 +362,17 @@ function ligneJoueur(champs) {
   const blocNom = creer("span", "fms-effectif__nom");
   blocNom.appendChild(creer("span", "fms-effectif__joueur", nom?.texte || "?"));
   m.badges.forEach((b) => {
-    if (b.lettre) {
-      const c = creer("span", "fms-effectif__capitaine", b.lettre);
-      c.title = b.titre;
-      blocNom.appendChild(c);
-    } else if (b.trait) {
-      blocNom.appendChild(iconeTrait(b.trait, b.titre));
-    } else {
-      const i = imageEmoji(b.icone, b.titre);
-      if (i) {
-        i.classList.add("fms-effectif__badge");
-        blocNom.appendChild(i);
-      }
-    }
+    blocNom.appendChild(iconeTrait(b.trait, b.titre));
   });
+  if (selection && m.equipe !== "PRO") {
+    blocNom.appendChild(creer("span", "fms-effectif__cat", m.equipe));
+  }
   row.appendChild(blocNom);
 
-  // valeur · salaire · contrat, sous le nom
+  // sous le nom : valeur · salaire · contrat, ou club · valeur en sélection
   const infos = creer("span", "fms-effectif__infos");
   [
+    [selection ? nat : null, "Club"],
     [valeur, "Valeur"],
     [salaire, "Salaire"],
     [contrat, "Fin de contrat"],
@@ -352,10 +398,28 @@ function ligneJoueur(champs) {
     row.appendChild(forme);
   }
   row.appendChild(creer("span", "fms-effectif__age", age?.texte || ""));
+  const nbSel = nombre(sel);
+  const nbButs = nombre(buts);
+  if (selection) {
+    [
+      ["sel", nbSel, "sél.", "Sélections"],
+      ["buts", nbButs, nbButs > 1 ? "buts" : "but", "Buts en sélection"],
+    ].forEach(([cl, v, unite, titre]) => {
+      const c = creer("span", `fms-effectif__${cl}`, v === null ? "–" : String(v));
+      c.title = titre;
+      row.appendChild(c);
+      // sur mobile, les colonnes laissent place au texte
+      if (v !== null) {
+        const t = creer("span", "fms-effectif__mobile", `${v} ${unite}`);
+        t.title = titre;
+        infos.appendChild(t);
+      }
+    });
+  }
   row.appendChild(etoiles(lireEtoiles(niveau?.texte), "fms-effectif__niv"));
   row.appendChild(etoiles(lireEtoiles(potentiel?.texte), "fms-effectif__pot"));
 
-  return { row, age: parseInt(age?.texte, 10), forme: m.forme };
+  return { row, age: parseInt(age?.texte, 10), forme: m.forme, sel: nbSel, buts: nbButs };
 }
 
 export function rendreEffectif(bloc) {
@@ -364,23 +428,33 @@ export function rendreEffectif(bloc) {
   }
   bloc.dataset.fmsEffectif = "ok";
 
-  const racine = creer("div", "fms-effectif fms-visuel");
+  const selection = /^s[ée]lections?$/i.test((bloc.dataset.style || "").trim());
+  const racine = creer("div", `fms-effectif fms-visuel${selection ? " --selection" : ""}`);
   if (bloc.dataset.titre) {
     const tete = creer("div", "fms-effectif__tete");
-    tete.appendChild(creer("span", "fms-effectif__titre", bloc.dataset.titre));
+    const titre = creer("span", "fms-effectif__titre");
+    bloc.dataset.titre.split(/(:[\w+-]+:)/).forEach((morceau) => {
+      const code = morceau.match(/^:([\w+-]+):$/)?.[1];
+      titre.append((code && imageEmoji(code)) || morceau);
+    });
+    tete.appendChild(titre);
     racine.appendChild(tete);
   }
 
   const liste = creer("div", "fms-effectif__liste");
-  liste.appendChild(ligneEntete());
+  liste.appendChild(ligneEntete(selection));
   const ages = [];
   let formes = 0;
+  let totalSel = 0;
+  let totalButs = 0;
   lireLignes(bloc).forEach((champs) => {
-    const { row, age, forme } = ligneJoueur(champs);
+    const { row, age, forme, sel, buts } = ligneJoueur(champs, selection);
     if (!isNaN(age)) {
       ages.push(age);
     }
     formes += forme ? 1 : 0;
+    totalSel += sel || 0;
+    totalButs += buts || 0;
     liste.appendChild(row);
   });
   // la colonne du cartouche n'existe que si elle sert
@@ -398,6 +472,10 @@ export function rendreEffectif(bloc) {
     if (formes) {
       const pct = Math.round((formes / nb) * 100);
       texte += ` · ${formes} formé${formes > 1 ? "s" : ""} au club (${pct} %)`;
+    }
+    if (totalSel) {
+      texte += ` · ${totalSel} sélection${totalSel > 1 ? "s" : ""}`;
+      texte += ` · ${totalButs} but${totalButs > 1 ? "s" : ""}`;
     }
     pied.textContent = texte;
     racine.appendChild(pied);

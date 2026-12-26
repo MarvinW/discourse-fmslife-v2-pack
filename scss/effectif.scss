@@ -45,6 +45,13 @@
     color: var(--fv-accent);
     font-weight: 700;
     font-size: 0.9em;
+
+    img.emoji {
+      width: 1.2em !important;
+      height: 1.2em !important;
+      object-fit: contain;
+      vertical-align: -0.2em;
+    }
   }
 
   .fms-effectif__liste {
@@ -84,6 +91,14 @@
       grid-template-areas:
         "pos ico cat nat nom forme age niv pot"
         "pos ico cat nat infos infos age niv pot";
+    }
+
+    // sélection nationale : pas de PRO / U19, deux colonnes de statistiques
+    .--selection & {
+      grid-template-columns: 3.4em 1.9em 3.3em minmax(0, 1fr) 2.2em 2.6em 2.6em 5.2em 5.2em;
+      grid-template-areas:
+        "pos ico nat nom age sel buts niv pot"
+        "pos ico nat infos age sel buts niv pot";
     }
 
     &.--entete {
@@ -220,7 +235,7 @@
     white-space: nowrap;
   }
 
-  // couronne et diamant au trait
+  // icônes au trait : couronne, diamant, capitaine, prêt
   .fms-effectif__trait {
     display: inline-flex;
     flex-shrink: 0;
@@ -237,19 +252,8 @@
 
     &.--couronne { color: #f5c542; }
     &.--diamant { color: #5cc8ff; }
-  }
-
-  .fms-effectif__capitaine {
-    flex-shrink: 0;
-    width: 1.25em;
-    height: 1.25em;
-    border-radius: 50%;
-    background: var(--fv-accent);
-    color: var(--secondary);
-    font-size: 0.7em;
-    font-weight: 900;
-    line-height: 1.25em;
-    text-align: center;
+    &.--capitaine { color: var(--fv-accent); }
+    &.--pret { color: #ff9f43; }
   }
 
   .fms-effectif__infos {
@@ -275,6 +279,31 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
     color: var(--primary-high);
+  }
+
+  .fms-effectif__sel,
+  .fms-effectif__buts {
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+
+    .--entete & {
+      color: inherit;
+    }
+  }
+
+  .fms-effectif__sel {
+    grid-area: sel;
+  }
+
+  .fms-effectif__buts {
+    grid-area: buts;
+  }
+
+  // sélections et buts en toutes lettres : seulement sur mobile
+  .fms-effectif__infos > .fms-effectif__mobile {
+    display: none;
   }
 
   .fms-effectif__pos {
@@ -331,11 +360,11 @@
   // mobile / colonne étroite : chaque joueur sur trois lignes
   @container fmseffectif (max-width: 640px) {
     .fms-effectif__ligne {
-      grid-template-columns: 3.4em 3em minmax(0, 1fr) auto;
+      grid-template-columns: 3.4em 3em minmax(0, 1fr) 3em 2.2em;
       grid-template-areas:
-        "pos nat nom age"
-        "ico cat infos infos"
-        "ico cat niv pot";
+        "pos nat nom nom age"
+        "ico cat infos infos infos"
+        "ico cat niv pot pot";
       row-gap: 0.15em;
       padding: 0.35em 0.5em 0.35em 0.4em;
 
@@ -350,6 +379,23 @@
         "pos nat nom forme age"
         "ico cat infos infos infos"
         "ico cat niv pot pot";
+    }
+
+    .--selection .fms-effectif__ligne {
+      grid-template-columns: 3.4em 3em minmax(0, 1fr) 3em 2.2em;
+      grid-template-areas:
+        "pos nat nom nom age"
+        "ico . infos infos infos"
+        "ico . niv pot pot";
+    }
+
+    .fms-effectif__sel,
+    .fms-effectif__buts {
+      display: none;
+    }
+
+    .fms-effectif__infos > .fms-effectif__mobile {
+      display: inline;
     }
 
     .fms-effectif__nat {

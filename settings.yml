@@ -82,7 +82,7 @@ module_calendrier:
 module_effectif:
   type: bool
   default: true
-  description: "Effectif : balise [wrap=effectif] (postes, drapeaux, étoiles de niveau et potentiel, franchise player, pépites, PRO/U19), et bouton dans l'éditeur"
+  description: "Effectif : balise [wrap=effectif] (postes, drapeaux, étoiles de niveau et potentiel, franchise player, pépites, PRO/U19 ; style=selection pour une sélection nationale), et bouton dans l'éditeur"
 
 module_recompenses:
   type: bool

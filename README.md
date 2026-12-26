@@ -197,8 +197,25 @@ BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 - Salaire : « / mois » est ajouté s'il n'y a pas déjà une période (`/sem`, `/an`…).
 - Nationalités : un ou deux drapeaux en émoji.
 - Niveau et potentiel : 0 à 5 étoiles, demi-étoiles acceptées (`3.5`, `3,5`, `3½`). Couleur selon la note : neutre (< 2), bronze (2), argent (3), or (4), diamant (5).
-- Marqueurs n'importe où dans la ligne : `!franchise` (couronne, ligne légèrement dorée), `!pepite` (diamant), `!capitaine` (C), `!pret` (🔁 prêté), `!forme` (cartouche « Formé au club » avant l'âge, à la couleur du thème ou du jelly, et compteur en bas du bloc) ; `!u19`, `!u21`, `!u23` ou `!reserve` remplacent l'encadré PRO.
+- Marqueurs n'importe où dans la ligne : `!franchise` (couronne, ligne légèrement dorée), `!pepite` (diamant), `!capitaine` (C cerclé), `!pret` (flèches), `!forme` (cartouche « Formé au club » avant l'âge, à la couleur du thème ou du jelly, et compteur en bas du bloc) ; `!u19`, `!u21`, `!u23` ou `!reserve` remplacent l'encadré PRO.
 - Pied : nombre de joueurs et âge moyen. Sur mobile, chaque joueur tient sur trois lignes.
+- `titre` accepte des émojis.
+
+Variante sélection nationale (`style="selection"`) :
+```text
+[wrap=effectif style="selection" titre=":portugal: Portugal · Euro 2044"]
+GB | :losc: LOSC Lille | Diogo Costa | 24 | 45 M€ | 32 | 0 | 4 | 4.5 | !capitaine
+DC | :sporting: Sporting | Quansah | 18 | 12 M€ | 1 | 0 | 2.5 | 4.5 | !pepite
+MC | :sporting: Sporting | Mamadú | 23 | 35 M€ | 21 | 3 | 4 | 4.5
+BU | :vianense: Vianense | S.Mata | 27 | 80 M€ | 104 | 61 | 5 | 5 | !franchise
+[/wrap]
+```
+
+- Une ligne par joueur : `poste | club | nom | âge | valeur | sélections | buts | niveau | potentiel`. Sans la valeur (8 champs), elle n'est pas affichée.
+- **Club** : l'écusson en émoji, le nom, ou les deux ; le nom s'affiche sous le joueur.
+- Sélections ou buts laissés vides : « – ».
+- Mêmes marqueurs que l'effectif de club, sauf `!forme`, sans effet ici. `!u21`… s'affiche après le nom.
+- En bas : nombre de joueurs, âge moyen, total des sélections et des buts.
 
 ## Récompenses (`module_recompenses`)
 ```text
