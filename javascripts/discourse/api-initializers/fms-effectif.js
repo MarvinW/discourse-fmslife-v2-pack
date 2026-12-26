@@ -33,7 +33,9 @@
 //  - club : écusson en émoji, nom, ou les deux ; le nom passe sous le joueur
 //  - avec 8 champs, il n'y a pas de valeur ; sélections et buts vides : « – »
 //  - PRO disparaît, !u21… reste affiché après le nom, !forme est sans effet
-//  - pied : total des sélections et des buts à la place des formés au club
+//  - !binational : cartouche avant l'âge ; un drapeau dans le même champ montre
+//    l'autre pays (« !binational :brazil: »)
+//  - pied : total des sélections, des buts et des binationaux
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -248,12 +250,13 @@ const MARQUEURS = {
 };
 const JEUNES = { u19: "U19", u21: "U21", u23: "U23", reserve: "RÉS", "réserve": "RÉS" };
 const FORME = /^form[ée]s?$/;
+const BINATIONAL = /^bi-?national(e|s|es)?$/;
 const MARQUEUR = /(^|\s)!([a-zàâçéèêëîïôûù0-9-]+)(?=\s|$)/giu;
 
 // retire les marqueurs « !… » de tous les champs
 function lireMarqueurs(champs) {
-  const trouves = { badges: [], equipe: "PRO", franchise: false, forme: false };
-  champs.forEach((c) => {
+  const trouves = { badges: [], equipe: "PRO", franchise: false, forme: false, binational: null };
+  champs.forEach((c, rangChamp) => {
     c.texte = c.texte
       .replace(MARQUEUR, (tout, avant, mot) => {
         const cle = mot.toLowerCase();
@@ -261,17 +264,25 @@ function lireMarqueurs(champs) {
           trouves.equipe = JEUNES[cle];
         } else if (FORME.test(cle)) {
           trouves.forme = true;
+        } else if (BINATIONAL.test(cle)) {
+          // drapeaux du même champ : l'autre pays (le 2e champ est celui du club)
+          trouves.binational = rangChamp === 1 ? [] : c.imgs.splice(0);
         } else if (MARQUEURS[cle]) {
           trouves.badges.push(MARQUEURS[cle]);
           trouves.franchise ||= cle === "franchise";
         } else {
           return tout;
         }
+        c.marque = true;
         return avant;
       })
       .replace(/\s+/g, " ")
       .trim();
   });
+  // un champ final qui ne contenait que des marqueurs ne compte pas
+  while (champs.at(-1)?.marque && !champs.at(-1).texte && !champs.at(-1).imgs.length) {
+    champs.pop();
+  }
   return trouves;
 }
 
@@ -308,6 +319,15 @@ function ligneEntete(selection) {
 function nombre(champ) {
   const v = parseInt(champ?.texte, 10);
   return isNaN(v) ? null : v;
+}
+
+// copie d'un émoji du message, sans ses dimensions
+function drapeau(img) {
+  const c = img.cloneNode(true);
+  c.removeAttribute("width");
+  c.removeAttribute("height");
+  c.removeAttribute("style");
+  return c;
 }
 
 function ligneJoueur(champs, selection) {
@@ -347,13 +367,7 @@ function ligneJoueur(champs, selection) {
   }
 
   const drapeaux = creer("span", "fms-effectif__nat");
-  (nat?.imgs || []).slice(0, 2).forEach((i) => {
-    const c = i.cloneNode(true);
-    c.removeAttribute("width");
-    c.removeAttribute("height");
-    c.removeAttribute("style");
-    drapeaux.appendChild(c);
-  });
+  (nat?.imgs || []).slice(0, 2).forEach((i) => drapeaux.appendChild(drapeau(i)));
   if (!selection && !nat?.imgs?.length && nat?.texte) {
     drapeaux.appendChild(creer("span", "", nat.texte));
   }
@@ -366,6 +380,12 @@ function ligneJoueur(champs, selection) {
   });
   if (selection && m.equipe !== "PRO") {
     blocNom.appendChild(creer("span", "fms-effectif__cat", m.equipe));
+  }
+  if (selection && m.binational) {
+    const bi = creer("span", "fms-effectif__forme", "Binational");
+    bi.title = "Binational : peut être convoité par une autre sélection";
+    m.binational.slice(0, 2).forEach((i) => bi.appendChild(drapeau(i)));
+    blocNom.appendChild(bi);
   }
   row.appendChild(blocNom);
 
@@ -393,7 +413,7 @@ function ligneJoueur(champs, selection) {
   // « Formé au club », réduit à « Formé » quand la place manque
   if (m.forme) {
     const forme = creer("span", "fms-effectif__forme", "Formé");
-    forme.appendChild(creer("span", "", " au club"));
+    forme.appendChild(creer("span", "fms-effectif__long", " au club"));
     forme.title = "Formé au club";
     row.appendChild(forme);
   }
@@ -419,7 +439,14 @@ function ligneJoueur(champs, selection) {
   row.appendChild(etoiles(lireEtoiles(niveau?.texte), "fms-effectif__niv"));
   row.appendChild(etoiles(lireEtoiles(potentiel?.texte), "fms-effectif__pot"));
 
-  return { row, age: parseInt(age?.texte, 10), forme: m.forme, sel: nbSel, buts: nbButs };
+  return {
+    row,
+    age: parseInt(age?.texte, 10),
+    forme: m.forme,
+    binational: selection && !!m.binational,
+    sel: nbSel,
+    buts: nbButs,
+  };
 }
 
 export function rendreEffectif(bloc) {
@@ -445,10 +472,13 @@ export function rendreEffectif(bloc) {
   liste.appendChild(ligneEntete(selection));
   const ages = [];
   let formes = 0;
+  let binationaux = 0;
   let totalSel = 0;
   let totalButs = 0;
   lireLignes(bloc).forEach((champs) => {
-    const { row, age, forme, sel, buts } = ligneJoueur(champs, selection);
+    const joueur = ligneJoueur(champs, selection);
+    const { row, age, forme, sel, buts } = joueur;
+    binationaux += joueur.binational ? 1 : 0;
     if (!isNaN(age)) {
       ages.push(age);
     }
@@ -476,6 +506,9 @@ export function rendreEffectif(bloc) {
     if (totalSel) {
       texte += ` · ${totalSel} sélection${totalSel > 1 ? "s" : ""}`;
       texte += ` · ${totalButs} but${totalButs > 1 ? "s" : ""}`;
+    }
+    if (binationaux) {
+      texte += ` · ${binationaux} ${binationaux > 1 ? "binationaux" : "binational"}`;
     }
     pied.textContent = texte;
     racine.appendChild(pied);

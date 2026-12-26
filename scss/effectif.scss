@@ -196,6 +196,21 @@
     .--entete & {
       display: none;
     }
+
+    // « Binational » : dans la ligne du nom, poussé contre l'âge
+    .fms-effectif__nom > & {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    img.emoji {
+      width: 1.35em !important;
+      height: 1.35em !important;
+      margin: 0 0 0 0.35em;
+      object-fit: contain;
+    }
   }
 
   .fms-effectif__nat {
@@ -352,8 +367,22 @@
       grid-template-columns: 3.4em 1.9em 2.6em 3.3em minmax(0, 1fr) 3.6em 2.2em 5.2em 5.2em;
     }
 
-    .fms-effectif__forme > span {
+    .fms-effectif__long {
       display: none;
+    }
+
+    // « Binational » passe sous le nom plutôt que de le couper
+    .fms-effectif__nom:has(> .fms-effectif__forme) {
+      flex-wrap: wrap;
+      row-gap: 0.1em;
+
+      > .fms-effectif__joueur {
+        max-width: 100%;
+      }
+
+      > .fms-effectif__forme {
+        margin-left: 0;
+      }
     }
   }
 
@@ -379,6 +408,11 @@
         "pos nat nom forme age"
         "ico cat infos infos infos"
         "ico cat niv pot pot";
+
+      // pas de cartouche : le nom prend sa place
+      &:not(:has(> .fms-effectif__forme)) > .fms-effectif__nom {
+        grid-column: nom-start / forme-end;
+      }
     }
 
     .--selection .fms-effectif__ligne {

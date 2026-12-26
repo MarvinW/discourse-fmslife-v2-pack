@@ -205,7 +205,7 @@ Variante sélection nationale (`style="selection"`) :
 ```text
 [wrap=effectif style="selection" titre=":portugal: Portugal · Euro 2044"]
 GB | :losc: LOSC Lille | Diogo Costa | 24 | 45 M€ | 32 | 0 | 4 | 4.5 | !capitaine
-DC | :sporting: Sporting | Quansah | 18 | 12 M€ | 1 | 0 | 2.5 | 4.5 | !pepite
+DC | :sporting: Sporting | Quansah | 18 | 12 M€ | 1 | 0 | 2.5 | 4.5 | !pepite !binational :brazil:
 MC | :sporting: Sporting | Mamadú | 23 | 35 M€ | 21 | 3 | 4 | 4.5
 BU | :vianense: Vianense | S.Mata | 27 | 80 M€ | 104 | 61 | 5 | 5 | !franchise
 [/wrap]
@@ -214,8 +214,10 @@ BU | :vianense: Vianense | S.Mata | 27 | 80 M€ | 104 | 61 | 5 | 5 | !franchise
 - Une ligne par joueur : `poste | club | nom | âge | valeur | sélections | buts | niveau | potentiel`. Sans la valeur (8 champs), elle n'est pas affichée.
 - **Club** : l'écusson en émoji, le nom, ou les deux ; le nom s'affiche sous le joueur.
 - Sélections ou buts laissés vides : « – ».
-- Mêmes marqueurs que l'effectif de club, sauf `!forme`, sans effet ici. `!u21`… s'affiche après le nom.
-- En bas : nombre de joueurs, âge moyen, total des sélections et des buts.
+- Mêmes marqueurs que l'effectif de club, sauf `!forme`, sans effet ici.
+- `!binational` : cartouche « Binational » avant l'âge, pour un joueur qu'une autre sélection peut convoiter. Ajoutez le drapeau de l'autre pays dans le même champ : `!binational :brazil:`.
+- `!u21`… s'affiche après le nom.
+- En bas : nombre de joueurs, âge moyen, total des sélections et des buts, nombre de binationaux.
 
 ## Récompenses (`module_recompenses`)
 ```text
