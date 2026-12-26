@@ -16,9 +16,10 @@
 //  - niveau et potentiel : étoiles de 0 à 5, demi-étoiles acceptées (3.5, 3,5, 3½) ;
 //    couleur selon la note : neutre, bronze, argent, or, diamant (5)
 //  - marqueurs n'importe où dans la ligne : !franchise (couronne), !pepite
-//    (pépite), !capitaine (C), !pret (prêté) ; !u19, !u21, !u23 ou !reserve pour
+//    (diamant), !capitaine (C), !pret (prêté), !forme (cartouche « Formé au
+//    club » avant l'âge, à la couleur du thème ou du jelly) ; !u19, !u21, !u23 ou !reserve pour
 //    les jeunes / la réserve (sinon PRO)
-// Pied : nombre de joueurs et âge moyen.
+// Pied : nombre de joueurs, âge moyen et, s'il y en a, joueurs formés au club.
 
 import { apiInitializer } from "discourse/lib/api";
 import { boutonModule } from "../lib/fms-story";
@@ -195,26 +196,48 @@ function etoiles(v, classe) {
   return el;
 }
 
+// Icônes dessinées au trait : Tabler Icons (licence MIT), « crown » et « diamond »
+const TRACES = {
+  couronne: ["M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4l4 -6"],
+  diamant: [
+    "M6 5h12l3 5l-8.5 9.5a.7 .7 0 0 1 -1 0l-8.5 -9.5l3 -5",
+    "M10 12l-2 -2.2l.6 -1",
+  ],
+};
+function iconeTrait(nom, titre) {
+  const el = creer("span", `fms-effectif__trait --${nom}`);
+  el.title = titre;
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", titre);
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${TRACES[nom]
+    .map((d) => `<path d="${d}"/>`)
+    .join("")}</svg>`;
+  return el;
+}
+
 const MARQUEURS = {
-  franchise: { icone: "crown", titre: "Franchise player" },
-  pepite: { icone: "gem", titre: "Jeune pépite" },
-  "pépite": { icone: "gem", titre: "Jeune pépite" },
+  franchise: { trait: "couronne", titre: "Franchise player" },
+  pepite: { trait: "diamant", titre: "Jeune pépite" },
+  "pépite": { trait: "diamant", titre: "Jeune pépite" },
   capitaine: { lettre: "C", titre: "Capitaine" },
   pret: { icone: "repeat", titre: "Prêté" },
   "prêt": { icone: "repeat", titre: "Prêté" },
 };
 const JEUNES = { u19: "U19", u21: "U21", u23: "U23", reserve: "RÉS", "réserve": "RÉS" };
+const FORME = /^form[ée]s?$/;
 const MARQUEUR = /(^|\s)!([a-zàâçéèêëîïôûù0-9-]+)(?=\s|$)/giu;
 
 // retire les marqueurs « !… » de tous les champs
 function lireMarqueurs(champs) {
-  const trouves = { badges: [], equipe: "PRO", franchise: false };
+  const trouves = { badges: [], equipe: "PRO", franchise: false, forme: false };
   champs.forEach((c) => {
     c.texte = c.texte
       .replace(MARQUEUR, (tout, avant, mot) => {
         const cle = mot.toLowerCase();
         if (JEUNES[cle]) {
           trouves.equipe = JEUNES[cle];
+        } else if (FORME.test(cle)) {
+          trouves.forme = true;
         } else if (MARQUEURS[cle]) {
           trouves.badges.push(MARQUEURS[cle]);
           trouves.franchise ||= cle === "franchise";
@@ -237,6 +260,7 @@ function ligneEntete() {
     ["cat", ""],
     ["nat", "Nat."],
     ["nom", "Joueur"],
+    ["forme", ""],
     ["age", "Âge"],
     ["niv", "Niveau"],
     ["pot", "Potentiel"],
@@ -288,6 +312,8 @@ function ligneJoueur(champs) {
       const c = creer("span", "fms-effectif__capitaine", b.lettre);
       c.title = b.titre;
       blocNom.appendChild(c);
+    } else if (b.trait) {
+      blocNom.appendChild(iconeTrait(b.trait, b.titre));
     } else {
       const i = imageEmoji(b.icone, b.titre);
       if (i) {
@@ -318,11 +344,18 @@ function ligneJoueur(champs) {
   });
   row.appendChild(infos);
 
+  // « Formé au club », réduit à « Formé » quand la place manque
+  if (m.forme) {
+    const forme = creer("span", "fms-effectif__forme", "Formé");
+    forme.appendChild(creer("span", "", " au club"));
+    forme.title = "Formé au club";
+    row.appendChild(forme);
+  }
   row.appendChild(creer("span", "fms-effectif__age", age?.texte || ""));
   row.appendChild(etoiles(lireEtoiles(niveau?.texte), "fms-effectif__niv"));
   row.appendChild(etoiles(lireEtoiles(potentiel?.texte), "fms-effectif__pot"));
 
-  return { row, age: parseInt(age?.texte, 10) };
+  return { row, age: parseInt(age?.texte, 10), forme: m.forme };
 }
 
 export function rendreEffectif(bloc) {
@@ -341,13 +374,17 @@ export function rendreEffectif(bloc) {
   const liste = creer("div", "fms-effectif__liste");
   liste.appendChild(ligneEntete());
   const ages = [];
+  let formes = 0;
   lireLignes(bloc).forEach((champs) => {
-    const { row, age } = ligneJoueur(champs);
+    const { row, age, forme } = ligneJoueur(champs);
     if (!isNaN(age)) {
       ages.push(age);
     }
+    formes += forme ? 1 : 0;
     liste.appendChild(row);
   });
+  // la colonne du cartouche n'existe que si elle sert
+  liste.classList.toggle("--formes", formes > 0);
   racine.appendChild(liste);
 
   const nb = liste.children.length - 1;
@@ -357,6 +394,10 @@ export function rendreEffectif(bloc) {
     if (ages.length) {
       const moy = ages.reduce((a, b) => a + b, 0) / ages.length;
       texte += ` · âge moyen ${moy.toFixed(1).replace(".", ",")} ans`;
+    }
+    if (formes) {
+      const pct = Math.round((formes / nb) * 100);
+      texte += ` · ${formes} formé${formes > 1 ? "s" : ""} au club (${pct} %)`;
     }
     pied.textContent = texte;
     racine.appendChild(pied);

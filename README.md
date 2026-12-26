@@ -187,7 +187,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 ```text
 [wrap=effectif titre="Effectif 2044/45"]
 GB | :portugal: | Diogo Costa | 24 | 45 M€ | 80 k€ | 2028 | 4 | 4.5 | !capitaine
-DC | :portugal: :brazil: | Quansah | 18 | 12 M€ | 9 k€ | 2027 | 2.5 | 4.5 | !pepite !u19
+DC | :portugal: :brazil: | Quansah | 18 | 12 M€ | 9 k€ | 2027 | 2.5 | 4.5 | !pepite !u19 !forme
 BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 [/wrap]
 ```
@@ -197,7 +197,7 @@ BU | :portugal: | S.Mata | 27 | 80 M€ | 150 k€ | 2029 | 5 | 5 | !franchise
 - Salaire : « / mois » est ajouté s'il n'y a pas déjà une période (`/sem`, `/an`…).
 - Nationalités : un ou deux drapeaux en émoji.
 - Niveau et potentiel : 0 à 5 étoiles, demi-étoiles acceptées (`3.5`, `3,5`, `3½`). Couleur selon la note : neutre (< 2), bronze (2), argent (3), or (4), diamant (5).
-- Marqueurs n'importe où dans la ligne : `!franchise` (👑, ligne légèrement dorée), `!pepite` (💎), `!capitaine` (C), `!pret` (🔁 prêté) ; `!u19`, `!u21`, `!u23` ou `!reserve` remplacent l'encadré PRO.
+- Marqueurs n'importe où dans la ligne : `!franchise` (couronne, ligne légèrement dorée), `!pepite` (diamant), `!capitaine` (C), `!pret` (🔁 prêté), `!forme` (cartouche « Formé au club » avant l'âge, à la couleur du thème ou du jelly, et compteur en bas du bloc) ; `!u19`, `!u21`, `!u23` ou `!reserve` remplacent l'encadré PRO.
 - Pied : nombre de joueurs et âge moyen. Sur mobile, chaque joueur tient sur trois lignes.
 
 ## Récompenses (`module_recompenses`)

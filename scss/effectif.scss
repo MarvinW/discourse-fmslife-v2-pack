@@ -78,6 +78,14 @@
       background: color-mix(in srgb, #f5c542 12%, transparent);
     }
 
+    // une colonne de plus, avant l'âge, quand un joueur est formé au club
+    .--formes > & {
+      grid-template-columns: 3.4em 1.9em 2.6em 3.3em minmax(0, 1fr) 6.6em 2.2em 5.2em 5.2em;
+      grid-template-areas:
+        "pos ico cat nat nom forme age niv pot"
+        "pos ico cat nat infos infos age niv pot";
+    }
+
     &.--entete {
       min-height: 0;
       padding-top: 0;
@@ -155,6 +163,26 @@
     }
   }
 
+  // « Formé au club » : même encadré, à la couleur du thème ou du jelly
+  .fms-effectif__forme {
+    grid-area: forme;
+    justify-self: end;
+    padding: 0 0.45em;
+    border: 0.1rem solid var(--fv-accent);
+    border-radius: 0.4em;
+    background: color-mix(in srgb, var(--fv-accent) 14%, transparent);
+    font-size: 0.65em;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--fv-accent);
+
+    .--entete & {
+      display: none;
+    }
+  }
+
   .fms-effectif__nat {
     grid-area: nat;
     display: flex;
@@ -190,6 +218,25 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  // couronne et diamant au trait
+  .fms-effectif__trait {
+    display: inline-flex;
+    flex-shrink: 0;
+
+    svg {
+      width: 1.15em;
+      height: 1.15em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &.--couronne { color: #f5c542; }
+    &.--diamant { color: #5cc8ff; }
   }
 
   .fms-effectif__capitaine {
@@ -270,8 +317,19 @@
     color: var(--primary-medium);
   }
 
+  // largeur moyenne : « Formé » tout court
+  @container fmseffectif (max-width: 700px) {
+    .--formes > .fms-effectif__ligne {
+      grid-template-columns: 3.4em 1.9em 2.6em 3.3em minmax(0, 1fr) 3.6em 2.2em 5.2em 5.2em;
+    }
+
+    .fms-effectif__forme > span {
+      display: none;
+    }
+  }
+
   // mobile / colonne étroite : chaque joueur sur trois lignes
-  @container fmseffectif (max-width: 520px) {
+  @container fmseffectif (max-width: 640px) {
     .fms-effectif__ligne {
       grid-template-columns: 3.4em 3em minmax(0, 1fr) auto;
       grid-template-areas:
@@ -284,6 +342,14 @@
       &.--entete {
         display: none;
       }
+    }
+
+    .--formes > .fms-effectif__ligne {
+      grid-template-columns: 3.4em 3em minmax(0, 1fr) auto auto;
+      grid-template-areas:
+        "pos nat nom forme age"
+        "ico cat infos infos infos"
+        "ico cat niv pot pot";
     }
 
     .fms-effectif__nat {
