@@ -114,6 +114,15 @@
     }
   }
 
+  // 3) Jelly à couleur libre ([wrap=jelly couleur="#hex"], fms-jelly.js)
+  body .fms-jelly-perso .fms-visuel {
+    @include fv-couleurs-jelly(var(--jelly));
+  }
+
+  .fms-jelly-perso:has(> .d-wrap > .fms-visuel) {
+    border-color: transparent;
+  }
+
   // le noir resterait invisible sur fond sombre : accent gris clair
   body.tag-jelly_noir .fms-visuel,
   body .jelly_noir .fms-visuel {

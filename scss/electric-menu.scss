@@ -3715,4 +3715,172 @@
             }
           
             }
+
+  // Jelly à couleur libre : [wrap=jelly couleur="#2fbf71"]…[/wrap]. Mêmes règles
+  // que les .jelly_… ; --jelly est posée par api-initializers/fms-jelly.js
+  .fms-jelly-perso {
+          margin-block: 0.4em;
+          text-align: justify;
+          padding-left: 0.4em;
+          padding-right: 0.4em;
+          border-radius: 1em;
+          border: 0.1rem solid var(--jelly);
+            
+          h1, h2, h3 {
+              color: var(--jelly);
+              text-transform: uppercase;
+          }
+        
+          strong {
+              color: var(--jelly);
+              }
+        
+          em {
+              color: var(--jelly);
+          }
+
+          hr {
+            color: var(--jelly);
+            border-radius: 1em;
+            border: 3px solid var(--jelly);
+            background-color: var(--jelly);
+            height: 0.7em;
+          }
+        
+          blockquote {
+            border-radius: 1em;
+            border: 0.1rem solid var(--jelly);
+            border-left: 5px solid var(--jelly);
+                    }
+                  
+          table {
+          
+            border-spacing: 6px;
+            border-collapse: separate;
+            padding: 0.2em;
+            width: 100% !important;
+                
+            thead {
+              
+          
+                th {
+                    display:none;
+                    margin-block: 0.4em;
+                    border-radius: 1em;
+                    border: 0.1rem solid var(--jelly) !important;
+                    background-color: transparent;
+                    color: #fff;
+
+                  }
+                }
+                
+                tbody {
+                  
+              
+                  td {
+                    margin-block: 0.4em;
+                    border-radius: 1em;
+                    border: 0.1rem solid var(--jelly) !important; 
+          
+                    strong {
+                      color: var(--jelly);
+                      text-transform: uppercase;
+                          }
+            
+                  }
+                  }
+                }
+            
+      }
+
+  // Bouton Jelly de l'éditeur : palette (api-initializers/fms-jelly.js)
+  .fms-palette-jelly {
+    width: min(350px, calc(100vw - 44px));
+    padding: 10px;
+    box-sizing: border-box;
+
+    .fpj-grille {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2px 6px;
+      max-height: 55vh; // petit écran : la grille défile, la couleur libre reste visible
+      overflow-y: auto;
+    }
+
+    .fpj-jelly {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 2px;
+      border: 1px solid transparent;
+      border-radius: 0.6em;
+      background: transparent;
+      color: var(--primary);
+      font-size: 11px;
+      line-height: 1.2;
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--c);
+        background: color-mix(in srgb, var(--c) 18%, transparent);
+        outline: none;
+      }
+    }
+
+    .fpj-couleur {
+      width: 34px;
+      height: 18px;
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-radius: 0.6em;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--c) 72%, #fff), var(--c) 55%);
+      box-sizing: border-box;
+    }
+
+    .fpj-libre {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--primary-low);
+    }
+
+    .fpj-titre {
+      flex: 1 1 auto;
+      color: var(--primary);
+      font-size: 12px;
+      line-height: 1.2;
+    }
+
+    input {
+      margin: 0;
+      height: 32px;
+      box-sizing: border-box;
+    }
+
+    input[type="color"] {
+      flex: 0 0 38px;
+      width: 38px;
+      min-width: 0;
+      padding: 2px;
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      flex: 0 0 88px;
+      width: 88px;
+      min-width: 0;
+      padding: 0 8px;
+      font-size: 14px;
+
+      &.--faux { border-color: var(--danger); }
+    }
+
+    .btn { flex: 0 0 auto; height: 32px; }
+  }
+
+  // sur téléphone, la palette s'ouvre en bas de l'écran sur toute la largeur
+  .fk-d-menu-modal .fms-palette-jelly { width: 100%; }
 }

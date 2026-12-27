@@ -59,6 +59,12 @@ fr:
   interview:
     bouton: "Insérer une interview"
     exemple: "Le chapô : le contexte de l'interview.\n\nQ: Votre première question ?\nR: La réponse.\n\nQ: Une deuxième question ?\nR: Une autre réponse.\n\n> La phrase forte à mettre en avant."
+  jelly:
+    bouton: "Jelly : encadrer le texte dans une couleur"
+    exemple: "Votre texte"
+    libre: "Couleur libre"
+    code: "Code couleur (par exemple #2fbf71)"
+    inserer: "Insérer"
   story:
     bouton: "Story : insérer un module FMSLife"
   palmares:

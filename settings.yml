@@ -257,13 +257,18 @@ police_flocage:
 boutons_reveles:
   type: list
   list_type: simple
-  default: ""
-  description: "Modules visibles dans l'éditeur, à ajouter au fur et à mesure des annonces : le nom de la balise (score, compo, mercato, blessure…), un par ligne. « tous » les affiche tous. Vide : aucun bouton dans l'éditeur. Les blocs déjà écrits s'affichent dans tous les cas."
+  default: "tous"
+  description: "Modules visibles dans l'éditeur, « tous » (par défaut) les affiche tous. Pour n'en montrer que certains : le nom de la balise (score, compo, mercato, blessure…), un par ligne. Vide : aucun bouton dans l'éditeur. Les blocs déjà écrits s'affichent dans tous les cas."
 
 menu_story:
   type: bool
   default: true
   description: "Bouton « Story » (livre) dans l'éditeur : un seul bouton qui ouvre la liste de tous les modules du pack. Décoché : un bouton par module dans la barre."
+
+bouton_jelly:
+  type: bool
+  default: true
+  description: "Bouton « Jelly » dans l'éditeur : une palette de tous les jelly, et une couleur libre ([wrap=jelly couleur=\"#hex\"]). Demande le module module_electric_menu, qui contient les couleurs."
 
 svg_icons:
   type: list
