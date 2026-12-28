@@ -65,6 +65,21 @@ fr:
     libre: "Couleur libre"
     code: "Code couleur (par exemple #2fbf71)"
     inserer: "Insérer"
+  toolbar:
+    texte: "Mise en forme"
+    couleur: "Couleur du texte"
+    police: "Police"
+    titre: "Mise en page de titre"
+    ligne: "Retour à la ligne"
+    alignement: "Alignement"
+    gauche: "Placer à gauche"
+    centre: "Centrer"
+    droite: "Aligner à droite"
+    justifie: "Justifier"
+    images: "Images"
+    image: "Image par son adresse"
+    galerie: "Galerie d'images"
+    gif: "GIF"
   story:
     bouton: "Story : insérer un module FMSLife"
   palmares:

@@ -65,6 +65,21 @@ en:
     libre: "Custom colour"
     code: "Colour code (e.g. #2fbf71)"
     inserer: "Insert"
+  toolbar:
+    texte: "Formatting"
+    couleur: "Text colour"
+    police: "Font"
+    titre: "Title layout"
+    ligne: "Line break"
+    alignement: "Alignment"
+    gauche: "Place left"
+    centre: "Centre"
+    droite: "Align right"
+    justifie: "Justify"
+    images: "Images"
+    image: "Image from a URL"
+    galerie: "Image gallery"
+    gif: "GIF"
   story:
     bouton: "Story: insert an FMSLife module"
   palmares:

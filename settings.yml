@@ -270,8 +270,13 @@ bouton_jelly:
   default: true
   description: "Bouton « Jelly » dans l'éditeur : une palette de tous les jelly, et une couleur libre ([wrap=jelly couleur=\"#hex\"]). Demande le module module_electric_menu, qui contient les couleurs."
 
+toolbar_compacte:
+  type: bool
+  default: true
+  description: "Barre de l'éditeur sur une ligne : couleur, police et titre dans un menu « Mise en forme », les alignements dans un autre, image, galerie et GIF dans un troisième. Décoché : un bouton par fonction."
+
 svg_icons:
   type: list
   list_type: icon
-  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark|ranking-star|timeline|star|user-group|people-group|shirt|bag-shopping|seedling|table-cells|earth-europe|heading|bullhorn|person-running"
+  default: "futbol|trophy|list-ol|calendar-days|users|medal|newspaper|id-card|right-left|chart-simple|hashtag|envelope|sitemap|bullseye|chart-pie|ticket|list-check|scale-balanced|binoculars|microphone|book-open|award|route|coins|kit-medical|user-injured|bookmark|ranking-star|timeline|star|user-group|people-group|shirt|bag-shopping|seedling|table-cells|earth-europe|heading|bullhorn|person-running|paintbrush|font|far-newspaper|arrow-turn-down|indent|align-center|align-right|align-justify|far-image|images"
   description: "Icônes utilisées par le pack (ne pas retirer « futbol », « trophy », « list-ol », « calendar-days », « users », « medal », « newspaper », « id-card » « right-left », « chart-simple », « hashtag », « envelope », « sitemap », « bullseye », « chart-pie », « ticket », « list-check », « scale-balanced », « binoculars », « microphone », « book-open », « award », « route », « coins », « kit-medical », « user-injured », « bookmark », « ranking-star », « timeline », « star », « user-group », « people-group », « shirt », « bag-shopping », « seedling » ni « table-cells » : bouton Story et boutons Compo tactique, Score, Classement, Calendrier, Effectif, Récompenses, Presse, Fiche joueur, Mercato, Feuille de match, Réseaux sociaux, Boîte de réception, Tableau de coupe, Radar, Pizza chart, Affiche d'avant-match, Objectifs de la direction, Duel, Rapport de scout, Interview, Palmarès, Carrière, Finances, Infirmerie, Annonce de blessure, Chapitre, Statistiques du récit, Historique des compétitions, Joueur de la saison, Rivalité, Affluence, Maillots, Merch, Newgens, Vitrine de l'éditeur)"
