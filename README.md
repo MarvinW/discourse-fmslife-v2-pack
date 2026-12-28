@@ -61,7 +61,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 | `boutons_reveles` | `javascripts/discourse/lib/fms-story.js` | modules qui ont un bouton dans l'éditeur, par nom de balise (`score`, `compo`, `blessure`…) ; `tous` (par défaut) pour tous, vide pour aucun. N'agit pas sur l'affichage des blocs | nouveau (V2) |
 | `bouton_jelly` | `javascripts/discourse/api-initializers/fms-jelly.js`, `scss/electric-menu.scss` | bouton « Jelly » : palette des `[jelly_…]` et couleur libre `[wrap=jelly couleur="#hex"]` (accepte aussi un nom : `couleur="rouge"`, forme employée dans l'éditeur riche). Demande `module_electric_menu` | nouveau (V2) |
-| `toolbar_compacte` | `javascripts/discourse/api-initializers/fms-toolbar.js` | barre de l'éditeur sur une ligne : menus « Mise en forme », « Alignement » et « Images » à la place des boutons du plugin fms-toolbar, de la galerie et du GIF ; décoché, un bouton par fonction | nouveau (V2) |
+| `toolbar_compacte` | `javascripts/discourse/api-initializers/fms-toolbar.js` | barre de l'éditeur sur une ligne : menus « Mise en forme », « Alignement » et « Images » à la place des boutons du plugin fms-toolbar et de la galerie ; décoché, un bouton par fonction | nouveau (V2) |
 
 ## Modifier un module
 1. Ouvrir le fichier du module dans `scss/`. Son contenu est entouré d'un `@if $module_… == "true" { … }` : il faut écrire **à l'intérieur** de ce bloc.

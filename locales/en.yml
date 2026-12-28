@@ -79,7 +79,6 @@ en:
     images: "Images"
     image: "Image from a URL"
     galerie: "Image gallery"
-    gif: "GIF"
   story:
     bouton: "Story: insert an FMSLife module"
   palmares:

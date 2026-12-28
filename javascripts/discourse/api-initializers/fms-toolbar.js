@@ -2,9 +2,9 @@
 // rangés dans un menu (réglage toolbar_compacte).
 //  - Mise en forme : couleur, police, mise en page de titre, retour à la ligne
 //  - Alignement : à gauche, centré, à droite, justifié
-//  - Images : image, galerie, GIF
-// Les boutons viennent de plusieurs endroits (plugin fms-toolbar, composants
-// Slick et GIF, Discourse). On ne les recrée pas : chaque entrée de menu
+//  - Images : image, galerie (le GIF garde son bouton)
+// Les boutons viennent de plusieurs endroits (plugin fms-toolbar, composant
+// Slick, Discourse). On ne les recrée pas : chaque entrée de menu
 // déclenche l'action du bouton d'origine. Un bouton inconnu reste dans la barre.
 import { apiInitializer } from "discourse/lib/api";
 import { i18n } from "discourse-i18n";
@@ -45,7 +45,6 @@ const MENUS = [
     boutons: [
       ["addimg_ui_button", "image", "far-image"],
       ["SlickGallery", "galerie", "images"],
-      [/gif/i, "gif"],
     ],
   },
 ];
@@ -57,7 +56,7 @@ export function regrouper(toolbar) {
     const trouves = [];
     menu.boutons.forEach(([id, nom, icone]) => {
       toolbar.groups.forEach((groupe) => {
-        const b = groupe.buttons.find((x) => (id instanceof RegExp ? id.test(x.id || "") : x.id === id));
+        const b = groupe.buttons.find((x) => x.id === id);
         // un bouton qui ouvre déjà un menu ne peut pas entrer dans un autre
         if (b && !b.popupMenu) {
           trouves.push({ b, nom, icone, groupe });
@@ -81,7 +80,7 @@ export function regrouper(toolbar) {
         options: () =>
           trouves.map(({ b, nom, icone }) => ({
             name: b.id,
-            icon: icone || b.icon,
+            icon: icone,
             translatedLabel: texte(nom),
             translatedTitle: b.title,
             condition: !b.hiddenByUser && b.condition(toolbar.context),

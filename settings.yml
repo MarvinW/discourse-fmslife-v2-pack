@@ -273,7 +273,7 @@ bouton_jelly:
 toolbar_compacte:
   type: bool
   default: true
-  description: "Barre de l'éditeur sur une ligne : couleur, police et titre dans un menu « Mise en forme », les alignements dans un autre, image, galerie et GIF dans un troisième. Décoché : un bouton par fonction."
+  description: "Barre de l'éditeur sur une ligne : couleur, police et titre dans un menu « Mise en forme », les alignements dans un autre, image et galerie dans un troisième. Décoché : un bouton par fonction."
 
 svg_icons:
   type: list
