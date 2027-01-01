@@ -58,6 +58,7 @@ Un module désactivé n'envoie plus aucun CSS aux visiteurs (ni aucun traitement
 | `module_titre` | `scss/titre.scss`, `javascripts/discourse/api-initializers/fms-titre.js`, `locales/` | intertitre pour séparer un post en parties à partir de la balise `[wrap=titre]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_rumeurs` | `scss/rumeurs.scss`, `javascripts/discourse/api-initializers/fms-rumeurs.js`, `locales/` | candidats et pourcentage de crédibilité (classement, fiches, statuts) à partir de la balise `[wrap=rumeurs]`, et bouton dans l'éditeur | nouveau (V2) |
 | `module_preparation` | `scss/preparation.scss`, `javascripts/discourse/api-initializers/fms-preparation.js`, `locales/` | programme d'avant-saison (reprise, stage, matchs amicaux, bilan) à partir de la balise `[wrap=preparation]`, et bouton dans l'éditeur | nouveau (V2) |
+| `module_packs` | `scss/packs.scss`, `javascripts/discourse/api-initializers/fms-packs.js`, `lib/fms-packs.js`, `locales/` | cartes de téléchargement par pays à partir de la balise `[wrap=packs]`. **Sans bouton dans l'éditeur** : réservé à la rédaction, la balise s'écrit à la main | nouveau (V2) |
 | `menu_story` | `javascripts/discourse/api-initializers/fms-story.js`, `javascripts/discourse/lib/fms-story.js` | un seul bouton « Story » (livre) dans l'éditeur, qui liste tous les modules ; décoché, chaque module a son bouton | nouveau (V2) |
 | `boutons_reveles` | `javascripts/discourse/lib/fms-story.js` | modules qui ont un bouton dans l'éditeur, par nom de balise (`score`, `compo`, `blessure`…) ; `tous` (par défaut) pour tous, vide pour aucun. N'agit pas sur l'affichage des blocs | nouveau (V2) |
 | `bouton_jelly` | `javascripts/discourse/api-initializers/fms-jelly.js`, `scss/electric-menu.scss` | bouton « Jelly » : palette des `[jelly_…]` et couleur libre `[wrap=jelly couleur="#hex"]` (accepte aussi un nom : `couleur="rouge"`, forme employée dans l'éditeur riche). Demande `module_electric_menu` | nouveau (V2) |
@@ -1004,3 +1005,28 @@ Saison par saison, le stade se remplit.
 
 Les étoiles de niveau et de potentiel (`.fv-etoiles`, `.fv-note`) sont aussi définies ici, partagées par l'effectif et la fiche joueur.
 Compo tactique, score, classement et calendrier partagent les variables `--fv-accent`, `--fv-fond`, `--fv-bord` sur la classe `.fms-visuel`, et les couleurs de zone (`--zone`, classes `--zone-…`). Dans un bloc jelly, le cadre du bloc est masqué : seul celui du visuel reste. `--fv-ligne` (contour des lignes ordinaires) vaut la couleur du thème hors jelly et un gris neutre dans un jelly ; `--fv-moi` est le fond de la ligne de l'équipe du joueur. La liste `$fv-jelly` reprend les bordures des blocs de `scss/electric-menu.scss` : à compléter si on ajoute une couleur jelly.
+
+## Packs (`module_packs`)
+Cartes de téléchargement par pays, pour les sujets de la rédaction. Ce module n’a volontairement pas de bouton dans l’éditeur, ni dans le menu « Story » :
+
+```text
+[wrap=packs]
+**:france: France**
+![fc12-france|600x338,50%](upload://…)
+- [Ligue 1](https://…) | 53 kits | 06/12/2026
+- [Ligue 2](https://…) | 47 kits | nouveau
+- [Première Ligue](https://…) | 30 kits | féminines
+
+**:albania: Albanie**
+- [Kategoria Superiore](https://…) | 25 kits
+[/wrap]
+```
+
+- Une ligne en gras ouvre une carte. L'image seule qui suit est son aperçu (600 × 338, fond transparent). Une phrase peut suivre.
+- Une ligne de liste par division : le lien, puis des champs facultatifs, dans n'importe quel ordre, séparés par `|` : un nombre (`53 kits`, `12 logos`…), une date, `nouveau`, ou tout autre mot (`féminines`).
+- Une ligne sans lien affiche « Bientôt » à la place du bouton.
+- Récapitulatif calculé : « 3 divisions, 130 kits ». Le total n'apparaît que si chaque ligne donne un nombre de la même unité.
+- À partir de 12 lignes dans le message, une recherche au-dessus du premier bloc filtre tous les blocs du message. `recherche="non"` sur le premier bloc la retire.
+- `couleur="#2fbf71"` : couleur du bloc. Sans elle, celle du thème.
+- Les liens d'origine sont gardés : le forum continue de compter les clics.
+- Module désactivé : le texte reste lisible (noms en gras, images et listes de liens).

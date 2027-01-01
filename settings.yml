@@ -249,6 +249,11 @@ module_preparation:
   default: true
   description: "Préparation : balise [wrap=preparation] (programme d'avant-saison : reprise, stage, objectif en tuiles, matchs amicaux avec victoire / nul / défaite, bilan calculé, commentaire du coach), et bouton dans l'éditeur"
 
+module_packs:
+  type: bool
+  default: true
+  description: "Packs : balise [wrap=packs] (cartes de téléchargement par pays : aperçu, récapitulatif calculé, un bouton par division, recherche). Réservé à la rédaction : pas de bouton dans l'éditeur, la balise s'écrit à la main."
+
 police_flocage:
   type: string
   default: ""

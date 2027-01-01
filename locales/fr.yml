@@ -138,3 +138,16 @@ fr:
   preparation:
     bouton: "Insérer une préparation d'avant-saison"
     exemple: ":flag:\nReprise: date · lieu\nStage: dates · :flag: lieu\nObjectif: l'objectif de la préparation\nMatchs\n4 juillet | :flag: Adversaire | 2-0 | lieu\n11 juillet | :flag: Adversaire | 1-1 | lieu\n18 juillet | :flag: Adversaire | | lieu\nLe commentaire du coach."
+  packs:
+    telecharger: "Télécharger"
+    telecharger_nom: "Télécharger : %{nom}"
+    maj: "mis à jour le %{date}"
+    bientot: "Bientôt"
+    divisions:
+      one: "%{count} division"
+      other: "%{count} divisions"
+    chercher: "Pays ou division"
+    compte:
+      one: "%{count} pack"
+      other: "%{count} packs"
+    vide: "Aucun pack de cette partie ne correspond."

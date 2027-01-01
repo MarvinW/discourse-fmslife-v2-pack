@@ -138,3 +138,16 @@ en:
   preparation:
     bouton: "Insert a pre-season programme"
     exemple: ":flag:\nReprise: date · lieu\nStage: dates · :flag: lieu\nObjectif: l'objectif de la préparation\nMatchs\n4 juillet | :flag: Adversaire | 2-0 | lieu\n11 juillet | :flag: Adversaire | 1-1 | lieu\n18 juillet | :flag: Adversaire | | lieu\nLe commentaire du coach."
+  packs:
+    telecharger: "Download"
+    telecharger_nom: "Download: %{nom}"
+    maj: "updated %{date}"
+    bientot: "Coming soon"
+    divisions:
+      one: "%{count} division"
+      other: "%{count} divisions"
+    chercher: "Country or division"
+    compte:
+      one: "%{count} pack"
+      other: "%{count} packs"
+    vide: "No pack matches in this section."
